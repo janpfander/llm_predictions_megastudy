@@ -5,7 +5,18 @@ local archived = { call = true, faq = true, materials = true, questionnaire = tr
 function Pandoc(doc)
   local input = quarto.doc.input_file or ""
   local name = input:match("([^/\\]+)%.qmd$")
-  if not (name and archived[name]) or not quarto.doc.is_format("html") then
+  if not quarto.doc.is_format("html") or not name then
+    return doc
+  end
+  if name == "preregistration_benchmark" then
+    table.insert(doc.blocks, 1, pandoc.RawBlock("html", [[
+<div class="archive-banner prereg-banner" role="note">
+  <strong>Placeholder data.</strong> All results in this document come from simulated placeholder data and mock submissions, made before the human data were in. Labels such as submission_4 do not refer to the real submissions.
+  The real scores are in the <a href="explorer/index.html">submission explorer</a>.
+</div>]]))
+    return doc
+  end
+  if not archived[name] then
     return doc
   end
   local banner = pandoc.RawBlock("html", [[

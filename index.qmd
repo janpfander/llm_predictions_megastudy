@@ -59,8 +59,8 @@ format:
     </div>
     <div class="step">
       <span class="k">3 · Human data</span>
-      <h4>Results kept from the teams</h4>
-      <p>The human results were kept from the teams while they built their predictions. Two submissions were deposited after a public talk on the human results. The explorer marks them.</p>
+      <h4>Results not shared</h4>
+      <p>The human results were not shared with the teams. Each registration form records any exposure its team declared. Two submissions were deposited after a public talk on the human results, and the explorer marks them.</p>
     </div>
     <div class="step">
       <span class="k">4 · Scoring</span>
