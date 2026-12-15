@@ -11,7 +11,7 @@ function Pandoc(doc)
   if name == "preregistration_benchmark" then
     table.insert(doc.blocks, 1, pandoc.RawBlock("html", [[
 <div class="archive-banner prereg-banner" role="note">
-  <strong>Placeholder data.</strong> All results in this document come from simulated placeholder data and mock submissions, made before the human data were in. Labels such as submission_4 do not refer to the real submissions.
+  <strong>Placeholder data.</strong> All results in this document come from simulated placeholder data and mock submissions. Labels such as submission_4 do not refer to the real submissions.
   The real scores are in the <a href="explorer/index.html">submission explorer</a>.
 </div>]]))
     return doc
