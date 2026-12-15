@@ -6,6 +6,8 @@ project:
     - "!manuscript.qmd"
     - "!cleaning.qmd"
     - "!slides/05_26_mpg_berlin.qmd"
+  resources:
+    - amendment_preregistration.html
 
 freeze: auto 
 
@@ -46,5 +48,7 @@ format:
     code-tools: true
     smooth-scroll: true
     link-external-newwindow: true
+    filters:
+      - _site_tools/archive-banner.lua
 
 bibliography: bibliography.bib

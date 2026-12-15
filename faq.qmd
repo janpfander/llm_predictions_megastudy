@@ -4,7 +4,7 @@ subtitle: "Frequently asked questions about participating in the Silicon Sample 
 css: tournament.css
 ---
 
-Answers to the questions teams ask when they first read the [call for participation](index.qmd), the [benchmark preregistration](preregistration_benchmark.qmd), and the [submission template](https://github.com/janpfander/silicon-sample-submission). Hands-on, file-level questions (condition code names, control filler texts, missing cells, output logs, licensing) are answered in the template repository's [`FAQ.md`](https://github.com/janpfander/silicon-sample-submission/blob/main/FAQ.md). Where documents overlap, the call is canonical for the procedure and the preregistration for the analysis.
+Answers to the questions teams ask when they first read the [call for participation](call.qmd), the [benchmark preregistration](preregistration_benchmark.qmd), and the [submission template](https://github.com/janpfander/silicon-sample-submission). Hands-on, file-level questions (condition code names, control filler texts, missing cells, output logs, licensing) are answered in the template repository's [`FAQ.md`](https://github.com/janpfander/silicon-sample-submission/blob/main/FAQ.md). Where documents overlap, the call is canonical for the procedure and the preregistration for the analysis.
 
 ## Participating
 
@@ -18,7 +18,7 @@ Up to three entries per tier per team. One entry is one method's complete set of
 
 ### Can we participate without making our method public?
 
-Yes. The benchmark separates verifiability from publicity. Every registration item must be locked and time-stamped, but items can be *escrowed* (readable only by the core team and auditors under confidentiality) or, for optional items, *withheld*. Your entry's disclosure class follows from its most restricted item. Escrowed entries (Class B) keep full standing. Entries with withheld items (Class C) are still scored and reported, with a badge, but are excluded from the design-choice analysis. A small core of items is non-waivable, marked ★ and † in the [registration form](index.qmd#registration-form). See the [disclosure policy](index.qmd#disclosure).
+Yes. The benchmark separates verifiability from publicity. Every registration item must be locked and time-stamped, but items can be *escrowed* (readable only by the core team and auditors under confidentiality) or, for optional items, *withheld*. Your entry's disclosure class follows from its most restricted item. Escrowed entries (Class B) keep full standing. Entries with withheld items (Class C) are still scored and reported, with a badge, but are excluded from the design-choice analysis. A small core of items is non-waivable, marked ★ and † in the [registration form](call.qmd#registration-form). See the [disclosure policy](call.qmd#disclosure).
 
 ### What do we commit to by entering?
 

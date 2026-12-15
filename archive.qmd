@@ -1,6 +1,21 @@
 ---
 title: "Archive"
+description: "Pages written for the participating teams before the submission deadline, kept for the record."
 toc: false
 ---
 
-To be filled in stage 1.3.
+These pages were written for the participating teams before the submission deadline of 31 August 2026. They are kept unchanged for the record, so the rules the teams worked under stay visible.
+
+[Call for participation](call.qmd)
+: The call that invited teams to take part. It sets out the rules, the three submission tiers, the registration form, the disclosure policy and the timeline.
+
+[Submission template](materials.qmd)
+: The page that pointed teams to the template repository they used to build, check and deposit their submissions.
+
+[Questionnaire](questionnaire.qmd)
+: The survey that the human participants answered and that the teams' approaches had to predict.
+
+[FAQ](faq.qmd)
+: Answers to the questions teams asked while they prepared their submissions.
+
+The two preregistrations are not archived. They define how the submissions are scored and are listed under [Preregistration](preregistration_benchmark.qmd) in the menu.

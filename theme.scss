@@ -229,3 +229,19 @@ div.callout-important.callout-style-default {
   font-size: 0.75rem;
   a { color: $petrol-dark; }
 }
+
+// banner on archived pages (added by _site_tools/archive-banner.lua)
+.archive-banner {
+  position: relative;
+  z-index: 4;
+  max-width: 1060px;
+  margin: 1rem auto 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid $orange;
+  border-left-width: 4px;
+  background: $signal-wash;
+  color: $ink;
+  font-size: 0.95rem;
+  border-radius: 0 4px 4px 0;
+  strong { color: $orange; }
+}
