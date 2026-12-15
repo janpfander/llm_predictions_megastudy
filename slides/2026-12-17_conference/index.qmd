@@ -1,0 +1,59 @@
+---
+title: |
+  The Silicon Sample Benchmark: results
+# Conference "The Silicon Sample Benchmark: results", online, 17 December 2026, 18:00 to 20:00 CET.
+# Slot "The benchmark and its results" (preliminary program of email 28: 18:20, 15 min and 15 min questions).
+# STUB written 2026-12-15 overnight: section titles only, no results. Jan writes the slides.
+# Kept out of the website render by the line "!slides/2026-12-17_conference/" in _quarto.yml.
+# Self-contained HTML (embed-resources). Press S for speaker notes.
+author: Jan Pfänder
+date: 2026-12-17
+date-format: "D MMMM YYYY"
+format:
+  revealjs:
+    theme: [dark, custom.scss]
+    smaller: true
+    slide-number: true
+    progress: true
+    embed-resources: true
+    history: false
+    include-after-body: section-label.html
+toc: false
+bibliography: ../../bibliography.bib
+---
+
+## Overview
+
+::: {.fragment fragment-index=1}
+1. The benchmark
+:::
+
+::: {.fragment fragment-index=2}
+2. The submissions
+:::
+
+::: {.fragment fragment-index=3}
+3. How they scored
+:::
+
+::: {.fragment fragment-index=4}
+4. Conclusion
+:::
+
+# 1. The benchmark
+
+---
+
+# 2. The submissions
+
+---
+
+# 3. How they scored
+
+---
+
+# Conclusion
+
+---
+
+# Thank you

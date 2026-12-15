@@ -1,6 +1,32 @@
 ---
 title: "Talks"
+description: "Talks and events on the results of the Silicon Sample Benchmark."
 toc: false
 ---
 
-To be filled in stage 3.
+## The Silicon Sample Benchmark: results
+
+**Thursday, 17 December 2026, 18:00 to 20:00 CET** (17:00 GMT, 12:00 ET, 09:00 PT) · online
+
+A public online conference on the results of the benchmark. We present the megastudy and the benchmark results, participating teams present their approaches, and a panel discusses what the results mean.
+
+[Register on Eventbrite](https://www.eventbrite.com/e/the-silicon-sample-benchmark-results-tickets-2004909334791){.btn .btn-primary}
+
+Registration is required to take part.
+
+### Program
+
+| Time (CET) | |
+|---|---|
+| 18:00 | Welcome |
+| 18:05 | The megastudy: design, interventions, outcomes and human effects |
+| 18:20 | The benchmark and its results |
+| 18:50 | Short presentations by five participating teams |
+| 19:20 | Panel discussion |
+| 20:00 | Close |
+
+<!-- Slides of the talk "The benchmark and its results". Uncomment once the slides are in
+     slides/2026-12-17_conference/ and the line "!slides/2026-12-17_conference/" is removed from _quarto.yml.
+
+[Slides of the talk "The benchmark and its results"](slides/2026-12-17_conference/index.html)
+-->

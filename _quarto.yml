@@ -6,8 +6,13 @@ project:
     - "!manuscript.qmd"
     - "!cleaning.qmd"
     - "!slides/05_26_mpg_berlin.qmd"
+    # the old hidden talks listing is replaced by talks.qmd, its address forwards there (slides/talks.html)
+    - "!slides/talks.qmd"
+    # Jan's conference slides: remove this line once the slides are ready, then uncomment the link in talks.qmd
+    - "!slides/2026-12-17_conference/"
   resources:
     - amendment_preregistration.html
+    - slides/talks.html
     # the public copy of the submission explorer, written by NOTES/sync_explorer.py. Folders are named one by one:
     # never explorer/**, which would publish internal build files once the branch manuscript is merged.
     - explorer/index.html
