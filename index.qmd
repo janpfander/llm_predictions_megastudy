@@ -1,11 +1,12 @@
 ---
-pagetitle: "The Silicon Sample Benchmark"
+pagetitle: "The Silicon Sample Benchmark: can AI predict the results of a behavioral experiment?"
+description: "26 research teams used large language models to predict the results of a megastudy on trust in climate scientists. Explore their 66 submissions and how well each one predicted the human results."
 format:
   html:
     page-layout: custom
     toc: false
     code-tools: false
-    css: tournament.css
+    css: [tournament.css, home.css]
 ---
 
 ```{=html}
@@ -19,5 +20,98 @@ format:
   if (old.indexOf(h) !== -1) location.replace("call.html#" + h);
 })();
 </script>
-<div class="sst"><main><section><p>Home page, to be written in stage 3.</p></section></main></div>
+
+<div class="sst home">
+
+<header class="hero" id="top">
+  <div class="inner">
+    <p class="eyebrow">Multi-team prediction benchmark · Results</p>
+    <h1>Can AI predict the results of a behavioral experiment <em>before they are known</em>?</h1>
+    <p class="dek">26 research teams used large language models to predict the results of a megastudy on trust in climate scientists. They deposited 66 submissions with a time stamp. Every submission was then scored against the human results, following a preregistered analysis plan.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary btn-big" href="explorer/index.html">Open the submission explorer →</a>
+      <a class="btn btn-ghost" href="preregistration_benchmark.html">Read the preregistration</a>
+    </div>
+  </div>
+  <div class="facts" aria-label="Key figures">
+    <div class="cell"><div class="num">26</div><div class="lbl">Teams</div></div>
+    <div class="cell"><div class="num">66</div><div class="lbl">Submissions</div></div>
+    <div class="cell"><div class="num">16</div><div class="lbl">Interventions to increase trust in climate scientists</div></div>
+    <div class="cell"><div class="num">13</div><div class="lbl">Preregistered outcomes, including behavioral measures</div></div>
+    <div class="cell"><div class="num">26,951</div><div class="lbl">Participants in the human megastudy</div></div>
+  </div>
+</header>
+
+<main>
+
+<section id="how">
+  <div class="sec-head"><span class="no">01</span><h2>What we did</h2></div>
+  <div class="steps">
+    <div class="step">
+      <span class="k">1 · The megastudy</span>
+      <h4>One experiment, many interventions</h4>
+      <p>A large online experiment in the United States tested 16 texts meant to increase trust in climate scientists. Each participant read one of them, or a neutral control text, and then answered the outcome measures.</p>
+    </div>
+    <div class="step">
+      <span class="k">2 · Locked predictions</span>
+      <h4>Teams predict the results</h4>
+      <p>Teams chose any approach based on AI: simulated survey respondents, simulated group means, or direct forecasts of the effects. Each team registered its method on a structured form and deposited its predictions with a time stamp.</p>
+    </div>
+    <div class="step">
+      <span class="k">3 · Human data</span>
+      <h4>Results kept from the teams</h4>
+      <p>The human results were kept from the teams while they built their predictions. Two submissions were deposited after a public talk on the human results. The explorer marks them.</p>
+    </div>
+    <div class="step">
+      <span class="k">4 · Scoring</span>
+      <h4>One plan for every submission</h4>
+      <p>Every submission was scored with the analysis plan of the benchmark preregistration. The main measure is the correlation between predicted and observed effects, across all 208 effects of the 16 interventions on the 13 outcomes.</p>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="sec-head"><span class="no">02</span><h2>Results at a glance</h2></div>
+  <p>Three things you can see in the explorer. Each link opens the matching view.</p>
+  <ul class="glance">
+    <li>
+      <p>Across all 208 effects, the mean correlation of the 66 submissions with the observed effects was <strong>0.45</strong>. Single submissions ranged from 0.01 to 0.67. The ceiling, the correlation a perfect prediction is expected to reach given sampling noise in the human data, is <strong>0.68</strong> (95% interval 0.47 to 0.82).</p>
+      <a class="glance-link" href="explorer/index.html#">See the scores of all submissions →</a>
+    </li>
+    <li>
+      <p>The mean prediction of all 66 submissions, scored like a submission, reached a correlation of <strong>0.60</strong>. Eleven single submissions reached that value or more.</p>
+      <a class="glance-link" href="explorer/index.html#">See the wisdom of crowds next to the submissions →</a>
+    </li>
+    <li>
+      <p>The 31 submissions that forecast the effects directly had a mean correlation of <strong>0.53</strong>. The 35 submissions built on simulated persons had a mean of <strong>0.38</strong>. These are associations. Features come in bundles, so a difference between groups cannot be assigned to one feature.</p>
+      <a class="glance-link" href="explorer/index.html#split=pipeline_kind&amp;color=pipeline_kind">See the scores split by kind of pipeline →</a>
+    </li>
+  </ul>
+</section>
+
+<section id="next">
+  <div class="sec-head"><span class="no">03</span><h2>Where to go next</h2></div>
+  <div class="hero-links next-links">
+    <a class="hero-link" href="explorer/index.html">
+      <span class="hl-no">→</span>
+      <span class="hl-txt"><strong>Submission explorer</strong><span class="hl-sub">How each approach was built and how it scored</span></span>
+    </a>
+    <a class="hero-link" href="preregistration_benchmark.html">
+      <span class="hl-no">→</span>
+      <span class="hl-txt"><strong>Benchmark preregistration</strong><span class="hl-sub">The analysis plan used for scoring</span></span>
+    </a>
+    <a class="hero-link" href="talks.html">
+      <span class="hl-no">→</span>
+      <span class="hl-txt"><strong>Talks</strong><span class="hl-sub">The results conference on 17 December 2026</span></span>
+    </a>
+    <a class="hero-link" href="archive.html">
+      <span class="hl-no">→</span>
+      <span class="hl-txt"><strong>Archive</strong><span class="hl-sub">The call, template, questionnaire and FAQ for the teams</span></span>
+    </a>
+  </div>
+  <p class="small">A preprint on the results is in preparation.</p>
+</section>
+
+</main>
+</div>
 ```

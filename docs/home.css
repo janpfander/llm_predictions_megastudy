@@ -1,0 +1,17 @@
+/* Home page additions on top of tournament.css (scoped under .sst.home). */
+.sst.home .hero .inner { padding-bottom: 36px; }
+.sst.home .btn-big { font-size: 15px; padding: 16px 28px; box-shadow: var(--glow); }
+.sst.home .btn-big:hover { box-shadow: var(--glow-cyan); }
+.sst.home .cta-row { align-items: center; }
+.sst.home .facts .lbl { text-transform: none; letter-spacing: .02em; font-size: 12.5px; }
+.sst.home ul.glance { list-style: none; margin: 0; padding: 0; max-width: 820px; display: grid; gap: 14px; }
+.sst.home ul.glance li { border-left: 3px solid var(--cyan); background: var(--panel); padding: 16px 20px; border-radius: 0 4px 4px 0; }
+.sst.home ul.glance li p { margin-bottom: 8px; }
+.sst.home ul.glance strong { color: var(--yellow); font-weight: 600; }
+.sst.home .glance-link { font-family: var(--mono); font-size: 13px; }
+.sst.home .next-links { padding: 0 0 16px; max-width: none; }
+.sst.home section:last-child { padding-bottom: 48px; }
+@media (max-width: 600px) {
+  .sst.home .facts .cell { border-left: 0; padding-left: 0; }
+  .sst.home .btn-big { width: 100%; text-align: center; }
+}
