@@ -17,3 +17,8 @@ html body a:hover { color: #FF4D9D; }
 .site-bar a:hover, .site-bar a:focus-visible { color: #36E1FF; text-decoration: underline; }
 .site-bar .site-home { color: #ECE4FF; font-weight: 600; }
 .site-bar .site-back::before { content: "← "; }
+/* phones: long paths, URLs and wide tables stay inside the screen */
+main { overflow-wrap: anywhere; }
+table { display: block; max-width: 100%; overflow-x: auto; }
+pre { max-width: 100%; white-space: pre; }
+img { max-width: 100%; height: auto; }
