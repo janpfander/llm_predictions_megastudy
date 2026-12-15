@@ -22,29 +22,20 @@ website:
     left:
       - text: "Home"
         href: index.qmd
+      - text: "Explorer"
+        href: explorer/index.html
       - text: "Preregistration"
         menu:
           - text: "Benchmark preregistration"
             href: preregistration_benchmark.qmd
           - text: "Original preregistration (v1, superseded)"
             href: preregistration.qmd
-      - text: "Materials"
-        menu:
-          - text: "Submission template"
-            href: materials.qmd
-          - text: "Questionnaire"
-            href: questionnaire.qmd
-      - text: "FAQ"
-        href: faq.qmd
-      # Talks section hidden: the presentation reveals results that future
-      # collaborator teams should not see. Kept local only (see .gitignore).
-      # - text: "Talks"
-      #   href: slides/talks.qmd
-    right:
+      - text: "Talks"
+        href: talks.qmd
       - text: "Team"
         href: team.qmd
-      - text: "Contact"
-        href: contact.qmd
+      - text: "Archive"
+        href: archive.qmd
 format:
   html:
     theme: [cosmo, theme.scss]
