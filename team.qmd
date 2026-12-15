@@ -1,6 +1,8 @@
 ---
 title: "Team"
+description: "The core team of the Silicon Sample Benchmark, and how to reach us."
 toc: false
+code-tools: false
 page-layout: full
 
 listing:
@@ -36,11 +38,6 @@ listing:
         subtitle: Group leader, [Climate and Societal Change Group](https://www.eawag.ch/en/abteilung/ess/schwerpunkte/climate-and-societal-change-casc/) at Eawag, *Switzerland*
         sortby: "6"
 
-      - image: images/miriam.jpg
-        path: https://www.sdmlab.psychol.cam.ac.uk/staff/miriam-remshard
-        title: "[Miriam Remshard](https://www.sdmlab.psychol.cam.ac.uk/staff/miriam-remshard)"
-        subtitle: PhD Candidate, [Cambridge Social Decision-Making Lab](https://www.sdmlab.psychol.cam.ac.uk/), University of Cambridge, *United Kingdom*
-        sortby: "7"
 
       - image: images/sara.png
         path: https://sustainability.stanford.edu/people/sara-constantino
@@ -61,3 +58,9 @@ link-external-newwindow: true
 
 :::{#team}
 :::
+
+## Contact
+
+Questions about the benchmark, the submission explorer or the results go to Jan Pfänder at [janlukas.pfaender@gmail.com](mailto:janlukas.pfaender@gmail.com).
+
+The members of the participating teams are named in their public deposits, which the [submission explorer](explorer/index.html) links for every submission.

@@ -2,6 +2,7 @@
 title: "Talks"
 description: "Talks and events on the results of the Silicon Sample Benchmark."
 toc: false
+code-tools: false
 ---
 
 ## The Silicon Sample Benchmark: results

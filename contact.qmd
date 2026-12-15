@@ -1,10 +1,10 @@
 ---
 title: "Contact"
+description: "How to reach the core team of the Silicon Sample Benchmark."
 toc: false
+code-tools: false
 ---
 
-Participation in the Silicon Sample Benchmark is by invitation. If you believe your team should be part of it, or you have questions about the submission process, please get in touch.
+Questions about the benchmark, the submission explorer or the results go to Jan Pfänder at [janlukas.pfaender@gmail.com](mailto:janlukas.pfaender@gmail.com).
 
-Reach us at [janlukas.pfaender@gmail.com](mailto:janlukas.pfaender@gmail.com).
-
-Please also check the [FAQ section](faq.html) on this website.
+The core team is listed on the [Team page](team.qmd). Pages written for the participating teams before the submission deadline are in the [archive](archive.qmd).

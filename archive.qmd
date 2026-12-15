@@ -2,9 +2,10 @@
 title: "Archive"
 description: "Pages written for the participating teams before the submission deadline, kept for the record."
 toc: false
+code-tools: false
 ---
 
-These pages were written for the participating teams before the submission deadline of 31 August 2026. They are kept unchanged for the record, so the rules the teams worked under stay visible.
+These pages were written for the participating teams before the submission deadline of 31 August 2026. They are kept for the record, so the rules the teams worked under stay visible.
 
 [Call for participation](call.qmd)
 : The call that invited teams to take part. It sets out the rules, the three submission tiers, the registration form, the disclosure policy and the timeline.

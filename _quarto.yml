@@ -25,10 +25,11 @@ freeze: auto
 
 website:
   title: "The Silicon Sample Benchmark"
-  description: "A multi-team benchmark of AI approaches for predicting behavioral-experiment effects"
+  description: "Results of a preregistered multi-team benchmark: 26 teams used AI to predict the results of a megastudy on trust in climate scientists."
+  open-graph: true
   favicon: ""
   page-footer:
-    center: "The Silicon Sample Benchmark · A multi-team benchmark of AI approaches for predicting behavioral-experiment effects · Jan Pfänder · 2026"
+    center: "The Silicon Sample Benchmark · A multi-team benchmark of AI predictions of a behavioral megastudy · [Contact](contact.qmd) · 2026"
   navbar:
     background: dark
     foreground: light
