@@ -28,14 +28,14 @@
   --cat-5: #e24d8b;
   --cat-6: #d28e05;
   --cat-other: #808080;
-  --seq-1: #0f4a96;
-  --seq-2: #1b64be;
-  --seq-3: #338ced;
-  --seq-4: #6aabf1;
+  --seq-1: #2f68b8;
+  --seq-2: #3179d6;
+  --seq-3: #4a94ea;
+  --seq-4: #7ab5f3;
   --seq-5: #b6d5f8;
   --absent: #40356a;
   --absent-stroke: #8a80b0;
-  --na: #2a2058;
+  --na: #453b80;
   --band: rgba(236, 228, 255, .1);
   --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
@@ -44,7 +44,7 @@
   --hm-neg: #c59ad6;
   --hm-pos: #6fc47a;
   --hm-seq: #9dc8f7;
-  --hm-mid: #2C2452;
+  --hm-mid: #3A3846;
   --hm-on: #111111;
 }
 

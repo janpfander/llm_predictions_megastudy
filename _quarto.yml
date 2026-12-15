@@ -63,5 +63,6 @@ format:
     link-external-newwindow: true
     filters:
       - _site_tools/archive-banner.lua
+    include-before-body: _site_tools/skip-link.html
 
 bibliography: bibliography.bib

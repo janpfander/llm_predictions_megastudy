@@ -245,3 +245,19 @@ div.callout-important.callout-style-default {
   border-radius: 0 4px 4px 0;
   strong { color: $orange; }
 }
+
+// keyboard focus, as in the explorer (review round 2)
+a:focus-visible, button:focus-visible, .btn:focus-visible, .nav-link:focus-visible, input:focus-visible {
+  outline: 2px solid $cyan;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.btn-primary, .btn-primary:hover { color: $shell; }
+.skip-link {
+  position: absolute; left: 8px; top: -60px; z-index: 2000;
+  background: $shell; color: $cyan; padding: 8px 14px; border: 2px solid $cyan;
+  &:focus { top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  h1.title::after { animation: none; }
+}
