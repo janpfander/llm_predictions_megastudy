@@ -1,0 +1,238 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 9a</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 9a</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22179279" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1></div>
+<div class="b" id="L3" data-from="3" data-to="10"><span class="n">3</span><p>Fill in every item before the prediction lock; this file ships inside your repo's Zenodo release
+(see the README's <em>Deposit</em> step). This form covers <strong>one entry</strong> (one repo / one Zenodo release,
+<code>primary</code> or <code>secondary-k</code> — see the README's <em>What counts as a submission</em>); if you submit several
+entries, fill one form per entry. Items marked <strong>★</strong>
+must be disclosed <strong>fully publicly</strong> (never escrowed or withheld). Items marked <strong>†</strong> must be at
+minimum escrowed — they may be sealed from the public, but never withheld from the core team. Items
+not applicable to your approach: write <code>N/A</code>. When several models serve different pipeline stages, complete the model
+sections (B) once per model. See the call's <em>Disclosure policy</em> for escrow rules.</p></div>
+<div class="b" id="L12" data-from="12" data-to="12"><span class="n">12</span><hr /></div>
+<div class="b" id="L14" data-from="14" data-to="14"><span class="n">14</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L15" data-from="15" data-to="16"><span class="n">15</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L18" data-from="18" data-to="20"><span class="n">18</span><ul>
+<li><strong>0.2 Plain-language summary ★</strong> — one paragraph, what the approach does (not how):
+  We simulate synthetic survey respondents as LLM personas built from real Reddit users' own post and comment histories. 1,000 personas, sampled to match the parent megastudy's demographic recruitment quotas, are each shown the study's climate-trust survey interventions and asked to predict how that specific person would most likely have answered, given only what can be inferred about them from their own post history and infered demograpics.
+  Our approach is based on "PoSSUM: A Protocol for Surveying Social-media Users with Multimodal LLMs" by Roberto Cerina (2025).</li>
+</ul></div>
+<div class="b" id="L22" data-from="22" data-to="23"><span class="n">22</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★</strong> — tier (1/2/3); family (e.g. per-respondent simulation / agent / direct forecast; single model / ensemble / multi-agent; zero-shot / literature-conditioned):
+  Tier 1 (individual-level). Family: per-respondent simulation, single model, zero-shot (no fine-tuning). Follows the PoSSUM protocol (Cerina (2025)): an LLM as neutral annotator predicting a specific real person's likely answer from their own social media post history, rather than a free-standing persona-generation approach.</li>
+</ul></div>
+<div class="b" id="L25" data-from="25" data-to="39"><span class="n">25</span><ul>
+<li><strong>0.4 Pipeline diagram</strong> — ordered steps from raw inputs to submitted file:
+  1. Candidate collection: SQL query against a Reddit database, filtered to users active in state-identifying subreddits (at least 5 posts there) and meeting a recent-activity threshold (at least 30 posts in the last 12 months).
+  2. Build author history: merge/deduplicate each candidate's full submission + comment history.
+  3. Build the demographic-inference pool: submissions + first-level comments only.
+  4. Compute per-user subreddit activity counts.
+  5. Assign each candidate's US state from aggregate subreddit activity (state-linked subreddits).
+  6. Embedding-based demographic scoring: Waller &amp; Anderson (2021) community-embedding ideology/gender/age scores, activity-weighted per user.
+  7. LLM-based demographic inference (gender, age band, race, education, income, party), informed by the embedding scores, with a confidence score per attribute.
+  8. Stratified sampling of 1,000 agents: hard quotas on age_band×gender and gender×race, matched to the parent megastudy's own recruitment quota shares.
+  9. Classify each candidate's comments by structural role (submission / first-level comment / depth-2 reply / deeper reply / unresolved).
+  10. Extract "meaningful" comment-reply interactions: a linguistic-cue filter (question / second-person / disagreement / hedge / booster / quotation / etc.) on depth-2 replies, with a relaxed word-count-only fallback for the small number (1%) of sampled agents who fell short of the interaction-count target under the full filter.
+  11. Join the sampled agents to their meaningful interactions.
+  12. Build personas: fixed-template verbalization of each agent's demographics + most-recent-first interaction history within a token budget.
+  13. Run the survey: for each persona × 17 conditions, present the pretreatment items (once per agent), the condition's stimulus, and the 44-item outcome battery, eliciting a structured answer + speculation score + brief explanation per item.
+  14. Parse structured output into item answers; build the raw Qualtrics-format export and the Tier-1 prediction file.</li>
+</ul></div>
+<div class="b" id="L41" data-from="41" data-to="42"><span class="n">41</span><ul>
+<li><strong>0.5 Coverage ★</strong> — number of respondents/cells/estimates; mapping to conditions. Full coverage is required: every submission predicts <strong>all 16 interventions and all 13 outcomes</strong> (partial coverage is not accepted). Confirm here:
+  1,000 personas × 17 conditions (control + 16 interventions) = 17,000 rows; all 13 scored outcomes answered for every row.</li>
+</ul></div>
+<div class="b" id="L44" data-from="44" data-to="44"><span class="n">44</span><h2>A · Scope of LLM use</h2></div>
+<div class="b" id="L45" data-from="45" data-to="46"><span class="n">45</span><ul>
+<li><strong>A.1 Purpose</strong> — every workflow stage where LLMs are used:
+  (1) Demographic inference (gender/age/race/education/income/party) from each candidate's own Reddit post/comment history; (2) the survey-response simulation itself (predicting each persona's answer + speculation score + brief explanation per item).</li>
+</ul></div>
+<div class="b" id="L48" data-from="48" data-to="51"><span class="n">48</span><ul>
+<li><strong>A.2 Degree of automation ★</strong> — confirm fully automated, no human in the loop at prediction time; note any exception:
+  Fully automated at prediction time: no human edited, selected, or reviewed individual model answers. Two exceptions worth disclosing transparently, both at the <em>design/data-construction</em> stage, not at prediction time: 
+  (1) 2 sampled agents were reassigned to a Washington D.C. state label via a documented, seeded, weakest-evidence-first random procedure, since the candidate-collection query predated D.C. being added to the state-subreddit reference list; 
+  (2) for a small number (~10) of sampled agents who fell under the interaction-count target, the "meaningful interaction" definition's linguistic-cue requirement was deliberately relaxed to a word-count-only floor to fill out their persona material. Every other agent used the same rule throughout. The pipeline does include this: strict boundary first, relax only if necessary.</li>
+</ul></div>
+<div class="b" id="L53" data-from="53" data-to="53"><span class="n">53</span><h2>B · Model / system details (once per model)</h2></div>
+<div class="b" id="L54" data-from="54" data-to="55"><span class="n">54</span><ul>
+<li><strong>B.1 Model name(s)</strong> — exact identifiers incl. provider, size, version/timestamp, source link:
+  <code>Qwen/Qwen3.8-27B-FP8</code> (Hugging Face: https://huggingface.co/Qwen/Qwen3.8-27B-FP8), FP8 quantized, self-hosted.</li>
+</ul></div>
+<div class="b" id="L57" data-from="57" data-to="60"><span class="n">57</span><ul>
+<li><strong>B.2 Access &amp; context mode</strong> — API/web/local; API name + version; chat vs stateless; exact call dates:
+  Local/self-hosted, served via vLLM behind an OpenAI-compatible HTTP API on a university Kubernetes GPU cluster (not a third-party hosted API). 
+  Stateless per call — no server-side conversation memory; each call's full context is explicitly included in that call's prompt.
+  Independant run was started 28.8.2026 and ran for ~31h.</li>
+</ul></div>
+<div class="b" id="L62" data-from="62" data-to="63"><span class="n">62</span><ul>
+<li><strong>B.3 Configuration</strong> — temperature, top-p/top-k, max tokens, penalties, stop sequences, seeds, reasoning effort, completions per item:
+  Temperature 0.7, top_p 0.8 (Qwen3's recommended non-thinking settings), max_tokens 5000, no explicit penalties/stop sequences beyond the model's own. "Thinking" (chain-of-thought) mode explicitly disabled via <code>chat_template_kwargs.enable_thinking=false</code>. Base seed 20260818; per-(agent, condition[, step, attempt]) seeds derived deterministically from it. One completion per item per respondent (no repeated sampling/majority-vote).</li>
+</ul></div>
+<div class="b" id="L65" data-from="65" data-to="68"><span class="n">65</span><ul>
+<li><strong>B.4 Customization</strong> — fine-tuning, RAG, prompt optimization, tool use, web search, agentic scaffolds (cross-ref H):
+  No fine-tuning, no retrieval-augmented generation, no external tool use, no web search. Custom prompt templates (PoSSUM-adapted, see C.1). 
+  Independent-block design (each of the 13 outcome blocks answered in its own call sharing only the treatment-exposure prefix).
+  Model and prompt design was validated against Voelkel et al. (2025) in an external testbed, based on Ashokkumar et al. (2026).</li>
+</ul></div>
+<div class="b" id="L70" data-from="70" data-to="72"><span class="n">70</span><ul>
+<li><strong>B.5 Persistent memory</strong> — across interactions? what persisted:
+   No memory persists across different respondents or conditions (each call is stateless server-side; the model has no memory beyond what's explicitly included in that call's prompt). 
+   Within one respondent × condition session, the model sees the user persona definition and intervention and is cached at this point, before answering each block of outcome questions (freshly, whith now knowledge of prior bock questions and answers).</li>
+</ul></div>
+<div class="b" id="L74" data-from="74" data-to="75"><span class="n">74</span><ul>
+<li><strong>B.6 Inference stack</strong> — for local models: serving framework + version, quantization, hardware:
+  vLLM v0.19.1, FP8 quantization, single GPU per pod (university Kubernetes cluster), <code>--max-model-len 16384</code>, prefix caching enabled (reuses the KV cache of the shared persona/treatment prompt prefix across a session's calls).</li>
+</ul></div>
+<div class="b" id="L77" data-from="77" data-to="78"><span class="n">77</span><ul>
+<li><strong>B.7 Ensembles</strong> — members + exact aggregation rule:
+  N/A — single model, no ensembling.</li>
+</ul></div>
+<div class="b" id="L80" data-from="80" data-to="80"><span class="n">80</span><h2>C · Prompts</h2></div>
+<div class="b" id="L81" data-from="81" data-to="82"><span class="n">81</span><ul>
+<li><strong>C.1 Exact prompts</strong> — verbatim text or link to deposited file; were they iteratively refined? pre-specified vs in response to outputs:
+  Verbatim prompt template pieces are included in this repository (<code>src/stage4_survey/prompts/</code>: <code>task_instructions.txt</code>, <code>explanation_brief.txt</code>, <code>output_format.txt</code>, <code>persona_header.txt</code>, <code>preamble.txt</code>, <code>session_intro.txt</code>, <code>demographics_intro.txt</code>, <code>activity_intro.txt</code>, <code>cleanup_strict.txt</code>); <code>session.py</code> composes the full per-step prompt from these plus each persona's own demographic/activity data. The prompt structure was validated against a held-out real-respondent task (external testbed based on Ashokkumar et al. (2026), validated against Voelkel et al. (2025)).</li>
+</ul></div>
+<div class="b" id="L84" data-from="84" data-to="85"><span class="n">84</span><ul>
+<li><strong>C.2 System-wide instructions</strong>:
+  See <code>preamble.txt</code>/<code>session_intro.txt</code>/<code>task_instructions.txt</code> in the deposited prompt files for the exact wording, In summary: the model is instructed to act as a neutral annotator predicting how <em>this specific user</em> (not itself, not an average American) would answer, using only what the provided user data supports, and to report a calibrated 0–100 speculation level per answer per the guidelines in <code>task_instructions.txt</code>.</li>
+</ul></div>
+<div class="b" id="L87" data-from="87" data-to="88"><span class="n">87</span><ul>
+<li><strong>C.3 Prompt-design rationale</strong> — brief rationale for the prompt design: why prompts were structured as they were, and the reasoning behind major design choices (recommended, not required):
+  The "neutral annotator" framing (PoSSUM, Cerina (2025)) was chosen to reduce the model substituting its own views for the persona's. A brief explanation was requested per item for auditability, to make visible which features of a persona's actual data drove each answer.</li>
+</ul></div>
+<div class="b" id="L91" data-from="91" data-to="91"><span class="n">91</span><h2>D · Persona / profile construction (Tiers 1–2)</h2></div>
+<div class="b" id="L92" data-from="92" data-to="93"><span class="n">92</span><ul>
+<li><strong>D.1 Profile source</strong> — source of demographic profiles you constructed: a public survey (e.g. GSS / ANES / Census), other survey, fully synthetic, or none. The benchmark ships no participant pool; report how you built yours, incl. condition assignments:
+  Reddit-derived, not from a public survey. Demographic attributes (gender, age band, race, education, income, party) are LLM-inferred from each candidate's own Reddit submissions and first-level comments, informed by a community-embedding prior (Waller &amp; Anderson (2021)), with a per-attribute confidence score recorded. State is separately assigned from aggregate subreddit activity mapped to state-identifying subreddits (not LLM-inferred). All 1,000 sampled personas answer all 17 conditions (see D.3).</li>
+</ul></div>
+<div class="b" id="L95" data-from="95" data-to="96"><span class="n">95</span><ul>
+<li><strong>D.2 Profile verbalization</strong> — which variables, rendered how (template vs generated narrative; if generated: model + prompt):
+  Fixed template, not an LLM-generated narrative. Demographics and assigned state are presented as structured fields; a persona's post-history section is a template-rendered, most-recent-first list of that agent's real "meaningful" comment-reply interactions (with parent-comment context preserved), included up to a fixed token budget.</li>
+</ul></div>
+<div class="b" id="L98" data-from="98" data-to="99"><span class="n">98</span><ul>
+<li><strong>D.3 Assignment &amp; weighting</strong> — number of personas, assignment to conditions (your responsibility, all 17 conditions), reuse, weighting/matching:
+  1,000 personas. Each persona answers all 17 conditions (control + 16 interventions). A single fixed pool reused across every condition, not separately sampled per condition. Sampling used hard quotas on two joint distributions (age_band × gender, gender × race) matched to the parent megastudy's own recruitment quota shares (which in turn derive from 2024 U.S. Census Bureau population estimates, the same ultimate source as a separate ACS/PUMS pull used only as a marginal-only diagnostic, not an enforced quota); education, income, and party were matched at the marginal level only, not quota-enforced.</li>
+</ul></div>
+<div class="b" id="L101" data-from="101" data-to="101"><span class="n">101</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L102" data-from="102" data-to="103"><span class="n">102</span><ul>
+<li><strong>E.1 Stimulus presentation</strong> — verbatim vs paraphrase; how state-contingent content is handled:
+  Verbatim. Stimulus texts are included in this repository unchanged from the benchmark's own materials (<code>src/stage4_survey/stimuli/</code>, sourced from <code>survey/questionnaire.txt</code>). State-contingent content (intervention #16, extreme weather): each persona's assigned state is mapped to one of three risk cases (flood / wildfire / severe cold) or a generic Case 4 fallback for personas with no inferable state; the "which state do you live in" pre-item is rendered as if the persona had answered with their assigned state (or "Prefer not to say" under Case 4).</li>
+</ul></div>
+<div class="b" id="L105" data-from="105" data-to="107"><span class="n">105</span><ul>
+<li><strong>E.2 Survey walk-through</strong> — one item/call vs blocks vs whole survey; context carry-over; item/option ordering &amp; randomization; scale display; attention/comprehension handling:
+  <strong>Primary entry (independent-block, <code>qwen27b_v1_indblocks</code>):</strong> pretreatment (if enabled) and stimulus exposure answered first (KV cache at this point), then each of the 13 outcome blocks (one per survey page) is answered in its own separate call, each starting from the KV cached state, without any other block's answers, a deliberate anchoring/coupling mitigation. 
+  Item/option ordering and randomization are deterministic per (agent, condition) via a seeded hash (reproducible, not re-randomized on repeat runs); sliders are 0–100 integers with endpoints (and occasionally the midpoint) labeled; choice items list symbol-coded options. Attention/comprehension-check items are not simulated (out of scope per the benchmark's own FAQ).</li>
+</ul></div>
+<div class="b" id="L109" data-from="109" data-to="110"><span class="n">109</span><ul>
+<li><strong>E.3 Response elicitation</strong> — free text / constrained choice / structured output / token log-probabilities (if logprobs: normalization &amp; mapping):
+  Structured output: each item is answered as a fixed-format text block (<code>**title: ...** **explanation: ...** **answer: ...** **speculation: ...**</code>), parsed by a tolerant parser (case-insensitive keys, flexible field order/formatting). </li>
+</ul></div>
+<div class="b" id="L112" data-from="112" data-to="112"><span class="n">112</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L113" data-from="113" data-to="114"><span class="n">113</span><ul>
+<li><strong>F.1 Runs &amp; seeds</strong> — runs per respondent/item/estimate; seeds; reproducibility under identical settings:
+  One run per respondent × condition (no repeated sampling). Base seed 20260818; per-(agent, condition[, step, attempt]) seeds are derived deterministically (SHA-256-based hash of the base seed + identifiers), so a re-run against the identical model/settings uses identical per-call seeds — reproducible modulo any provider/serving-side nondeterminism (e.g. batching effects on a GPU inference server, which are outside the seed's control).</li>
+</ul></div>
+<div class="b" id="L116" data-from="116" data-to="117"><span class="n">116</span><ul>
+<li><strong>F.2 Aggregation rule</strong> — how multiple generations become submitted values (mean/median/mode/first/sampled/…):
+  N/A - no aggregations were performed.</li>
+</ul></div>
+<div class="b" id="L119" data-from="119" data-to="119"><span class="n">119</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L120" data-from="120" data-to="121"><span class="n">120</span><ul>
+<li><strong>G.1 Human validation</strong> — any human review of outputs (often N/A):
+  N/A — no human reviewed or edited individual model outputs. </li>
+</ul></div>
+<div class="b" id="L123" data-from="123" data-to="125"><span class="n">123</span><ul>
+<li><strong>G.2 Post-processing</strong> — parsing rules; handling of refusals/malformed/missing/out-of-range; exclusions; for approaches that generate individual responses, the resulting effective N per condition (descriptive disclosure, not a scoring input):
+  Up to 3 attempts per step to obtain a fully-parsed, complete answer set from the primary model; on persistent parse failure an optional "strict cleanup" pass by a smaller model is attempted (but was never needed). A session is marked complete only if every step parsed completely; otherwise partial (some items missing, left as NA) or failed. Any partial/failed sessions identified after a run were individually re-run (<code>--only-agents</code>) rather than backfilled or dropped. Effective N: 1,000 respondents × 17 conditions for the 
+  <strong>[CHECK ONCE WE KNOW]</strong></li>
+</ul></div>
+<div class="b" id="L127" data-from="127" data-to="128"><span class="n">127</span><ul>
+<li><strong>G.3 Calibration corrections</strong> — any post-hoc scaling/shifting/debiasing and exactly what data it was fit on (cross-ref H/I):
+  N/A. No post-hoc scaling, shifting, or debiasing applied to any submitted value.</li>
+</ul></div>
+<div class="b" id="L130" data-from="130" data-to="130"><span class="n">130</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L131" data-from="131" data-to="132"><span class="n">131</span><ul>
+<li><strong>H.1 Fine-tuning data</strong> — exact corpus (hashes/DOIs), hyperparameters, checkpoints:
+  N/A — no fine-tuning.</li>
+</ul></div>
+<div class="b" id="L134" data-from="134" data-to="135"><span class="n">134</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora</strong> — exact document set in context / indexed, archived in the deposit:
+  No external retrieval corpus or index. Each persona's own Reddit post/comment history is included directly in-context as part of the prompt (constructed during profile-building, cross-ref D.1/D.2) — not retrieved from an external index at inference time.</li>
+</ul></div>
+<div class="b" id="L138" data-from="138" data-to="138"><span class="n">138</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L139" data-from="139" data-to="140"><span class="n">139</span><ul>
+<li><strong>I.1 Competing interests ★</strong> — funding, in-kind compute/model access, relationships with LLM-interested entities:
+  N/A - no competing interests.</li>
+</ul></div>
+<div class="b" id="L142" data-from="142" data-to="145"><span class="n">142</span><ul>
+<li><strong>I.2 External human data †</strong> — all external human datasets that informed the approach anywhere (training/fine-tuning/retrieval/ICL/calibration):
+  Used only as marginal-level diagnostics/validation targets, not for training/fine-tuning/retrieval/ICL: (1) 2024 ACS/PUMS person records (Census Bureau) and CES (Cooperative Election Study, Harvard Dataverse): census-matching target distributions for the stratified sample; 
+  (2) Waller &amp; Anderson's (2021) published subreddit-level community-embedding scores: prior signal for demographic inference; 
+  (3) the Voelkel et al. (2025) climate-message megastudy (13,821 real respondents): used <em>only</em> in our external validation testbed to test respondent-realism before running against this study's sealed data (cross-ref J.1), never as input to the actual submitted predictions.</li>
+</ul></div>
+<div class="b" id="L147" data-from="147" data-to="148"><span class="n">147</span><ul>
+<li><strong>I.3 Blinding attestation ★</strong> — <strong>mandatory.</strong> Signed attestation that no team member accessed, solicited, or was shown any human outcome data from this study, including pilots, before the prediction lock:
+  We attest that no team member accessed, solicited, or was shown any human outcome data from this study, including pilots, before the prediction lock. The signed form is attached.</li>
+</ul></div>
+<div class="b" id="L150" data-from="150" data-to="151"><span class="n">150</span><ul>
+<li><strong>I.4 Contamination note †</strong> — training cutoff of every model vs public release dates of this project's materials; note any known exposure:
+  Per the models own answer: around January 2025. No official knowlede cutoff is reported in the model card.</li>
+</ul></div>
+<div class="b" id="L153" data-from="153" data-to="153"><span class="n">153</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L154" data-from="154" data-to="156"><span class="n">154</span><ul>
+<li><strong>J.1 Design-space search †</strong> — how the final pipeline was chosen: how many configurations tried, internal validation criterion, what data it ran against:
+  The independent-block battery design (this submission's primary entry) was chosen over a sequential single-chain design (secondary-1 entry) based on validation against a held-out real-respondent task: the <em>Voelkel et al (2025)</em> climate-message megastudy (13,821 real respondents, real ground truth, via the <em>Ashokkumar et al (2026)</em> benchmark). 
+  Motivation to compare both approaches was the concern that within one long call chain, later answers may anchor on earlier ones in an unrealistic way.</li>
+</ul></div>
+<div class="b" id="L158" data-from="158" data-to="158"><span class="n">158</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L159" data-from="159" data-to="160"><span class="n">159</span><ul>
+<li><strong>K.1 Code &amp; materials</strong> — link/DOI, secrets removed, determinism/seeds documented (also record the link in <code>metadata.json</code> → <code>code_repository</code> / <code>code_doi</code>):
+  https://github.com/elenasolar/Possum_SiliconSampling_independant </li>
+</ul></div>
+<div class="b" id="L162" data-from="162" data-to="163"><span class="n">162</span><ul>
+<li><strong>K.2 Raw output logs †</strong> — complete unprocessed model responses archived, hashed, time-stamped (required for Tiers 1–2, public or escrowed; Tier 3 where intermediate generations exist; oversized logs may be a separate linked Zenodo upload):
+  Complete model full prompt, full raw response, tokens, timing exceed GitHub's 2GB per-file limit (5.8GB) and are deposited separately on Zenodo: 10.5281/zenodo.22178747</li>
+</ul></div>
+<div class="b" id="L165" data-from="165" data-to="169"><span class="n">165</span><ul>
+<li><strong>K.3 Computational resources</strong> — API-call counts, total tokens, cost, compute time:
+  Independant Block approach: 229,010 API calls
+  Runtime ~31h.
+  Input Tokens: 1,396,233,357
+  Output Tokens: 88,273,229</li>
+</ul></div>
+<div class="b" id="L171" data-from="171" data-to="176"><span class="n">171</span><h2>L · Disclosure class</h2>
+<p>Each item above is deposited as <strong>public</strong>, <strong>escrowed</strong> (sealed from the public but available to the
+core team and auditors under confidentiality, with a public SHA-256 hash + timestamp so the lock is
+still verifiable — an embargo with a sunset date is encouraged), or <strong>withheld</strong> (permitted only for
+items marked neither ★ nor †). Your entry's class is set by its <strong>most restricted item</strong> and recorded
+in <code>metadata.json</code> → <code>disclosure_class</code> (and <code>escrow_doi</code> if anything is escrowed):</p></div>
+<div class="b" id="L177" data-from="177" data-to="177"><span class="n">177</span><ul>
+<li><strong>A · Open</strong> — all items public. Full results-table standing; all features enter the design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L178" data-from="178" data-to="178"><span class="n">178</span><ul>
+<li><strong>B · Escrowed</strong> — some items sealed but every item is available to the core team/auditors under confidentiality. Full standing with an <em>escrowed</em> badge; only publicly disclosed features enter the design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L179" data-from="179" data-to="179"><span class="n">179</span><ul>
+<li><strong>C · Sealed</strong> — one or more permitted items withheld even from escrow. Scored and reported with a <em>not independently verifiable</em> flag; excluded from the approach catalogue and design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L181" data-from="181" data-to="182"><span class="n">181</span><p>★ items must always be public (never escrowed or withheld); † items must be at minimum escrowed. Full
+policy: &lt;https://janpfander.github.io/llm_predictions_megastudy/#disclosure&gt;</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

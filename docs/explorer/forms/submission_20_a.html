@@ -1,0 +1,620 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 20a</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 20a</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22220905" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1></div>
+<div class="b" id="L3" data-from="3" data-to="3"><span class="n">3</span><p><strong>team_X · Tier 1 · entry <code>primary</code> · interview-agent per-respondent simulation (GABM architecture, 4 items per call, numbers-only output)</strong></p></div>
+<div class="b" id="L5" data-from="5" data-to="10"><span class="n">5</span><blockquote>
+<p>Items marked <strong>★</strong> must be <strong>public</strong>; <strong>†</strong> must be at minimum <strong>escrowed</strong>. The original
+blank template is kept as <code>registration.template.md</code>.</p>
+<p>Several items are captured at run time in <code>code/output/gpt-5.4-mini_D_chunk4/run_summary.json</code>
+— B.2, B.3, F.1, G.2 and K.3 quote it. Run-dependent values below are taken from that file (the aggregate of the 15 resumable
+slices in which the run executed; per-slice files under <code>slices/</code>).</p>
+</blockquote></div>
+<div class="b" id="L12" data-from="12" data-to="12"><span class="n">12</span><hr /></div>
+<div class="b" id="L14" data-from="14" data-to="14"><span class="n">14</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L16" data-from="16" data-to="19"><span class="n">16</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L21" data-from="21" data-to="24"><span class="n">21</span></div>
+<div class="b" id="L26" data-from="26" data-to="39"><span class="n">26</span><ul>
+<li><strong>0.2 Plain-language summary ★</strong> — We simulate the megastudy's respondents with "interview
+  agents": for each of 1,052 real U.S. adults who gave a two-hour life-story interview in the
+  Generative Agent Bank study (Park et al.), we place the full verbatim interview transcript in
+  front of a language model, tell the model that this person then took part in an online survey,
+  show it exactly the screens a participant saw in one of the 17 conditions (one of the 16
+  intervention texts, or one of the three off-topic control texts, bracketed by the survey's own
+  transition screens), and ask it to predict the number this particular person would have given
+  on each of the 44 post-treatment survey items, four items at a time (11 calls per person and
+  condition, as in the original architecture). The model returns only the numbers. Every
+  interviewee is simulated in all 17 conditions, so the synthetic sample is 17,884 respondent ×
+  condition rows, 1,052 per condition. No demographic template, persona summary, expert
+  reflection, fine-tuning, retrieval, or written chain of thought is used; whatever the model
+  knows about the person comes from what the person said in their interview. Nothing was tuned
+  against outcome data, because none exists outside the sealed human study.</li>
+</ul></div>
+<div class="b" id="L41" data-from="41" data-to="45"><span class="n">41</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★</strong> — <strong>Tier 1</strong> (individual-level synthetic data).
+  Per-respondent simulation; personas conditioned on full interview transcripts of real people;
+  single model, single provider; zero-shot with respect to this study (no in-context examples,
+  no retrieval, no fine-tuning); numbers-only structured output; four items per call (GABM's <code>chunk_size=4</code>, 11 calls per
+  respondent × condition); within-subjects design (each persona in all 17 conditions).</li>
+</ul></div>
+<div class="b" id="L47" data-from="47" data-to="93"><span class="n">47</span><ul>
+<li><strong>0.4 Pipeline diagram</strong> — ordered steps, input → transformation → output:
+  1. <strong>Load the persona pool.</strong> <code>code/gabm_data.py</code> reads the GABM release from a directory
+     <em>outside</em> the repository (<code>DATA/GABM/</code>): <code>interviews.parquet</code> (1,052 transcripts, mean
+     ≈17,400 tokens) and <code>human_responses.parquet</code> (the interviewees' own GSS answers, wave 1).
+     Each participant receives an opaque <code>profile_id</code> = <code>p_</code> + first 16 hex characters of
+     SHA-256(salt | GABM pid). The pid → <code>profile_id</code> crosswalk is written to <code>DATA/</code> only and is
+     <strong>never deposited</strong> (it is the re-identification key).
+  2. <strong>Map moderators.</strong> <code>code/moderators.py</code> maps each interviewee's GSS wave-1 answers (Age,
+     SEX, RACE × HISPANIC, DEGREE, INCOME × FINRELA, PARTYID) onto the benchmark's six moderator
+     columns using the exact level strings of <code>scripts/lib/submission_spec.R</code> (crosswalk and its
+     four declared limitations in D.1). Unmappable values stay empty rather than being guessed;
+     in the deposited pool all 1,052 map.
+  3. <strong>Extract stimuli.</strong> <code>code/extract_stimuli.py</code> reads the shipped <code>survey/questionnaire.txt</code>,
+     splits on the <code>### &lt;title&gt;</code> headers, keeps the 16 interventions named in
+     <code>submission_spec.R</code> plus the three control filler texts, strips authoring scaffolding, and
+     writes <code>code/stimuli.py</code> (see E.1).
+  4. <strong>Build prompts.</strong> <code>code/interview_prompts.build_prompt()</code> composes one flat user message
+     per (persona × condition × 4-item chunk): transcript → delimited block containing the
+     pre-transition screen, the condition text, and the post-transition screen → task
+     instruction → the chunk's four items with their ranges, endpoint labels and orientation
+     warnings (numbered by their position in the full 44-item list) → a literal JSON skeleton
+     naming those four keys. The 11 chunks follow the codebook item order (items 1–4, 5–8, …,
+     41–44). Templates deposited under <code>code/output/_pilot/</code> (C.1).
+  5. <strong>Pre-flight assertions.</strong> <code>interview_prompts.assert_assembly()</code> runs before any paid call:
+     the 17 condition prompts are pairwise distinct and each contains its own stimulus inside the
+     delimiters; two personas' prompts differ and each contains its own transcript; all 44 items
+     and the three orientation/scale warnings are present; both transition screens appear exactly
+     once, bracketing the stimulus. A failure aborts the run.
+  6. <strong>Call the API.</strong> <code>code/run_full.py</code> + <code>code/interview_client.py</code>: one <code>chat.completions</code>
+     request per (persona × condition × chunk) — 11 sequential requests per cell, 196,724 in
+     total — single user message, no system prompt, <code>response_format={"type":"json_object"}</code>,
+     provider-default sampling, persona-major ordering (a persona's 11 × 17 calls run
+     back-to-back so the transcript prefix is served from the provider's prompt cache),
+     128 concurrent workers over cells. The run was executed in 15 resumable slices of
+     ≤2 minutes (<code>--time-budget</code>, resumed by (respondent, condition)); slicing affects
+     scheduling only, never a prompt or a reply. Each raw reply is appended verbatim to
+     <code>responses.jsonl</code> with its token usage.
+  7. <strong>Parse.</strong> <code>interview_prompts.parse_reply()</code>: strict JSON parse, fallback to the first
+     <code>{...}</code> block, then a structure-blind regex salvage; values clipped to each item's declared
+     range; up to 3 re-asks when a reply does not yield all four of its items (G.2). The 11
+     replies of a cell are merged into one record.
+  8. <strong>Build the submission.</strong> <code>code/to_tiers.py</code> computes the constructed variables exactly as
+     <code>codebook.csv</code> defines them (four trust subscale means → <code>trust_multidimensional</code> as the
+     mean of the four subscales; <code>funding_perceptions = 100 − funding_5</code>; the <code>*_mean</code>
+     composites; <code>newsletter_signup</code> as 0/1), joins the moderators, writes
+     <code>predictions/team_X_T1_primary_v1.csv</code> (33 columns) and prints its SHA-256; <code>make manifest</code>
+     records it in <code>metadata.json</code>; <code>make check</code> validates.</li>
+</ul></div>
+<div class="b" id="L95" data-from="95" data-to="100"><span class="n">95</span><ul>
+<li><strong>0.5 Coverage ★</strong> — Planned <strong>17,884 rows = 1,052 personas × 17 conditions</strong> (control + all
+  16 interventions), i.e. <strong>1,052 per intervention and 1,052 in control</strong>, above the benchmark's
+  precision floor of 500 / 1,000. Deposited: <strong>17,884 rows, exactly 1,052 in every one of the 17 conditions</strong>, 1,052 distinct
+  <code>profile_id</code>s. All 13 outcomes are present for every row (rows with an incomplete item vector are dropped, not
+  blank-filled — see G.2). Full coverage of all 16 interventions × 13 outcomes; <code>to_tiers.py</code>
+  warns if any condition is absent and <code>make check</code> enforces the grid.</li>
+</ul></div>
+<div class="b" id="L102" data-from="102" data-to="102"><span class="n">102</span><h2>A · Scope of LLM use</h2></div>
+<div class="b" id="L104" data-from="104" data-to="109"><span class="n">104</span><ul>
+<li><strong>A.1 Purpose</strong> — LLMs are used at exactly <strong>one</strong> stage: predicting the 44 item answers of each
+  simulated respondent (step 6). Persona construction (real transcripts, not generated), moderator
+  mapping, stimulus extraction, prompt assembly, parsing, composite construction and file
+  assembly are deterministic Python. No LLM was used to summarise the interviews (GABM's own
+  summaries were available and deliberately <strong>not</strong> used), to digest literature, or to optimise
+  prompts.</li>
+</ul></div>
+<div class="b" id="L111" data-from="111" data-to="114"><span class="n">111</span><ul>
+<li><strong>A.2 Degree of automation ★</strong> — <strong>Fully automated at prediction time; no human in the loop.</strong>
+  Once <code>run_full.py</code> is launched, prompt construction, the API calls, parsing and file assembly
+  run without intervention; no human inspected, edited, re-ran or selected among model outputs
+  for any respondent. Human effort was confined to the design phase (J.1).</li>
+</ul></div>
+<div class="b" id="L116" data-from="116" data-to="116"><span class="n">116</span><h2>B · Model / system details</h2></div>
+<div class="b" id="L118" data-from="118" data-to="122"><span class="n">118</span><ul>
+<li><strong>B.1 Model name(s)</strong> — <strong><code>gpt-5.4-mini-2026-03-17</code></strong> (OpenAI; dated snapshot), accessed via
+  the OpenAI <code>chat.completions</code> API. Documentation:
+  &lt;https://developers.openai.com/api/docs/models/gpt-5.4-mini&gt;. <strong>One model produced the entire
+  submission</strong>; no other model contributed to any deposited value. (A second model,
+  <code>gpt-5.6-sol</code>, was run only in the 34-call design pilot described in J.1.)</li>
+</ul></div>
+<div class="b" id="L124" data-from="124" data-to="129"><span class="n">124</span><ul>
+<li><strong>B.2 Access &amp; context mode</strong> — OpenAI <code>chat.completions</code> API via the official Python SDK
+  (<code>openai</code> 1.102). <strong>Stateless</strong>: one single-turn user message per request, no system message,
+  no conversation history, no memory across requests. Requests for one persona share the
+  transcript prefix and are routed with <code>prompt_cache_key = profile_id</code> so the provider's prompt
+  cache can serve it; caching affects cost only, not content. <strong>Exact call window (UTC):</strong> 2026-08-31 09:43:15 → 10:13:58 (<code>run_summary.json</code> →
+  <code>call_window_utc</code>; 15 slices, listed in <code>execution.slice_detail</code>).</li>
+</ul></div>
+<div class="b" id="L131" data-from="131" data-to="140"><span class="n">131</span><ul>
+<li><strong>B.3 Configuration</strong> — from <code>run_summary.json</code> → <code>configuration</code>: <code>temperature</code>, <code>top_p</code> and
+  <code>seed</code> <strong>not set</strong> (provider defaults); <strong><code>reasoning_effort</code> not set</strong> (provider default — for
+  this model the API reported <strong>0 reasoning tokens</strong> over the whole run
+  (<code>tokens.output_reasoning</code>), i.e. no hidden deliberation; the 34-call pilot likewise reported
+  0 for this model);
+  <code>max_completion_tokens: 16000</code>; <code>response_format: json_object</code>; no penalties or stop
+  sequences; <strong>1 completion per request, 11 requests per (persona × condition)</strong> — four items each, issued
+  sequentially within the cell; up to 5 transport retries with exponential backoff; up to 3
+  re-asks when a reply does not yield all four items (G.2). 128 concurrent workers over cells;
+  <code>max_connections 256</code>.</li>
+</ul></div>
+<div class="b" id="L142" data-from="142" data-to="145"><span class="n">142</span><ul>
+<li><strong>B.4 Customization</strong> — <strong>None.</strong> No fine-tuning or adaptation, no RAG, no automated prompt
+  optimisation, no tool use, no web search, no agentic scaffold. Standard inference against a
+  hosted model. (GABM's optional components — expert "reflections" and interview summaries — are
+  not used; see D.2.)</li>
+</ul></div>
+<div class="b" id="L147" data-from="147" data-to="150"><span class="n">147</span><ul>
+<li><strong>B.5 Persistent memory</strong> — <strong>No.</strong> Each request is independent; nothing persists across the
+  17,884 calls. In particular, a persona's 17 condition calls do not see each other: the
+  within-subjects design is implemented as 17 independent stateless requests, not one
+  conversation.</li>
+</ul></div>
+<div class="b" id="L152" data-from="152" data-to="152"><span class="n">152</span><ul>
+<li><strong>B.6 Inference stack</strong> — <strong>N/A.</strong> Hosted provider API.</li>
+</ul></div>
+<div class="b" id="L154" data-from="154" data-to="154"><span class="n">154</span><ul>
+<li><strong>B.7 Ensembles</strong> — <strong>None.</strong> Single model, single generation per cell, no aggregation.</li>
+</ul></div>
+<div class="b" id="L156" data-from="156" data-to="156"><span class="n">156</span><h2>C · Prompts</h2></div>
+<div class="b" id="L158" data-from="158" data-to="170"><span class="n">158</span><ul>
+<li><strong>C.1 Exact prompts</strong> — The prompt is one template with two slots and an item block. It is
+  deposited verbatim, with the slots unfilled, as
+  <strong><code>code/output/_pilot/prompt_TEMPLATE_variantD_chunk4.txt</code></strong> — the 11 per-call templates of
+  the run, one per 4-item chunk, exactly as sent apart from the two slots. The same template with
+  all 44 items in one block (<code>prompt_TEMPLATE_variantD.txt</code>) and the two pilot output
+  alternatives are deposited beside it (<code>prompt_TEMPLATE_variantA.txt</code>, GABM's full output architecture with
+  <code>Range Interpretation</code>, <code>Reasoning</code> and a question echo; <code>prompt_TEMPLATE.txt</code>, variant C with a
+  written <code>Reasoning</code> field). <code>python code/interview_prompts.py --dry-run</code> regenerates all three
+  from <code>interview_prompts.py</code>, which is the authoritative source. The two slots are filled at run
+  time with (i) one participant's complete interview transcript and (ii) the condition text of
+  <code>code/stimuli.py</code>; filled prompts embed third-party interview data and are therefore <strong>not</strong>
+  deposited (see I.2, K.2), but every deposited reply is keyed by <code>profile_id</code> and <code>condition</code>,
+  which together determine the prompt exactly.</li>
+</ul></div>
+<div class="b" id="L172" data-from="172" data-to="185"><span class="n">172</span><p><strong>Was the prompt iteratively refined?</strong> Yes, in a limited and fully disclosed sense, and
+  never against outcome data (none exists). The starting point is GABM's verbatim numeric-item
+  template, recovered from the 6,623 stored prompts in the GABM release
+  (<code>prompt_exemplars.parquet</code>). It was adapted before the first paid call (condition text
+  inserted, orientation and scale warnings added because <code>Range Interpretation</code> was being cut;
+  see E.1/E.3). A <strong>34-call pilot on two participants and one condition</strong> (J.1) was then
+  inspected for <em>format and orientation only</em>: whether replies parsed, whether <code>distrust_post</code>
+  came back low where <code>trust_post</code> was high, whether <code>donation_ams</code> stayed within $0–10 and
+  <code>newsletter_signup</code> within {0, 1}. Two changes followed that inspection: the stimulus block was
+  wrapped in explicit <code>BEGIN/END TEXT SHOWN TO PARTICIPANT</code> delimiters with a note that
+  instructions inside were addressed to the participant (several stimuli end with reflection
+  questions the model could otherwise take as instructions to itself), and the survey's two
+  transition screens were restored verbatim around the stimulus. No change was made in response
+  to the <em>values</em> predicted, which cannot be evaluated without ground truth.</p></div>
+<div class="b" id="L187" data-from="187" data-to="189"><span class="n">187</span><ul>
+<li><strong>C.2 System-wide instructions</strong> — <strong>None.</strong> No system message is sent; the whole prompt is one
+  user message, matching GABM's own layout (none of the 6,623 stored GABM prompts uses a system
+  message).</li>
+</ul></div>
+<div class="b" id="L191" data-from="191" data-to="201"><span class="n">191</span><ul>
+<li><strong>C.3 Prompt-design rationale</strong> — The design is a deliberate transfer test of a published
+  architecture: GABM's interview-agent prompt is kept as close to verbatim as the task allows
+  (transcript first, then the task, then the items, then a JSON skeleton; the "don't over think
+  it, use your system 1 thinking" instruction is GABM's), and the benchmark's stimulus is inserted
+  in the one place a treatment can go — between the interview and the questions — framed exactly
+  as the participant experienced it (the two transition screens). Each item shows its own range
+  and endpoint labels because the 44 items mix 0–100 sliders, a $0–10 donation and a 0/1
+  choice; four items per call reproduces GABM's <code>chunk_size=4</code> administration; explicit
+  orientation warnings replace the person-invariant <code>Range Interpretation</code> step
+  (E.3). Numbers-only output was chosen for data-governance reasons (J.1): a written per-item
+  rationale would quote personal detail from real people's interviews into a public log.</li>
+</ul></div>
+<div class="b" id="L203" data-from="203" data-to="203"><span class="n">203</span><h2>D · Persona / profile construction (Tiers 1–2)</h2></div>
+<div class="b" id="L205" data-from="205" data-to="212"><span class="n">205</span><ul>
+<li><strong>D.1 Profile source</strong> — <strong>Real people, not constructed profiles.</strong> The persona pool is the
+  <strong>Generative Agent Bank</strong> of Park et al. (I.2): 1,052 U.S. adults, recruited by the original
+  authors as a stratified sample of the U.S. population, each of whom completed a two-hour
+  AI-led life-story interview (the American Voices Project protocol) and, separately, the GSS
+  core questionnaire. <strong>The persona is the verbatim interview transcript</strong>; no other profile
+  text is constructed. The six benchmark moderator columns are <strong>not</strong> stated in the prompt —
+  they are attached to the output row afterwards from the interviewee's own GSS wave-1 answers,
+  via the crosswalk in <code>code/moderators.py</code>:</li>
+</ul></div>
+<div class="b" id="L214" data-from="214" data-to="221"><span class="n">214</span><table>
+<thead>
+<tr>
+<th>benchmark column</th>
+<th>GSS source</th>
+<th>rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gender</code></td>
+<td>SEX</td>
+<td>Male → Male, Female → Female (no "Other" exists in the source)</td>
+</tr>
+<tr>
+<td><code>age_band</code></td>
+<td>Age</td>
+<td>18-29 / 30-44 / 45-59 / 60+</td>
+</tr>
+<tr>
+<td><code>race</code></td>
+<td>RACE × HISPANIC</td>
+<td>Hispanic → Hispanic / Latino (takes precedence); White → White / Caucasian; Black → Black / African American; Other → Other</td>
+</tr>
+<tr>
+<td><code>education</code></td>
+<td>DEGREE</td>
+<td>Less than high school; High school → High school diploma / GED; Associate/junior college → Some college or Associate's degree; Bachelor's → Bachelor's degree; Graduate → Master's degree / Professional degree</td>
+</tr>
+<tr>
+<td><code>income</code></td>
+<td>INCOME × FINRELA</td>
+<td>any bracket below "$25,000 or more" → Less than $30,000; at the ceiling, self-rated relative income decides: far below/below average → $30,000 to $55,999; average → $56,000 to $99,999; above average → $100,000 to $167,999; far above average → $168,000 or more</td>
+</tr>
+<tr>
+<td><code>party</code></td>
+<td>PARTYID (7-point)</td>
+<td>strong / not very strong Republican → Republican; strong / not very strong Democrat → Democrat; the three Independent categories (incl. leaners) → Independent; other party → Other</td>
+</tr>
+</tbody>
+</table></div>
+<div class="b" id="L223" data-from="223" data-to="232"><span class="n">223</span><p><strong>Four declared limitations</strong>, all consequences of staying faithful to the source rather than
+  fabricating cells: (1) <strong><code>Asian / Asian American</code> has zero rows</strong> — the GSS race variable in
+  this release is White / Black / Other, so Asian interviewees sit in <code>Other</code>; (2) <strong><code>gender =
+  Other</code> has zero rows</strong>; (3) <strong><code>Doctorate degree / Ph.D.</code> has zero rows</strong> — GSS <code>DEGREE</code> has a
+  single <code>Graduate</code> level, mapped wholesale to Master's/Professional; (4) <strong>income is skewed to
+  the bottom bracket</strong> (≈48% <code>Less than $30,000</code> vs ≈25% in the census target) because the GSS
+  income brackets are historical nominal dollars, and <strong><code>$168,000 or more</code> holds ≈16 rows</strong>,
+  below the 30-respondent threshold, so the parity-gap analysis will skip and name it. Empty
+  levels are structurally valid for the validator; they will appear as named gaps in the
+  subgroup analyses. Condition assignment: see D.3.</p></div>
+<div class="b" id="L234" data-from="234" data-to="242"><span class="n">234</span><ul>
+<li><strong>D.2 Profile verbalization</strong> — <strong>Verbatim transcript, nothing else.</strong> The full interview
+  transcript (mean ≈17,400 tokens, <code>Interviewer:</code> / <code>Interviewee:</code> turns) is inserted unedited.
+  No template rendering of demographics, no generated narrative, no GABM interview summary
+  (GABM's own ablation grid tests a summary-based agent as a <em>separate</em> <code>summary</code> condition,
+  distinct from the interview conditions; we use the transcript, not the summary. Their
+  <code>summary_frac</code> provenance field reads 0.0 for all 334 runs including that condition, so it
+  cannot be used to infer which runs used summaries and we do not rely on it), and <strong>no expert
+  reflections</strong> (GABM's seven expert personas are a behavioural economist, a demographer, a
+  political scientist, a social psychologist and a sociologist, in two prompt variants each).</li>
+</ul></div>
+<div class="b" id="L244" data-from="244" data-to="258"><span class="n">244</span><p><strong>Why they are omitted.</strong> The decision followed from E.3. Tier 1 obliges us to deposit the
+  complete raw model output (K.2), and a written per-item <code>Reasoning</code> field would carry real
+  interviewees' personal details into that public log, so the reasoning field was dropped on
+  data-governance grounds (J.1). Having removed the generated-text layer of GABM's scaffold for
+  that reason, we also omit the expert-reflection layer, so that the design is a clean
+  single-factor one rather than a partial mixture. We do <strong>not</strong> claim the reflections are
+  irrelevant to this topic — a social psychologist or political scientist plausibly is relevant
+  to trust in scientists — only that including them would reintroduce a second scaffold whose
+  contribution we could not separate from the interview's, and that any rule for choosing which
+  expert to route to a climate-trust study would be ours rather than GABM's. GABM themselves ran
+  the full-interview agent <strong>both ways</strong>, as a designed ablation pair
+  (<code>interview_minus_reflection</code> and <code>interview_w_reflection</code>, both at <code>interview_frac = 1.0</code>,
+  <code>chunk_size = 4</code>, in both their <code>gss</code> and <code>gss_numerical</code> studies), so a reflection-free
+  interview agent is one of their own studied configurations. Their released metrics are not
+  broken out by condition, so <strong>we make no claim about which of the two scored better.</strong></p></div>
+<div class="b" id="L260" data-from="260" data-to="261"><span class="n">260</span><p>The moderator values therefore reach the model only insofar as the person mentioned them in
+  their interview.</p></div>
+<div class="b" id="L263" data-from="263" data-to="270"><span class="n">263</span><p><strong>What the omissions add up to.</strong> Dropping the expert reflections here and the written
+  <code>Reasoning</code> field in E.3 leaves the <em>minimal</em> interview-conditioning design: the interview
+  transcript is the only thing that distinguishes one simulated respondent from another, and no
+  generated intermediate text stands between the transcript and the number. Neither omission was
+  chosen on predictive performance, which cannot be measured here. The consequence is worth
+  stating, because it is what this entry contributes to the benchmark: it estimates what <strong>life-story interview conditioning alone</strong> buys, unconfounded
+  with a reasoning scaffold or an expert-commentary layer. Approaches that bundle those together
+  cannot separate their contributions; this one can be read directly against them.</p></div>
+<div class="b" id="L272" data-from="272" data-to="280"><span class="n">272</span><ul>
+<li><strong>D.3 Assignment &amp; weighting</strong> — <strong>1,052 personas, each simulated in all 17 conditions</strong>
+  (full within-subjects reuse; 17 independent stateless calls per persona). Control respondents
+  receive one of the three filler texts, assigned uniformly at random by
+  SHA-256(<code>profile_id</code>) mod 3 (≈350 per filler). <strong>No weighting, raking or matching</strong> to the
+  benchmark's census quota table: the sample is GABM's stratified U.S. sample as recruited.
+  Consequences to note for the analysts: rows are <strong>not independent across conditions</strong> (the
+  same 1,052 people appear in every condition), so the organizers' HC2 standard errors on the
+  submission side are mis-specified; this affects only the noise-corrected calibration slope
+  β_adj, not the point estimates. Within a condition every row is a distinct person.</li>
+</ul></div>
+<div class="b" id="L282" data-from="282" data-to="282"><span class="n">282</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L284" data-from="284" data-to="305"><span class="n">284</span><ul>
+<li><strong>E.1 Stimulus presentation</strong> — <strong>Verbatim</strong>, extracted programmatically from the shipped
+  <code>survey/questionnaire.txt</code> (<code>code/extract_stimuli.py</code> → <code>code/stimuli.py</code>), and presented
+  exactly as the participant met it: the survey's pre-condition transition screen ("You are now
+  moving on to a different section of the study…"), the condition text, and the post-condition
+  transition screen ("You are now moving on to the final section…"), all inside
+  <code>--- BEGIN/END TEXT SHOWN TO PARTICIPANT ---</code> delimiters preceded by one sentence explaining
+  that any instructions inside were addressed to the participant. <strong>Control:</strong> each control
+  respondent sees exactly one of the three off-topic fillers (neckties / baseball / dances), as
+  in the survey. Editorial decisions, all made before any paid call: (1) <strong><code>Extreme weather
+  predictions</code> is state-adaptive</strong> and cannot be shown verbatim as one text; we present the
+  participant-facing introduction with the placeholders filled (state = Texas, "states with high
+  or recurrent flood risk") plus the flood case verbatim — the version shown to participants in
+  27 states plus D.C., the largest group — prefaced by a bracketed note stating that the hazard
+  was tailored to the respondent's state. We note the limitation that this sentence names a
+  state regardless of where the interviewee actually lives, which their transcript may
+  contradict. (2) <strong>Authoring scaffolding stripped:</strong> the transcriber's <code>NOTE</code> header on the
+  weather arm, its case-assignment logic and state list, everything marked <code>[not displayed to
+  participants]</code>, and the one Qualtrics display instruction (<code>[Randomize …]</code> in <code>Consensus</code>).
+  (3) <strong>Page-break markers normalised</strong> to one consistent marker. Retained verbatim because the
+  source does not flag them as undisplayed: <code>Source:</code> lines, the <code>Summary:</code> block, and the
+  interactive estimate-then-reveal elicitations inside <code>High public trust</code>, <code>Consensus</code> and
+  <code>Funding</code> (which the model reads as material the participant saw, not as items to answer).</li>
+</ul></div>
+<div class="b" id="L307" data-from="307" data-to="327"><span class="n">307</span><ul>
+<li><strong>E.2 Survey walk-through</strong> — <strong>Four items per call, 11 calls per (persona × condition)</strong> —
+  GABM's own <code>chunk_size=4</code>. Each call repeats the transcript, the stimulus block and the task,
+  then asks four items; the 11 calls run sequentially in codebook order and are independent
+  (no context carries over between them; the model never sees its answers to earlier chunks).
+  Item order is the codebook's canonical order: the 12-item primary trust battery first (as in
+  the survey, spanning calls 1–3), then the secondary and tertiary blocks in a fixed order
+  (trust, distrust, funding, belief, general policy, policy role, institutional trust, concern,
+  specific policies, behaviors, donation, newsletter). Deviations from the human administration,
+  declared: (a) <strong>the human survey randomised the order of the secondary/tertiary blocks; the
+  prompt does not</strong>; (b) <strong>fixed 4-item chunks do not align with the survey's 13 screens</strong> — 6
+  of the 11 calls mix items from screens the participant saw separately, the 12-item primary
+  battery is split over three calls, and call 4 co-presents <code>trust_post</code> and <code>distrust_post</code>,
+  which humans answered on separate screens (this may make the pair more internally consistent
+  than in humans; relevant to the Tier-1 distribution metrics); (c) because chunks are
+  independent, the simulated respondent has no memory of its earlier answers, whereas a human
+  does. Each item shows its numeric range
+  and endpoint labels; explicit orientation warnings accompany <code>distrust_post</code> (reverse of the
+  trust items), <code>funding_5</code> (scored as printed; reverse-coded in cleaning), <code>donation_ams</code>
+  (dollars, 0–10) and <code>newsletter_signup</code> (0/1). <strong>No pre-treatment items, consent, attention
+  or AI-use filters are simulated</strong>; only the scored post-treatment items are asked. No context
+  carries across calls.</li>
+</ul></div>
+<div class="b" id="L329" data-from="329" data-to="338"><span class="n">329</span><ul>
+<li><strong>E.3 Response elicitation</strong> — <strong>Structured output.</strong> Provider JSON mode
+  (<code>response_format={"type":"json_object"}</code>) with the prompt ending in a literal skeleton
+  <code>{"13": {"Response": &lt;number&gt;}, "14": {…}, "15": {…}, "16": {…}}</code> — keyed by the four items'
+  numbers in the full 44-item list (call 4 shown). No free text, no constrained
+  choice, no token log-probabilities. Relative to GABM's numeric-item format, three output fields
+  are dropped: <code>Range Interpretation</code> (a description of who sits at each end of the scale —
+  person-invariant, identical for all 1,052 people; replaced by the explicit orientation warnings
+  in the question block), the question echo <code>"Q"</code> (non-informative), and the free-text
+  <code>Reasoning</code> sentence (person-specific; dropped for the data-governance reason in C.3/J.1).
+  GABM's <code>Option Choice</code> step does not apply to range items.</li>
+</ul></div>
+<div class="b" id="L340" data-from="340" data-to="353"><span class="n">340</span><p><strong>How far this departs from the source architecture, measured rather than asserted.</strong> In
+  GABM's own deposited prompt exemplars (n = 6,623), <strong>all 88 numeric-scale prompts used both
+  <code>Range Interpretation</code> and <code>Reasoning</code> (100%)</strong>; a numbers-only format occurs in GABM only
+  among categorical items (528 of 6,535, 8.1%). Every one of our 44 items is a numeric range,
+  so <strong>this entry's output format is a genuine deviation from the configuration GABM validated
+  for numeric items, not a variant they tested.</strong> (Their exemplar set is dominated by
+  categorical items, so it may under-represent numeric runs.) Stated plainly: what this entry
+  transfers from Park et al. is the <strong>core idea — conditioning a language model on a real
+  person's verbatim life-story interview</strong> — together with their persona pool, their
+  4-items-per-call chunking (E.2) and their transcript-only configuration (D.2). It does <strong>not</strong>
+  reproduce their generative-agent reasoning scaffold: no chain-of-thought output, no expert
+  reflections, no interview summaries. The published 0.83 normalized-accuracy result was
+  obtained <em>with</em> that scaffold, so it should not be read as a performance expectation for this
+  entry. The reason for dropping it is data governance (J.1), not cost or measured quality.</p></div>
+<div class="b" id="L355" data-from="355" data-to="355"><span class="n">355</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L357" data-from="357" data-to="364"><span class="n">357</span><ul>
+<li><strong>F.1 Runs &amp; seeds</strong> — <strong>One generation per (persona × condition × chunk)</strong>, i.e. each
+  item is answered exactly once per cell; no repeats. Sampling
+  parameters left at provider defaults (<code>temperature</code>, <code>top_p</code>, <code>seed</code> unset — current reasoning
+  models generally reject or ignore <code>temperature</code>, and forcing greedy decoding is undesirable), so
+  <strong>the run is not bit-reproducible</strong>; re-running would produce different numbers. Stability
+  comes from the sample size (1,052 per condition), not from per-call determinism.
+  <code>system_fingerprint</code> is recorded per reply where the provider returns one. Exact settings:
+  <code>run_summary.json</code> → <code>configuration</code>.</li>
+</ul></div>
+<div class="b" id="L366" data-from="366" data-to="369"><span class="n">366</span><ul>
+<li><strong>F.2 Aggregation rule</strong> — <strong>None: the single draw is the submitted value.</strong> No averaging
+  across generations, deliberately — averaging would shrink within-person variance, which is
+  exactly what the Tier-1 distribution metrics (variance ratio, OVL, KS, W1) measure. Composites
+  are the codebook's means of the submitted items.</li>
+</ul></div>
+<div class="b" id="L371" data-from="371" data-to="371"><span class="n">371</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L373" data-from="373" data-to="377"><span class="n">373</span><ul>
+<li><strong>G.1 Human validation</strong> — <strong>No human review of model outputs for any deposited value.</strong>
+  Design-phase checks: the pre-flight assertions of step 5 (which were verified to fire by
+  breaking the builder deliberately), and the 34-call pilot on two participants inspected for
+  format and orientation only (C.1, J.1). The parse/salvage path was tested offline against six
+  corruption modes × 12 replies (0 value mismatches against the intact parse).</li>
+</ul></div>
+<div class="b" id="L379" data-from="379" data-to="391"><span class="n">379</span><ul>
+<li><strong>G.2 Post-processing</strong> — Parsing (<code>parse_reply</code>): strict JSON parse → first <code>{…}</code> block →
+  structure-blind regex salvage that recovers <code>"n": {"Response": v}</code> pairs; numeric strings are
+  coerced. Handling: <strong>out-of-range</strong> values are <strong>clipped</strong> to the item's declared range and
+  counted (<strong>0 clipped values</strong> in the deposited run); <strong><code>newsletter_signup</code></strong> is rounded to 0/1;
+  <strong>missing items</strong> trigger up to 3 re-asks of the same chunk prompt within the run, keeping the
+  reply with the most items; a cell that still lacks any of its 44 items after the re-asks is
+  <strong>dropped</strong> from the submission rather than blank-filled (<strong>0 dropped</strong>); <strong>transport
+  errors</strong> are retried up to 5 times and otherwise recorded with <code>error</code> set and no values
+  (<strong>0 errors</strong>). <strong>Observed: all 196,724 replies parsed as valid JSON on the first attempt</strong>
+  — 0 re-asks, 0 salvage recoveries, 0 refusals, 0 malformed or missing values. <strong>Effective N
+  per condition: 1,052 of 1,052</strong> in every condition; since the same 1,052 people appear in
+  every condition, the number of distinct people behind the whole submission is 1,052. No
+  exclusions, trimming or imputation of any kind.</li>
+</ul></div>
+<div class="b" id="L393" data-from="393" data-to="394"><span class="n">393</span><ul>
+<li><strong>G.3 Calibration corrections</strong> — <strong>None.</strong> No post-hoc scaling, shifting, debiasing or
+  calibration. The submitted numbers are the parsed model outputs and their codebook composites.</li>
+</ul></div>
+<div class="b" id="L396" data-from="396" data-to="396"><span class="n">396</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L398" data-from="398" data-to="398"><span class="n">398</span><ul>
+<li><strong>H.1 Fine-tuning data</strong> — <strong>N/A.</strong> No component was fine-tuned.</li>
+</ul></div>
+<div class="b" id="L400" data-from="400" data-to="405"><span class="n">400</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora</strong> — No retrieval index. The complete document set placed in
+  context for a given call is: (a) the participant's interview transcript (from the GABM
+  release, I.2; not deposited); (b) the two transition screens and the condition text, from the
+  shipped <code>survey/questionnaire.txt</code> (deposited in <code>code/stimuli.py</code>); (c) the 44 items with
+  scales, from the shipped <code>codebook.csv</code> (deposited in <code>code/interview_prompts.py</code>). Nothing
+  else — no literature, no effect-size anchors, no in-context examples, no census information.</li>
+</ul></div>
+<div class="b" id="L407" data-from="407" data-to="407"><span class="n">407</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L409" data-from="409" data-to="414"><span class="n">409</span><ul>
+<li><strong>I.1 Competing interests ★</strong> — <strong>None.</strong> No external funding for this entry, no in-kind
+  compute or privileged model access (API usage paid at standard published rates — K.3), and no
+  team member has a professional or financial relationship with any entity having an interest in
+  the language models evaluated here. Three team members (Kamphorst, Bernstein, Willer) are
+  co-authors of the Generative Agent Bank study whose data serve as the persona pool; we state
+  this as a relationship to the <em>data</em>, not to any model provider.</li>
+</ul></div>
+<div class="b" id="L416" data-from="416" data-to="428"><span class="n">416</span><ul>
+<li><strong>I.2 External human data †</strong> — <strong>One external human dataset: the Generative Agent Bank</strong> —
+  Park, J. S., Zou, C. Q., Kamphorst, J., Egan, N., Shaw, A., Hill, B. M., Cai, C., Morris, M. R.,
+  Liang, P., Willer, R., &amp; Bernstein, M. S., <em>LLM Agents Grounded in Self-Reports Enable
+  General-Purpose Simulation of Individuals</em> (manuscript, 2026; earlier version: Park et al.,
+  <em>Generative Agent Simulations of 1,000 People</em>, arXiv:2411.10109, 2024); data access via
+  &lt;https://osf.io/t6g7k&gt;, code at &lt;https://github.com/joonspk-research/generative_agent&gt;. Used for two things only: the 1,052
+  <strong>interview transcripts</strong> as personas (in context, verbatim) and the interviewees' <strong>GSS wave-1
+  answers</strong> to attach the six moderator columns. Nothing from it was used for training,
+  fine-tuning, retrieval or calibration, and it contains <strong>no data from the megastudy</strong> being
+  predicted. The transcripts are third-party human-subjects data under the original study's
+  consent; they are not redistributed here (K.2), and <code>profile_id</code>s are salted hashes whose
+  crosswalk to GABM ids stays outside every deposit. No other external human data informed the
+  approach.</li>
+</ul></div>
+<div class="b" id="L430" data-from="430" data-to="430"><span class="n">430</span><ul>
+<li><strong>I.3 Blinding attestation ★</strong> — <strong>MANDATORY.</strong></li>
+</ul></div>
+<div class="b" id="L432" data-from="432" data-to="441"><span class="n">432</span><blockquote>
+<p>I attest, on behalf of team <strong>the team</strong> (<code>team_X</code>) and all four of its members,
+that <strong>no member of this team accessed, solicited, or was shown any human outcome data from
+this study — including pilot data — at any point before the prediction lock.</strong> Every value in
+this deposit was produced solely from the publicly shipped benchmark materials (the survey
+instrument, the intervention texts, and the codebook), the Generative Agent Bank interview
+transcripts and GSS responses named in I.2, and the model's own parametric knowledge. No team
+member attempted to obtain, infer from, or was offered access to any outcome data, and no new
+human data were collected for this entry.</p>
+<p>Signed: <strong>[team member]</strong>, on behalf of team_X — 2026-08-31</p>
+</blockquote></div>
+<div class="b" id="L443" data-from="443" data-to="445"><span class="n">443</span><p><code>metadata.json</code> → <code>blinding_attestation</code> is <code>true</code>, consistent with the above. The team's
+  separate <strong>signed exposure declaration</strong> (attendance at the disclosed talks) is submitted with
+  the deposit email, one per team.</p></div>
+<div class="b" id="L447" data-from="447" data-to="457"><span class="n">447</span><ul>
+<li><strong>I.4 Contamination note †</strong> — <strong>Training cutoff of <code>gpt-5.4-mini-2026-03-17</code>: 31 August 2025</strong>
+  per the provider's model documentation. This precedes every relevant event: human data
+  collection (began 14 May 2026, completed July 2026), the release of the survey instrument and
+  intervention texts to teams (21 July 2026), the benchmark preregistration (July–August 2026),
+  and the v1 clone deposit (13 May 2026). The model therefore cannot have seen the intervention
+  texts, the benchmark materials, or any outcome data (which has never been released to anyone).
+  The parent megastudy's preregistration may predate the cutoff; it contains the design but no
+  outcome data. The Generative Agent Bank <em>preprint</em> (November 2024) predates the cutoff and may be
+  in the training corpus; the interview transcripts themselves are available only under
+  restricted access and are not plausibly in it. No known exposure of the model to any outcome of this
+  study.</li>
+</ul></div>
+<div class="b" id="L459" data-from="459" data-to="459"><span class="n">459</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L461" data-from="461" data-to="482"><span class="n">461</span><ul>
+<li><strong>J.1 Design-space search †</strong> — Four design factors were considered; <strong>none was selected on
+  predictive performance, because no outcome data exist to measure it.</strong> A <strong>34-call paid
+  pilot</strong> was run on 2026-08-31 on two participants and one condition (<code>Corporate reliance</code>):
+  12 calls = 2 models (<code>gpt-5.4-mini</code>, <code>gpt-5.6-sol</code>) × 2 participants × 3 output variants
+  (A: GABM's full <code>Range Interpretation</code> + <code>Reasoning</code> + question echo; C: <code>Reasoning</code> only;
+  D: numbers only), all 44 items in one call, plus 22 calls comparing GABM's 4-items-per-call
+  chunking with the one-call administration and testing prompt caching. What the pilot could and did establish: all variants parsed
+  (1 malformed JSON in 34 calls, in variant A); orientation held in all cells (<code>distrust_post</code>
+  low where <code>trust_post</code> high, <code>donation_ams</code> in $0–10, <code>newsletter_signup</code> in {0, 1});
+  reasoning-bearing variants changed answers relative to numbers-only by 2.5–7.9 points per item
+  on average; <code>gpt-5.6-sol</code> served no cached tokens and cost ≈10× more; <code>gpt-5.4-mini</code> reported
+  0 reasoning tokens. Decisions and their grounds: <strong>model <code>gpt-5.4-mini</code></strong> (cost; no
+  measurable quality difference available); <strong>numbers-only output (variant D)</strong> for data
+  governance — a written per-item rationale quotes real interviewees' personal details into a
+  log that Tier 1 requires us to deposit, and dropping it makes every artifact publishable
+  (Class A) — not because it was shown more accurate (it was not, and could not be, tested);
+  <strong>GABM's 4-item chunking</strong> (11 calls per cell) for fidelity to the architecture being
+  transferred, at roughly five times the cost of one call per cell (E.2); <strong>provider-default
+  reasoning effort</strong> (unchanged from the pilot). Two prompt
+  refinements followed the pilot's format inspection (C.1). Nothing was tuned, validated, or
+  selected against any human data from this or any other study. <code>gpt-5.6-sol</code>, variants A and C,
+  and the one-call administration were not run at scale and contribute nothing to the deposit.</li>
+</ul></div>
+<div class="b" id="L484" data-from="484" data-to="484"><span class="n">484</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L486" data-from="486" data-to="497"><span class="n">486</span><ul>
+<li><strong>K.1 Code &amp; materials</strong> — Complete pipeline deposited under <code>code/</code>: <code>study_config.py</code>
+  (all decisions, dated), <code>gabm_data.py</code> (persona loading, id hashing), <code>moderators.py</code>
+  (crosswalk), <code>extract_stimuli.py</code> + <code>stimuli.py</code> (the 17 condition texts and their generator),
+  <code>interview_prompts.py</code> (items, template, parsing, assertions), <code>interview_client.py</code> (API
+  client, retries, persona-major concurrency, run summary), <code>run_full.py</code> (the run, incl. the resumable slice mode used), <code>summarize_run.py</code>
+  (aggregates the per-slice summaries into <code>run_summary.json</code>), <code>to_tiers.py</code> (submission file), <code>check_no_leak.py</code> (pre-commit scanner), <code>pilot.py</code> and
+  <code>pilot_batch.py</code> (the J.1 pilot), and the three prompt templates under <code>code/output/_pilot/</code>.
+  No secrets are included (the API key is read from the environment or a gitignored file). Not
+  bit-reproducible (F.1). To reproduce, the GABM release must be obtained from its authors
+  (I.2) and placed outside the repository as documented in <code>gabm_data.py</code>. Repository: &lt;https://github.com/Applejuize/silicon-benchmark-interview-agent&gt; (also recorded in
+  <code>metadata.json</code> → <code>code_repository</code>). Also deposited: <code>summarize_run.py</code> (aggregates the
+  per-slice run summaries) and <code>raw_data_deposit/README.md</code>.</li>
+</ul></div>
+<div class="b" id="L499" data-from="499" data-to="512"><span class="n">499</span><ul>
+<li><strong>K.2 Raw output logs †</strong> — <strong>Complete, unprocessed model replies, public</strong>, in
+  <code>code/raw_responses/responses.jsonl</code>: one record per (persona × condition) — <code>profile_id</code>,
+  <code>condition</code>, <code>control_filler</code> (control rows), model id, the <strong>verbatim reply texts of the 11
+  calls</strong> (a list, in chunk order), summed token usage, <code>system_fingerprint</code> where returned, latency, error/retry fields, the parsed values and
+  any parse problems. SHA-256:
+  <code>d04666b1ab6cefc354fdbf8782763273fcab1ad924eab32cbe7f3ead91e874b8</code> (53 MB, 17,884 records).
+  Because the run used numbers-only output, the replies
+  contain <strong>no free text and no interview content</strong>; the log is publishable without escrow, so
+  the entry is Class A. Hidden reasoning tokens: the provider returns only a count
+  (<code>run_summary.json</code> → <code>tokens.output_reasoning</code>), which was <strong>0</strong>. What is <strong>not</strong> deposited,
+  by necessity: the filled prompts (each embeds a real person's interview) and the <code>profile_id</code>
+  → GABM id crosswalk. Both are regenerable by anyone holding the GABM release, using the
+  deposited code and the fixed salt in <code>gabm_data.py</code>. Nothing the API returned has been
+  withheld, filtered or post-processed in this archive.</li>
+</ul></div>
+<div class="b" id="L514" data-from="514" data-to="515"><span class="n">514</span><ul>
+<li><strong>K.3 Computational resources</strong> — From <code>run_summary.json</code> for the deposited run
+  (<code>gpt-5.4-mini-2026-03-17</code>, variant D, 4 items per call, 2026-08-31 09:43–10:14 UTC):</li>
+</ul></div>
+<div class="b" id="L517" data-from="517" data-to="523"><span class="n">517</span><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API calls</td>
+<td><strong>196,724</strong> (17,884 cells × 11 chunks; 0 re-asks), 0 failed</td>
+</tr>
+<tr>
+<td>Input tokens</td>
+<td><strong>3,122,676,643</strong>, of which <strong>2,935,852,544 (94%) served from the prompt cache</strong> and 186,824,099 uncached</td>
+</tr>
+<tr>
+<td>Output tokens</td>
+<td><strong>9,429,250</strong> (reasoning tokens 0)</td>
+</tr>
+<tr>
+<td>Compute time</td>
+<td><strong>28.6 minutes</strong> summed slice wall clock (30.7 min from first to last call) at 128 concurrent workers</td>
+</tr>
+<tr>
+<td>Financial cost</td>
+<td><strong>USD 402.74</strong> for the deposited run; plus USD 1.30 for a 50-cell smoke test (discarded, see below) and ≈USD 1.6 for the 34-call design pilot (both models)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="b" id="L525" data-from="525" data-to="527"><span class="n">525</span><p>A 50-cell smoke test with the identical configuration preceded the run; it exposed a
+  logging bug (chunk replies reported the 40 items not in that chunk as "missing") which was
+  fixed before the run, and its 50 cells were discarded and regenerated in the run proper.</p></div>
+<div class="b" id="L529" data-from="529" data-to="530"><span class="n">529</span><p>Cost is computed from the archived usage at the posted rates for this model (USD 0.75 / 1M
+  input, 0.075 / 1M cached input, 4.50 / 1M output), so it is reproducible from the archive.</p></div>
+<div class="b" id="L532" data-from="532" data-to="532"><span class="n">532</span><h2>L · Disclosure class</h2></div>
+<div class="b" id="L534" data-from="534" data-to="539"><span class="n">534</span><p><strong>Class A · Open.</strong> Every item is public: code, prompt templates, the prediction file, the raw
+reply log, and this form. The only materials not in the deposit are third-party data we are not
+entitled to redistribute (the interview transcripts, and hence the filled prompts) and the
+re-identification crosswalk; both are documented above and regenerable from the deposited code by
+holders of the GABM release. Nothing is escrowed or withheld, so <code>disclosure_class</code> is <code>A</code> and
+<code>escrow_doi</code> is <code>null</code>.</p></div>
+<div class="b" id="L541" data-from="541" data-to="542"><span class="n">541</span><p>★ items must always be public; † items must be at minimum escrowed. Full policy:
+&lt;https://janpfander.github.io/llm_predictions_megastudy/#disclosure&gt;</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

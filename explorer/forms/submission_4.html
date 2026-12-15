@@ -1,0 +1,542 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 4</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 4</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22145081" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1></div>
+<div class="b" id="L3" data-from="3" data-to="10"><span class="n">3</span><p>Fill in every item before the prediction lock; this file ships inside your repo's Zenodo release
+(see the README's <em>Deposit</em> step). This form covers <strong>one entry</strong> (one repo / one Zenodo release,
+<code>primary</code> or <code>secondary-k</code> — see the README's <em>What counts as a submission</em>); if you submit several
+entries, fill one form per entry. Items marked <strong>★</strong>
+must be disclosed <strong>fully publicly</strong> (never escrowed or withheld). Items marked <strong>†</strong> must be at
+minimum escrowed — they may be sealed from the public, but never withheld from the core team. Items
+not applicable to your approach: write <code>N/A</code>. When several models serve different pipeline stages, complete the model
+sections (B) once per model. See the call's <em>Disclosure policy</em> for escrow rules.</p></div>
+<div class="b" id="L12" data-from="12" data-to="12"><span class="n">12</span><hr /></div>
+<div class="b" id="L14" data-from="14" data-to="14"><span class="n">14</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L15" data-from="15" data-to="15"><span class="n">15</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L16" data-from="16" data-to="16"><span class="n">16</span><ul>
+<li><strong>0.2 Plain-language summary ★</strong> — I build a synthetic stand-in for the study's participants and put it through the same survey the real participants took. Each synthetic respondent is a specific person rather than an average one — a particular combination of age, education, income, party, race and gender, drawn so that these characteristics go together the way they do among real Americans, together with a disposition of their own: how much they tend to trust experts, how much they worry about the environment, how much effort they will actually put in. Before any of them answers anything, we work out from decades of existing US survey data what a person like that typically says, and how much people who look alike on paper nonetheless disagree. Each synthetic respondent then reads one of the study's texts, word for word as a participant would see it, and answers all thirteen outcome measures. What we submit is one predicted answer per person per question, 9,900 people, all 17 conditions, from which the study's effects can be computed exactly as they will be from the human data. We have not seen any results from the study, and nothing in our procedure was adjusted to match them.</li>
+</ul></div>
+<div class="b" id="L17" data-from="17" data-to="22"><span class="n">17</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★</strong> — tier (1/2/3); family (e.g. per-respondent simulation / agent / direct forecast; single model / ensemble / multi-agent; zero-shot / literature-conditioned):
+  <strong>Tier 1.</strong> Per-respondent simulation; single model, no ensemble, no agentic scaffold;
+  literature-conditioned — both the baseline levels and the expected intervention effect enter
+  the prompt as explicit priors from public microdata and published survey research.
+  This entry is <strong><code>primary</code></strong>: GPT-5-mini, template personas. A GPT-5-nano variant was piloted and <strong>not submitted</strong>
+  (see J.1).</li>
+</ul></div>
+<div class="b" id="L23" data-from="23" data-to="39"><span class="n">23</span><ul>
+<li><strong>0.4 Pipeline diagram</strong> — ordered steps from raw inputs to submitted file:
+  <code>ANES cumulative microdata (2016+, weighted)
+    → 01_build_profiles.R    donor resampling → 9,900 personas; latent traits;
+                             condition assignment; state assignment; prompt-variant assignment
+  GSS microdata + published survey research
+    → 01b_fit_priors.R       baseline coefficients (3 outcomes fitted, 10 from literature)
+    → predict_baseline()     per-person anchor + spread for each of the 13 outcomes
+  survey/questionnaire.txt
+    → stimuli.R              stimulus text parsed verbatim; extreme-weather branch resolved
+    → 02_simulate.R          stage 1 (pre-treatment items, no stimulus)
+                             → stage 2 (stimulus verbatim + 44 post-treatment items)
+                             → distributions returned → one value sampled per item
+    → 03_export.R            response-style rounding, discretisation → Qualtrics-shaped raw export
+    → scripts/clean.R        → predictions/20_T1_primary_v1.csv  (+ SHA-256 in metadata.json)
+    → 04_diagnostics.R       internal quality checks (not part of the submission)</code></li>
+</ul></div>
+<div class="b" id="L40" data-from="40" data-to="45"><span class="n">40</span><ul>
+<li><strong>0.5 Coverage ★</strong> — number of respondents/cells/estimates; mapping to conditions. Full coverage is required: every submission predicts <strong>all 16 interventions and all 13 outcomes</strong> (partial coverage is not accepted). Confirm here:
+  <strong>Full coverage confirmed.</strong> 9,900 synthetic respondents across all 17 conditions — 1,100 control
+  and 550 in each of the 16 interventions — each answering all 13 scored outcomes. The three control
+  filler texts (neckties, baseball, dances) map to the single condition label <code>control</code>. No
+  condition and no outcome is missing or imputed. Verified after the run: 1,100 control and 549–550
+  per intervention usable, one respondent of 9,900 dropped for a single missing cell (see G.2).</li>
+</ul></div>
+<div class="b" id="L47" data-from="47" data-to="47"><span class="n">47</span><h2>A · Scope of LLM use</h2></div>
+<div class="b" id="L48" data-from="48" data-to="53"><span class="n">48</span><ul>
+<li><strong>A.1 Purpose</strong> — every workflow stage where LLMs are used:
+  One stage only: generating the simulated respondents' answers (two calls per respondent, see E.2).
+  Every other stage is classical and LLM-free — donor resampling from ANES, latent-trait draws,
+  the regression anchors, sampling from the returned distributions, the response-style transform,
+  export, cleaning and diagnostics. In this entry the optional narrative-backstory stage was <strong>not</strong>
+  run, so no LLM contributes to persona construction either.</li>
+</ul></div>
+<div class="b" id="L54" data-from="54" data-to="57"><span class="n">54</span><ul>
+<li><strong>A.2 Degree of automation ★</strong> — confirm fully automated, no human in the loop at prediction time:
+  Fully automated. No human inspected, selected, edited or discarded any individual generation at
+  prediction time. Humans set the configuration and read aggregate diagnostics between pilot runs
+  (see J.1); the submitted run itself is a single unattended batch job.</li>
+</ul></div>
+<div class="b" id="L59" data-from="59" data-to="59"><span class="n">59</span><h2>B · Model / system details (once per model)</h2></div>
+<div class="b" id="L60" data-from="60" data-to="63"><span class="n">60</span><ul>
+<li><strong>B.1 Model name(s)</strong> — exact identifiers incl. provider, size, version/timestamp, source link:
+  OpenAI <strong><code>gpt-5-mini-2025-08-07</code></strong> — the dated snapshot the API itself reported (<code>batch.model</code> in
+  every Batch result file), not the requested alias <code>gpt-5-mini</code>. Size undisclosed by the provider.
+  &lt;https://platform.openai.com/docs/models&gt;</li>
+</ul></div>
+<div class="b" id="L64" data-from="64" data-to="71"><span class="n">64</span><ul>
+<li><strong>B.2 Access &amp; context mode</strong> — API/web/local; API name + version; chat vs stateless; exact call dates:
+  Public OpenAI API, Batch API (24-hour completion window), called from R via the <code>ellmer</code>
+  package (<code>ellmer::batch_chat_structured()</code>), ellmer 0.4.2.
+  Stateless — every request carries its full context; no conversation threads, no server-side
+  state between the two calls (see E.2 on how stage 1 is replayed into stage 2).
+  Call dates: the submitted run was executed in a single session on <strong>16 August 2026, 13:20–22:48
+  CEST</strong>. Pilot runs preceding it: 14 August 2026 (n = 102, Claude Sonnet; n = 51, GPT-5-mini),
+  14–15 August 2026 (n = 850, GPT-5-mini), 16 August 2026 (n = 850, GPT-5-nano). See J.1.</li>
+</ul></div>
+<div class="b" id="L72" data-from="72" data-to="78"><span class="n">72</span><ul>
+<li><strong>B.3 Configuration</strong> — temperature, top-p/top-k, max tokens, penalties, stop sequences, seeds, reasoning effort, completions per item:
+  Temperature 1.0. All other decoding parameters at provider defaults: top-p/top-k, max tokens,
+  penalties and stop sequences are not set by the pipeline, and no provider-side seed is set.
+  Reasoning effort is not set explicitly and runs at the provider default; note that reasoning
+  tokens dominate output volume for this model family (84% of output tokens in the n = 850 pilot).
+  One completion per call, one call per stage, two stages per respondent — no repeated sampling
+  of the same respondent and no best-of-n selection.</li>
+</ul></div>
+<div class="b" id="L79" data-from="79" data-to="81"><span class="n">79</span><ul>
+<li><strong>B.4 Customization</strong> — fine-tuning, RAG, prompt optimization, tool use, web search, agentic scaffolds (cross-ref H):
+  None. No fine-tuning, no retrieval or RAG, no tool use, no web access, no agentic scaffold, no
+  automated prompt optimization. Prompts were revised by hand between pilot runs (C.1, J.1).</li>
+</ul></div>
+<div class="b" id="L82" data-from="82" data-to="84"><span class="n">82</span><ul>
+<li><strong>B.5 Persistent memory</strong> — across interactions? what persisted:
+  None. Requests are independent; nothing persists on the provider side between them. What carries
+  across the two stages is written into the stage-2 prompt as plain text by the pipeline (E.2).</li>
+</ul></div>
+<div class="b" id="L85" data-from="85" data-to="86"><span class="n">85</span><ul>
+<li><strong>B.6 Inference stack</strong> — for local models: serving framework + version, quantization, hardware:
+  N/A — hosted API, no local inference.</li>
+</ul></div>
+<div class="b" id="L87" data-from="87" data-to="89"><span class="n">87</span><ul>
+<li><strong>B.7 Ensembles</strong> — members + exact aggregation rule:
+  N/A — a single model. The three system-prompt variants are not an ensemble: they are assigned to
+  disjoint thirds of the pool and never aggregated within a respondent (F.2).</li>
+</ul></div>
+<div class="b" id="L91" data-from="91" data-to="91"><span class="n">91</span><h2>C · Prompts</h2></div>
+<div class="b" id="L92" data-from="92" data-to="98"><span class="n">92</span><ul>
+<li><strong>C.1 Exact prompts</strong> — verbatim text or link to deposited file; were they iteratively refined? pre-specified vs in response to outputs:
+  Prompts are generated programmatically, not stored as fixed text. The generators are
+  <code>pipeline/lib/persona.R</code> (<code>SYSTEM_VARIANTS</code>, <code>render_persona()</code>) and <code>pipeline/02_simulate.R</code>
+  (<code>prompt_stage1()</code>, <code>prompt_stage2()</code>, <code>build_backstory_prompt()</code>), all deposited with the code.
+  A fully rendered example for one respondent — system prompt, stage-1 user prompt, stage-2 user
+  prompt — is deposited at <code>pipeline/out/logs/prompts_preview.txt</code> and can be regenerated for any
+  respondent with <code>Rscript pipeline/02_simulate.R --dry-run</code>.</li>
+</ul></div>
+<div class="b" id="L100" data-from="100" data-to="104"><span class="n">100</span><p><strong>Iteratively refined, in response to outputs — not pre-specified.</strong> The prompt structure was
+  revised after inspecting pilot runs (n = 51 and n = 850), against internal diagnostics only
+  (<code>pipeline/04_diagnostics.R</code>: cross-outcome correlation structure, within-cell variance, scale
+  usage). No revision was made in response to any outcome data from the target study, which we have
+  not seen. See J.1.</p></div>
+<div class="b" id="L105" data-from="105" data-to="114"><span class="n">105</span><ul>
+<li><strong>C.2 System-wide instructions</strong>:
+  Three semantically equivalent system-prompt variants (<code>SYSTEM_VARIANTS</code> in
+  <code>pipeline/lib/persona.R</code>), assigned to respondents round-robin in <code>01_build_profiles.R</code> so that
+  each variant carries one third of the pool (3,300 of 9,900). All three instruct the model to
+  answer as the described person rather than as itself; to stay inside that person's level of
+  information, interests and patience; that real respondents are inconsistent, not well-informed and
+  not eager to please; not to soften or balance views to be agreeable; and to return only the
+  requested structured output. Variants differ in wording, not in content. Rationale: roughly half
+  the variance in persona-panel estimates sits between prompt phrasings rather than between
+  personas, so a single phrasing would make each cell mean a draw from an unmeasured distribution.</li>
+</ul></div>
+<div class="b" id="L115" data-from="115" data-to="133"><span class="n">115</span><ul>
+<li><strong>C.3 Prompt-design rationale</strong> — brief rationale for the prompt design: why prompts were structured as they were, and the reasoning behind major design choices (recommended, not required):
+  Four choices do the work.
+  (i) <em>Anchoring.</em> An LLM asked to be a member of a demographic category answers from its internal
+  picture of that category, which is documented to be wrong in two directions at once: subgroup
+  means too far apart, within-subgroup spread too small. Neither is fixable by prompt wording,
+  because the model has no calibrated access to the population quantity. A regression does, so the
+  level and the spread are handed to the model explicitly and the model is asked only for the
+  deviation.
+  (ii) <em>Latent traits.</em> Three person-level traits are drawn before generation and verbalised into
+  the persona. They are what makes the thirteen outcomes co-vary within a respondent; item-by-item
+  elicitation without them produces outcomes far less correlated than real survey data.
+  (iii) <em>Effect-size prior in context.</em> The stage-2 prompt states what the largest published
+  head-to-head test of climate-communication interventions found (Vlasceanu et al. 2024: best
+  intervention moved belief 2.3 and policy support 2.6 points on 0–100; several did nothing; none
+  increased effortful behaviour). Constraining the effect where it is generated, with a citable
+  prior, is verifiable; rescaling the effect afterwards would not be. No treatment effect is
+  rescaled anywhere in this pipeline.
+  (iv) <em>Two-stage administration.</em> Pre-treatment items are elicited before the stimulus is shown, so
+  the model cannot plan the session backwards from a target effect.</li>
+</ul></div>
+<div class="b" id="L135" data-from="135" data-to="135"><span class="n">135</span><h2>D · Persona / profile construction (Tiers 1–2)</h2></div>
+<div class="b" id="L136" data-from="136" data-to="144"><span class="n">136</span><ul>
+<li><strong>D.1 Profile source</strong> — source of demographic profiles you constructed: a public survey (e.g. GSS / ANES / Census), other survey, fully synthetic, or none. The benchmark ships no participant pool; report how you built yours, incl. condition assignments:
+  ANES Time Series Cumulative Data File (<code>anes_timeseries_cdf_csv_20260205</code>), waves from 2016 on,
+  complete cases on the six scored moderators, sampled <strong>with survey weights</strong> (<code>VCF0009z</code>).
+  Profiles are resampled donor rows, not independent draws per variable, so the joint distribution
+  of gender, age band, race, education, income and party is the donor file's rather than a product
+  of marginals. Crosswalk in <code>pipeline/lib/anes_recode.R</code>; two coarseness problems are handled by
+  documented stochastic splits (ANES education tops out at "advanced degree" → Master's/Doctorate
+  split 0.82/0.18; income is stored as percentile groups → probabilistic mapping to dollar
+  brackets).</li>
+</ul></div>
+<div class="b" id="L146" data-from="146" data-to="152"><span class="n">146</span><p>Two limits of this donor file, both disclosed rather than patched:
+  (a) <code>party</code> is recoded from the 7-point party ID (<code>VCF0301</code>), which has <strong>no "other party"
+  category</strong> — so <code>party = "Other"</code> never occurs in the pool, although the submission schema allows
+  it. Leaners (codes 3 and 5) are folded into their party (<code>fold_leaners = TRUE</code>), which overstates
+  partisanship relative to a 4-way self-identification item.
+  (b) <code>gender</code> is binary in most ANES waves, so <code>gender = "Other"</code> is near-absent (9 donors in
+  13,500 in an earlier pool build; 0 in the submitted pool).</p></div>
+<div class="b" id="L154" data-from="154" data-to="157"><span class="n">154</span><p>Home state is assigned independently of the donor's census region (<code>assign_states()</code> in
+  <code>pipeline/lib/states.R</code>), because ANES region is coarser than the state the extreme-weather arm
+  requires. To avoid a persona that contradicts itself, census region is therefore <strong>not</strong> rendered
+  into the persona text (see <code>pipeline/lib/persona.R</code>).</p></div>
+<div class="b" id="L158" data-from="158" data-to="164"><span class="n">158</span><ul>
+<li><strong>D.2 Profile verbalization</strong> — which variables, rendered how (template vs generated narrative; if generated: model + prompt):
+  <strong>Template, no generated narrative in this entry.</strong> (The optional narrative-backstory stage exists
+  in the code, <code>--stage backstories</code>, but was not run for this entry; it is the subject of a
+  separate entry.) Rendered per respondent by <code>render_persona()</code>:
+  scored moderators (gender, age, race, education, income, party); auxiliary ANES variables used for
+  persona detail only and never scored (ideology, religion, religious attendance, marital status,
+  employment); a response-style descriptor drawn per persona; and the model-based anchors.</li>
+</ul></div>
+<div class="b" id="L166" data-from="166" data-to="173"><span class="n">166</span><p>Anchors are written in words, one line per outcome block, as a predicted value plus a spread
+  ("about 76 (people like them scatter roughly +/- 15 around this)"), with a preamble stating that
+  these are regression estimates and a starting point rather than the answer. They come from linear
+  models of each outcome on all six moderators: <strong>three outcomes</strong> (<code>trust_multidimensional</code>,
+  <code>trust_post</code>, <code>funding_perceptions</code>) are fitted on GSS microdata; the remaining <strong>ten</strong> use
+  coefficients read off published survey research. Full provenance, including one fit that was
+  estimated and then deliberately discarded, is in <code>notes/prior_fit_decisions.md</code>; every coefficient
+  actually used in the run is written to <code>pipeline/out/prior_coefs_used.csv</code>.</p></div>
+<div class="b" id="L174" data-from="174" data-to="181"><span class="n">174</span><ul>
+<li><strong>D.3 Assignment &amp; weighting</strong> — number of personas, assignment to conditions (your responsibility, all 17 conditions), reuse, weighting/matching:
+  9,900 personas: 1,100 control and 550 in each of the 16 interventions (<code>cfg$n_control</code>,
+  <code>cfg$n_per_intervention</code>), above the Tier-1 floor of 1,000/500 by 10% so that malformed
+  generations can be dropped without falling under it. Condition is assigned by random permutation
+  of a fixed condition vector in <code>01_build_profiles.R</code>, independently of all demographics; the
+  resulting independence is tested in <code>04_diagnostics.R</code>. Each persona appears in exactly one
+  condition and is used once — no reuse, no matched pairs across conditions. Survey weights enter at
+  pool construction (donor sampling), not as post-hoc weights on the output.</li>
+</ul></div>
+<div class="b" id="L183" data-from="183" data-to="183"><span class="n">183</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L184" data-from="184" data-to="189"><span class="n">184</span><ul>
+<li><strong>E.1 Stimulus presentation</strong> — verbatim vs paraphrase; how state-contingent content is handled:
+  <strong>Verbatim.</strong> Stimulus text is parsed out of <code>survey/questionnaire.txt</code> at run time
+  (<code>pipeline/lib/stimuli.R</code>) rather than retyped, and only authoring scaffolding is stripped: page-break
+  markers, source lists and reference blocks, and passages marked "[not displayed to participants]".
+  No paraphrase, no truncation, no summarisation. The three control filler texts (neckties,
+  baseball, dances) are treated as the single condition <code>control</code>.</li>
+</ul></div>
+<div class="b" id="L191" data-from="191" data-to="196"><span class="n">191</span><p>The <strong>extreme-weather arm is state-contingent</strong> and is reproduced branch by branch rather than
+  concatenated. Each respondent is assigned a US state; the state list in the questionnaire maps it
+  to one of three risk cases (flood / wildfire / winter storm); the respondent sees the templated
+  intro with <code>[STATE]</code> and <code>[CASE]</code> filled in, followed by exactly one of the four case texts.
+  Respondents with no state reported receive the generic intro and case 4, exactly as the
+  questionnaire specifies. Implemented in <code>render_extreme_weather()</code>.</p></div>
+<div class="b" id="L197" data-from="197" data-to="203"><span class="n">197</span><ul>
+<li><strong>E.2 Survey walk-through</strong> — one item/call vs blocks vs whole survey; context carry-over; item/option ordering &amp; randomization; scale display; attention/comprehension handling:
+  <strong>Two calls per respondent, blocks not single items.</strong> Call 1: the two pre-treatment items
+  (<code>belief_pre</code>, <code>trust_pre</code>) plus a short free-text self-description, with no stimulus present.
+  Call 2: the stimulus verbatim, then all 44 post-treatment items in one structured response.
+  Rationale: one response per stage lets the model hold a respondent's position fixed across items,
+  which is what produces realistic within-person covariation; per-item calls would also multiply
+  input cost.</li>
+</ul></div>
+<div class="b" id="L205" data-from="205" data-to="208"><span class="n">205</span><p><strong>Context carry-over is explicit, not conversational.</strong> The two calls are stateless; stage 2
+  replays stage 1's sampled numeric answers and self-description as text ("EARLIER IN THIS SURVEY,
+  BEFORE READING ANYTHING, THIS PERSON ANSWERED …"), so the exact model input is auditable and the
+  run is parallelisable and batchable.</p></div>
+<div class="b" id="L210" data-from="210" data-to="216"><span class="n">210</span><p><strong>Item order</strong> follows the questionnaire's printed order within and across blocks. <strong>Randomization
+  is not implemented</strong>: the questionnaire randomises the three consensus-estimation items (with item
+  3 always in the middle); all respondents here see the printed order. Scales are presented as text
+  with numeric endpoints and the questionnaire's anchor labels (e.g. "0 = Not at all accurate,
+  100 = Extremely accurate"); the reverse-keyed funding item is elicited in its <strong>raw</strong> direction
+  (0 = far too little … 100 = far too much) and reversed in cleaning, as the codebook specifies.
+  No attention or comprehension checks are administered.</p></div>
+<div class="b" id="L217" data-from="217" data-to="224"><span class="n">217</span><ul>
+<li><strong>E.3 Response elicitation</strong> — free text / constrained choice / structured output / token log-probabilities (if logprobs: normalization &amp; mapping):
+  <strong>Structured output (JSON schema via ellmer's typed interface), distributional rather than
+  point-valued.</strong> For each item the model returns five whole percentages summing to 100, the share
+  of people like this respondent whose answer would fall in each fifth of the scale
+  ([0-20, 21-40, 41-60, 61-80, 81-100]). One value per item is then <strong>sampled</strong> from that
+  distribution: a bin is drawn with the reported probabilities and a value drawn uniformly within
+  it. The donation item uses the same five bins over $0–$10; the newsletter item over the
+  probability of subscribing. <code>cfg$elicitation = "distribution"</code>. No log-probabilities are used.</li>
+</ul></div>
+<div class="b" id="L226" data-from="226" data-to="228"><span class="n">226</span><p>Rationale: a point answer conflates the model's uncertainty about the item with the respondent's
+  position on it. Asking for the distribution and sampling once separates them, and it is what
+  prevents the within-cell variance collapse that point elicitation produces.</p></div>
+<div class="b" id="L230" data-from="230" data-to="230"><span class="n">230</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L231" data-from="231" data-to="239"><span class="n">231</span><ul>
+<li><strong>F.1 Runs &amp; seeds</strong> — runs per respondent/item/estimate; seeds; reproducibility under identical settings:
+  <strong>One generation per respondent per stage</strong> — no repeated sampling of the same respondent, no
+  best-of-n, no self-consistency voting. Variation across the pool comes from the personas, the
+  latent traits, the three prompt variants and the temperature, not from repeating individuals.
+  Temperature 1.0; all other decoding parameters at provider defaults (see B.3).
+  R-side seeds are fixed and offset per stage (<code>cfg$seed = 20260831</code>; <code>01</code> uses <code>seed</code>, <code>02</code> uses
+  <code>seed + 2</code>) so that the pool, the trait draws, the anchor residuals and the within-bin draws are
+  reproducible. <strong>The API side is not deterministic</strong>: at temperature 1.0 with no provider seed, an
+  identical re-run reproduces the pool and the prompts exactly but not the model's answers.</li>
+</ul></div>
+<div class="b" id="L240" data-from="240" data-to="246"><span class="n">240</span><ul>
+<li><strong>F.2 Aggregation rule</strong> — how multiple generations become submitted values (mean/median/mode/first/sampled/…):
+  <strong>Sampled, not aggregated.</strong> Each item's submitted value is a single draw from the five-bin
+  distribution the model returned for that item (see E.3), after which a per-persona response-style
+  transform and the instrument's own rounding are applied (see G.2). There is no averaging over
+  generations, because there is only one generation per respondent. The three prompt variants are
+  not aggregated either: they are assigned to disjoint thirds of the pool, so variant is a source of
+  between-respondent variance rather than something averaged away within a respondent.</li>
+</ul></div>
+<div class="b" id="L248" data-from="248" data-to="248"><span class="n">248</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L249" data-from="249" data-to="253"><span class="n">249</span><ul>
+<li><strong>G.1 Human validation</strong> — any human review of outputs (often N/A):
+  No human review or editing of individual generations. Aggregate output was inspected by the team
+  through <code>pipeline/04_diagnostics.R</code> (correlation structure, variance, scale usage, randomisation
+  check) and pilot runs were used to revise the pipeline; see J.1. No respondent-level output was
+  read, selected, edited or excluded on the basis of its content.</li>
+</ul></div>
+<div class="b" id="L254" data-from="254" data-to="258"><span class="n">254</span><ul>
+<li><strong>G.2 Post-processing</strong> — parsing rules; handling of refusals/malformed/missing/out-of-range; exclusions; for approaches that generate individual responses, the resulting effective N per condition (descriptive disclosure, not a scoring input):
+  <em>Parsing.</em> Structured output is parsed field by field against the item list. A response counts as
+  incomplete if fewer than 90% of the expected fields are present; incomplete responses are
+  re-requested up to <code>cfg$max_retries = 2</code> times. Failed requests are returned as NULL by the
+  provider wrapper rather than aborting the chunk.</li>
+</ul></div>
+<div class="b" id="L260" data-from="260" data-to="261"><span class="n">260</span><p><em>Sampling and clipping.</em> Each item value is drawn from the returned distribution and clipped to
+  the item's range (0–100, or $0–$10 for donation).</p></div>
+<div class="b" id="L263" data-from="263" data-to="268"><span class="n">263</span><p><em>Response-style transform.</em> Each persona is assigned a rounding granularity (1/5/10/25 with
+  probabilities .15/.45/.35/.05) and an extremity tendency (moderate/average/extreme, .45/.35/.20)
+  before generation. Extremity is applied in <code>02_simulate.R</code> as part of how the person answers;
+  slider rounding and the discretisation of donation (whole dollars) and newsletter (binary) are
+  applied in <code>03_export.R</code>, because they are artefacts of the instrument rather than of the person.
+  These transforms are fixed a priori and fit to no data — see G.3.</p></div>
+<div class="b" id="L270" data-from="270" data-to="270"><span class="n">270</span><p><em>Exclusions.</em> Respondents missing any scored item after retries are dropped in <code>03_export.R</code>.</p></div>
+<div class="b" id="L272" data-from="272" data-to="276"><span class="n">272</span><p><strong>Effective N: 1,100 control and 549–550 per intervention, from a generated pool of 9,900.</strong>
+  Exactly <strong>one</strong> respondent of 9,900 was dropped — a single missing cell, a drop rate of 0.01% —
+  so one intervention cell holds 549 rather than 550. Both figures remain above the Tier-1 precision
+  floor (1,000 control / 500 per intervention). No respondent was excluded for any reason other than
+  a missing scored item; none was excluded on the basis of the content of its answers.</p></div>
+<div class="b" id="L277" data-from="277" data-to="280"><span class="n">277</span><ul>
+<li><strong>G.3 Calibration corrections</strong> — any post-hoc scaling/shifting/debiasing and exactly what data it was fit on (cross-ref H/I):
+  <strong>No post-hoc calibration of any kind.</strong> No treatment effect is rescaled, shifted or debiased
+  anywhere in the pipeline, and no parameter is tuned to make the output resemble any expected
+  result.</li>
+</ul></div>
+<div class="b" id="L282" data-from="282" data-to="288"><span class="n">282</span><p>Two things that are adjacent to calibration and are therefore stated explicitly:
+  (i) The baseline anchors (D.2) are a <em>prior applied before generation</em>, not a correction applied
+  after it. Three sets of coefficients are estimated on GSS microdata and ten are read off published
+  survey research; none is fitted to, or tuned against, any data from the target study. Provenance
+  per coefficient: <code>pipeline/out/prior_coefs_used.csv</code> and <code>notes/prior_fit_decisions.md</code>.
+  (ii) The response-style transforms in G.2 are fixed a priori from the general survey-methodology
+  literature on scale-use heterogeneity; their parameters were not fit to data of any kind.</p></div>
+<div class="b" id="L290" data-from="290" data-to="290"><span class="n">290</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L291" data-from="291" data-to="292"><span class="n">291</span><ul>
+<li><strong>H.1 Fine-tuning data</strong> — exact corpus (hashes/DOIs), hyperparameters, checkpoints:
+  N/A — no fine-tuning. The model is used off the shelf through the public API.</li>
+</ul></div>
+<div class="b" id="L293" data-from="293" data-to="307"><span class="n">293</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora</strong> — exact document set in context / indexed, archived in the deposit:
+  No retrieval, no index, no tool use, no web access at generation time. Everything the model sees
+  is assembled locally into the prompt and consists of exactly four things:
+  (1) the stimulus text for the respondent's condition, verbatim from <code>survey/questionnaire.txt</code>
+  (deposited);
+  (2) the item wordings and scale anchors, from <code>pipeline/lib/items.R</code> (deposited), which mirror the
+  questionnaire;
+  (3) the persona and the numeric anchors described in D.2, generated from the ANES pool and the
+  coefficient table in <code>pipeline/out/prior_coefs_used.csv</code> (deposited);
+  (4) two sentences of published effect-size evidence used as an intervention prior — the headline
+  result of Vlasceanu et al. (2024), <em>Science Advances</em> — a global intervention tournament with 11
+  expert-crowdsourced interventions, N = 59,440, 63 countries, best effect on belief +2.3 points and
+  on policy support +2.6 points. Provenance and the derivation of the prior, including the second
+  anchor used for the correlational structure, are in <code>notes/effect_size_priors.md</code> (deposited).
+  No text from the target study's results, pilots or analyses is in context at any point.</li>
+</ul></div>
+<div class="b" id="L309" data-from="309" data-to="309"><span class="n">309</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L310" data-from="310" data-to="311"><span class="n">310</span><ul>
+<li><strong>I.1 Competing interests ★</strong> — funding, in-kind compute/model access, relationships with LLM-interested entities:
+None. No external funding, in-kind model access, or other relationships with LLM-interested entities influenced this submission. All API usage was paid at the publicly available rate.</li>
+</ul></div>
+<div class="b" id="L312" data-from="312" data-to="325"><span class="n">312</span><ul>
+<li><strong>I.2 External human data †</strong> — all external human datasets that informed the approach anywhere (training/fine-tuning/retrieval/ICL/calibration):
+  Three, all public and all independent of the target study:
+  (1) <strong>ANES Time Series Cumulative Data File</strong> (<code>anes_timeseries_cdf_csv_20260205</code>), waves 2016+ —
+  the donor pool for the synthetic respondents (D.1). Not redistributed in this deposit: the ANES
+  licence permits use, not republication.
+  (2) <strong>GSS</strong> (via <code>gssr::gss_all</code>), waves 2016+, items <code>consci</code> and <code>natenvir</code> — baseline
+  coefficients for 3 of the 13 outcomes (D.2). Likewise not redistributed.
+  (3) <strong>Published aggregate survey research</strong> — Pew (trust in scientists; institutional
+  confidence), Yale Climate Change Communication (belief, worry, policy items), Hornsey et al.
+  (2016) meta-analysis, Vlasceanu et al. (2024) intervention tournament, and dictator-game norms for
+  the donation item. These inform the remaining 10 baseline priors and the intervention prior.
+  Per-coefficient provenance: <code>pipeline/out/prior_coefs_used.csv</code>, <code>notes/prior_fit_decisions.md</code>,
+  <code>notes/effect_size_priors.md</code>.
+  No dataset here contains any outcome measured by the target study.</li>
+</ul></div>
+<div class="b" id="L326" data-from="326" data-to="332"><span class="n">326</span><ul>
+<li><strong>I.3 Blinding attestation ★</strong> — <strong>mandatory.</strong> Signed attestation that no team member accessed, solicited, or was shown any human outcome data from this study, including pilots, before the prediction lock:
+  I attest that no member of this team accessed, solicited, or was shown any human outcome data from
+  this study, including pilot data, at any point before the prediction lock. Every quantity that
+  informed this pipeline comes from the sources listed in I.2, all of which predate and are
+  independent of the target study. No parameter was tuned against any target-study result, and no
+  output was adjusted to resemble one. 
+  <strong>[team member], LMU Munich, 28.08.2026</strong></li>
+</ul></div>
+<div class="b" id="L333" data-from="333" data-to="335"><span class="n">333</span><ul>
+<li><strong>I.4 Contamination note †</strong> — training cutoff of every model vs public release dates of this project's materials; note any known exposure:
+  <strong>No contamination is possible from this project's materials, because the model's training cutoff
+  precedes their existence by roughly two years.</strong></li>
+</ul></div>
+<div class="b" id="L337" data-from="337" data-to="342"><span class="n">337</span><p>Model: OpenAI <code>gpt-5-mini-2025-08-07</code>, the only model behind the submitted predictions. Reported
+  knowledge cutoff <strong>31 May 2024</strong> (the GPT-5 family was released 7 August 2025; the flagship
+  <code>gpt-5</code> carries a cutoff of 30 September 2024, the mini variant an earlier one). Third-party
+  trackers rather than a single authoritative provider page are the source for the mini figure, and
+  reported dates for hosted models vary between trackers — but every candidate date lies in 2024,
+  which is what matters here.</p></div>
+<div class="b" id="L344" data-from="344" data-to="349"><span class="n">344</span><p>This project's materials: invited teams received the intervention texts, survey instrument,
+  codebook and submission template on <strong>21 July 2026</strong>; the benchmark preregistration and the call
+  are public on the project site from around the same period. The Zenodo deposits — including this
+  one — are created before the lock on <strong>31 August 2026</strong>. All of this postdates the model's cutoff
+  by about two years, so neither the questionnaire, nor the preregistration, nor any team's deposit
+  can be in its training data.</p></div>
+<div class="b" id="L351" data-from="351" data-to="353"><span class="n">351</span><p>The target study's <em>results</em> are in no model's training data under any assumption: the ≈18,000
+  human responses were collected by July 2026 and are held sealed by the core team, unpublished,
+  until after the lock.</p></div>
+<div class="b" id="L355" data-from="355" data-to="357"><span class="n">355</span><p>No team member prompted the model about this study, and no attempt was made to elicit prior
+  knowledge of it. The pilot runs used Claude Sonnet and <code>gpt-5-nano-2025-08-07</code>; neither contributed
+  to the submitted predictions, and the same cutoff argument applies to both.</p></div>
+<div class="b" id="L359" data-from="359" data-to="359"><span class="n">359</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L360" data-from="360" data-to="380"><span class="n">360</span><ul>
+<li><strong>J.1 Design-space search †</strong> — how the final pipeline was chosen: how many configurations tried, internal validation criterion, what data it ran against:
+  The pipeline was developed against <strong>internal diagnostics only</strong>, never against target-study data.
+  Runs performed before the submitted run:
+  (1) n = 102, Claude Sonnet — full pipeline test; revealed a flat cross-outcome correlation
+  structure (mean inter-item r in the 13-item trust battery ≈ .12 against .4–.6 in US
+  climate-opinion data);
+  (2) n = 51 and (3) n = 850, <code>gpt-5-mini</code> — the n = 850 run gave the first control group large
+  enough (n = 50) for the correlation structure to be estimable.
+  Selection criterion: the checks in <code>pipeline/04_diagnostics.R</code>, chiefly the control-group
+  cross-outcome correlation matrix judged against published US climate-opinion benchmarks (median
+  |r| between .25 and .80; trust–distrust strongly negative), plus within-cell variance and scale
+  usage. Effect sizes were <strong>not</strong> a selection criterion, and at these pilot sizes were in any case
+  smaller than their own standard errors.
+  Configuration changes made on the basis of these runs: prompt wording revisions; removal of census
+  region from the persona (it contradicted the independently assigned home state); sample size set
+  to 550/1,100; batch mode and chunk size for throughput. Model choice across the three entries is
+  itself the comparison being submitted, not a selection.
+  <strong>This is the complete list.</strong> No further models, prompts or hyperparameter settings were tried
+  and discarded beyond those named above: four pilot runs, one submitted run, and the configuration
+  changes listed. Temperature was never varied, no prompt was selected from a set of candidates on
+  the basis of output quality, and no seed was chosen for its results.</li>
+</ul></div>
+<div class="b" id="L382" data-from="382" data-to="387"><span class="n">382</span><p>One configuration was piloted and <strong>rejected</strong>: <code>gpt-5-nano-2025-08-07</code> (n = 850, 16 August 2026).
+  Rejected on internal diagnostics — trust and distrust correlated −0.05 in its control group,
+  against −0.59 for GPT-5-mini and −0.6 to −0.8 in human data, i.e. the model did not distinguish
+  the reverse-keyed item from its positively keyed counterpart. It also showed a 2.4% incomplete-response
+  rate against 0% for mini, and cost more per respondent (3.7× the output tokens), so nothing
+  recommended it. Its logs are retained.</p></div>
+<div class="b" id="L389" data-from="389" data-to="389"><span class="n">389</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L390" data-from="390" data-to="400"><span class="n">390</span><ul>
+<li><strong>K.1 Code &amp; materials</strong> — link/DOI, secrets removed, determinism/seeds documented (also record the link in <code>metadata.json</code> → <code>code_repository</code> / <code>code_doi</code>):
+  Code: &lt;https://github.com/CaroHaensch/siliconsamplechallenge&gt;. Zenodo DOI: assigned by the GitHub release that constitutes this deposit, and emailed to
+the core team together with the file fingerprints — a DOI cannot be contained in the
+snapshot it identifies. Concept DOI recorded in metadata.json -&gt; zenodo_doi after release.
+  No credentials in the repository: the provider key is read from the environment
+  (<code>OPENAI_API_KEY</code>); <code>.Renviron</code>, <code>.env</code>, <code>*.key</code> and <code>*.pem</code> are git-ignored.
+  Determinism: R-side seeds are fixed and documented (F.1). The API side is not deterministic at
+  temperature 1.0 with no provider seed — a re-run reproduces the pool and the prompts exactly, but
+  not the model's answers. The ANES and GSS microdata are <strong>not</strong> redistributed (licence); the
+  filenames, waves and crosswalk needed to reproduce the pool are in <code>pipeline/lib/anes_recode.R</code>
+  and <code>pipeline/prior_fits.csv</code>.</li>
+</ul></div>
+<div class="b" id="L401" data-from="401" data-to="409"><span class="n">401</span><ul>
+<li><strong>K.2 Raw output logs †</strong> — complete unprocessed model responses archived, hashed, time-stamped (required for Tiers 1–2, public or escrowed; Tier 3 where intermediate generations exist; oversized logs may be a separate linked Zenodo upload):
+  Complete unprocessed responses for every request are archived as the Batch API result files in
+  <code>pipeline/out/logs/batch_*.json</code> — one file per stage × prompt-variant × chunk, each containing
+  the provider's batch record (id, model, status, request counts) and the full response body and
+  token usage for every request. Per-chunk parsed responses are in <code>pipeline/out/chunks/*.rds</code> and
+  <code>pipeline/out/logs/raw_output_*.rds</code>.
+ Deposited publicly as a separate Zenodo record (oversized for the code repository at
+~215 MB compressed), linked here: https://doi.org/10.5281/zenodo.22144664. Disclosure class A —
+the logs are public, not escrowed.</li>
+</ul></div>
+<div class="b" id="L410" data-from="410" data-to="411"><span class="n">410</span><ul>
+<li><strong>K.3 Computational resources</strong> — API-call counts, total tokens, cost, compute time:
+  Submitted run (9,900 respondents, 2 calls each):</li>
+</ul></div>
+<div class="b" id="L413" data-from="413" data-to="423"><span class="n">413</span><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API calls returning results</td>
+<td><strong>19,800</strong></td>
+</tr>
+<tr>
+<td>Requests submitted</td>
+<td>20,800 — 1,000 in four batches that stalled and were re-submitted</td>
+</tr>
+<tr>
+<td>Failed requests</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>Input tokens</td>
+<td><strong>67,790,537</strong> (6,848 per respondent)</td>
+</tr>
+<tr>
+<td>Output tokens</td>
+<td><strong>61,116,828</strong> (6,173 per respondent)</td>
+</tr>
+<tr>
+<td>Total tokens</td>
+<td><strong>128,907,365</strong></td>
+</tr>
+<tr>
+<td>Cost</td>
+<td><strong>$69.93</strong> at list price</td>
+</tr>
+<tr>
+<td>Wall-clock time</td>
+<td><strong>9h 28m</strong> (16 Aug 2026, 13:20–22:48 CEST), 10 chunks of ≤1,000</td>
+</tr>
+<tr>
+<td>Local compute</td>
+<td>negligible — R on a laptop; the run is I/O-bound on the Batch API</td>
+</tr>
+</tbody>
+</table></div>
+<div class="b" id="L425" data-from="425" data-to="430"><span class="n">425</span><p>Two notes on the cost figure. It is computed from the per-request <code>usage</code> records in the deposited
+  batch files at the provider's <strong>list</strong> price ($0.13/M input, $1.00/M output); the Batch API's
+  advertised 50% discount would halve it to $34.96, and which of the two the invoice reflects was
+  not resolved at the time of writing. And <strong>~84% of output tokens are reasoning tokens</strong> for this
+  model family, which is why output volume (and hence cost) is far above the README's planning range
+  of 1–3k output tokens per respondent.</p></div>
+<div class="b" id="L432" data-from="432" data-to="432"><span class="n">432</span><p>Pilot runs are not included in these figures and cost roughly $11 in total.</p></div>
+<div class="b" id="L434" data-from="434" data-to="439"><span class="n">434</span><h2>L · Disclosure class</h2>
+<p>Each item above is deposited as <strong>public</strong>, <strong>escrowed</strong> (sealed from the public but available to the
+core team and auditors under confidentiality, with a public SHA-256 hash + timestamp so the lock is
+still verifiable — an embargo with a sunset date is encouraged), or <strong>withheld</strong> (permitted only for
+items marked neither ★ nor †). Your entry's class is set by its <strong>most restricted item</strong> and recorded
+in <code>metadata.json</code> → <code>disclosure_class</code> (and <code>escrow_doi</code> if anything is escrowed):</p></div>
+<div class="b" id="L440" data-from="440" data-to="440"><span class="n">440</span><ul>
+<li><strong>A · Open</strong> — all items public. Full results-table standing; all features enter the design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L441" data-from="441" data-to="441"><span class="n">441</span><ul>
+<li><strong>B · Escrowed</strong> — some items sealed but every item is available to the core team/auditors under confidentiality. Full standing with an <em>escrowed</em> badge; only publicly disclosed features enter the design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L442" data-from="442" data-to="442"><span class="n">442</span><ul>
+<li><strong>C · Sealed</strong> — one or more permitted items withheld even from escrow. Scored and reported with a <em>not independently verifiable</em> flag; excluded from the approach catalogue and design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L444" data-from="444" data-to="445"><span class="n">444</span><p>★ items must always be public (never escrowed or withheld); † items must be at minimum escrowed. Full
+policy: &lt;https://janpfander.github.io/llm_predictions_megastudy/#disclosure&gt;</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

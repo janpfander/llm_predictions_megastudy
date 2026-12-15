@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 2d</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 2d</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22141728" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1></div>
+<div class="b" id="L4" data-from="4" data-to="4"><span class="n">4</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L5" data-from="5" data-to="5"><span class="n">5</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L6" data-from="6" data-to="6"><span class="n">6</span><ul>
+<li><strong>0.2 Plain-language summary ★</strong> — We ask one LLM to directly forecast mean survey answers for groups defined by a single demographic attribute and level. For every intervention and control condition, the model sees the exact stimulus, the full scored questionnaire, and one of 27 age, education, gender, income, party, or race categories. Its item-level mean forecasts are converted to the benchmark outcomes, completed deterministically where responses are missing, and aggregated into overall and moderator-level Tier 2 predictions.</li>
+</ul></div>
+<div class="b" id="L7" data-from="7" data-to="7"><span class="n">7</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★</strong> — Tier 2; direct group forecasting, single model, zero-shot.</li>
+</ul></div>
+<div class="b" id="L8" data-from="8" data-to="8"><span class="n">8</span><ul>
+<li><strong>0.4 Pipeline diagram</strong> — Verbatim condition text + one demographic level + full questionnaire → QSTN battery prompt → Qwen direct mean forecasts → JSON parsing and repair → item-to-outcome construction → deterministic missing-cell fallback → moderator grid → equal-weight overall cell aggregation → Tier 2 CSVs.</li>
+</ul></div>
+<div class="b" id="L9" data-from="9" data-to="9"><span class="n">9</span><ul>
+<li><strong>0.5 Coverage ★</strong> — Full coverage: 221 main cells (17 conditions × 13 outcomes) and 5,967 moderator cells (17 conditions × 27 levels across six moderators × 13 outcomes), covering control and all 16 interventions.</li>
+</ul></div>
+<div class="b" id="L11" data-from="11" data-to="11"><span class="n">11</span><h2>A · Scope of LLM use</h2></div>
+<div class="b" id="L12" data-from="12" data-to="12"><span class="n">12</span><ul>
+<li><strong>A.1 Purpose</strong> — Qwen is used to directly forecast the item-level mean answers of a representative sample for every condition and demographic-level cell. All later parsing, outcome construction, completion, and aggregation steps are deterministic code.</li>
+</ul></div>
+<div class="b" id="L13" data-from="13" data-to="13"><span class="n">13</span><ul>
+<li><strong>A.2 Degree of automation ★</strong> — Fully automated at prediction time; no human is involved in generation, parsing, repair, fallback completion, or aggregation.</li>
+</ul></div>
+<div class="b" id="L15" data-from="15" data-to="15"><span class="n">15</span><h2>B · Model / system details (once per model)</h2></div>
+<div class="b" id="L16" data-from="16" data-to="16"><span class="n">16</span><ul>
+<li><strong>B.1 Model name(s)</strong> — Qwen/Qwen3.6-27B (Qwen, 27B), run locally; source: https://huggingface.co/Qwen/Qwen3.6-27B. The checkpoint used by production run 6501 was loaded with revision=None on 2026-07-23; the model was publicly released on 2026-04-22.</li>
+</ul></div>
+<div class="b" id="L17" data-from="17" data-to="17"><span class="n">17</span><ul>
+<li><strong>B.2 Access &amp; context mode</strong> — Local vLLM inference with stateless chat-style prompts. Production run 6501 ran on 2026-07-23 from 12:00:09 to 12:30:44 UTC.</li>
+</ul></div>
+<div class="b" id="L18" data-from="18" data-to="18"><span class="n">18</span><ul>
+<li><strong>B.3 Configuration</strong> — QSTN passes vLLM SamplingParams with temperature=1.0, min_p=0.0, presence_penalty=0.0, frequency_penalty=0.0, repetition_penalty=1.0, no user-supplied stop strings, ignore_eos=false, and min_tokens=0. The model generation configuration supplies top_p=0.95 and top_k=20. bfloat16; tensor parallel size 2; GPU-memory utilization 0.95; maximum concurrent sequences 100; eager execution; custom all-reduce disabled; thinking enabled with &lt;think&gt;/&lt;/think&gt; boundaries; maximum model length and maximum generation tokens 10,000. vLLM engine seed 0; QSTN default base seed 42 generates one deterministic request seed per prompt. One completion is requested for each of 459 prompts.</li>
+</ul></div>
+<div class="b" id="L19" data-from="19" data-to="19"><span class="n">19</span><ul>
+<li><strong>B.4 Customization</strong> — N/A: no fine-tuning, RAG, prompt optimization against benchmark outcomes, tool use, web search, or agentic scaffolding.</li>
+</ul></div>
+<div class="b" id="L20" data-from="20" data-to="20"><span class="n">20</span><ul>
+<li><strong>B.5 Persistent memory</strong> — N/A; prompts are stateless and no information persists across demographic-condition cells.</li>
+</ul></div>
+<div class="b" id="L21" data-from="21" data-to="21"><span class="n">21</span><ul>
+<li><strong>B.6 Inference stack</strong> — vLLM 0.25.1, local two-GPU tensor-parallel inference, bfloat16, no quantization, Triton attention and kernels. Hardware: two NVIDIA H100 PCIe GPUs; Driver 580.126.20; CUDA 13.0.</li>
+</ul></div>
+<div class="b" id="L22" data-from="22" data-to="22"><span class="n">22</span><ul>
+<li><strong>B.7 Ensembles</strong> — N/A; the submitted predictions use only Qwen/Qwen3.6-27B.</li>
+</ul></div>
+<div class="b" id="L24" data-from="24" data-to="24"><span class="n">24</span><h2>C · Prompts</h2></div>
+<div class="b" id="L25" data-from="25" data-to="25"><span class="n">25</span><ul>
+<li><strong>C.1 Exact prompts</strong> — The source code repository contains the system and user templates in src/group_level/qstn_setup.py, the complete rendered example in prompt/group.txt, and the questionnaire in qstn_data/questionnaire.csv. Complete rendered prompts and responses will be included in the separate raw-output Zenodo deposit. The final prompt structure was fixed before production run 6501.</li>
+</ul></div>
+<div class="b" id="L26" data-from="26" data-to="26"><span class="n">26</span><ul>
+<li><strong>C.2 System-wide instructions</strong> — The system message tells the model that it will receive one demographic and a set of questions, asks it to predict the mean answer for every question, and requires a JSON-only response containing every question ID.</li>
+</ul></div>
+<div class="b" id="L27" data-from="27" data-to="27"><span class="n">27</span><ul>
+<li><strong>C.3 Prompt-design rationale</strong> — We use one battery prompt per cell so the model sees the same stimulus and questionnaire context together. Asking for the mean of a representative sample of 5,000 people makes the target explicitly group-level. Each prompt contains only one moderator and level to obtain the complete subgroup grid without inventing joint demographic profiles.</li>
+</ul></div>
+<div class="b" id="L29" data-from="29" data-to="29"><span class="n">29</span><h2>D · Persona / profile construction (Tiers 1–2)</h2></div>
+<div class="b" id="L30" data-from="30" data-to="30"><span class="n">30</span><ul>
+<li><strong>D.1 Profile source</strong> — No individual personas are constructed. The approach uses all 27 published levels of the six benchmark moderators: age band (4), education (6), gender (3), income (5), party (4), and race (5).</li>
+</ul></div>
+<div class="b" id="L31" data-from="31" data-to="31"><span class="n">31</span><ul>
+<li><strong>D.2 Profile verbalization</strong> — Each prompt states one moderator name and one level in a fixed template, for example age_band: 18-29. No generated narrative is used.</li>
+</ul></div>
+<div class="b" id="L32" data-from="32" data-to="32"><span class="n">32</span><ul>
+<li><strong>D.3 Assignment &amp; weighting</strong> — Every one of the 27 moderator levels is crossed with every control/intervention condition, yielding 459 prompts. No profiles are reused because the units are direct group forecasts. The submitted moderator file retains every level; the main file is the unweighted arithmetic mean across the 27 moderator-level forecasts for each condition and outcome.</li>
+</ul></div>
+<div class="b" id="L34" data-from="34" data-to="34"><span class="n">34</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L35" data-from="35" data-to="35"><span class="n">35</span><ul>
+<li><strong>E.1 Stimulus presentation</strong> — QSTN inserts each condition text verbatim from qstn_data/conditions.json. The one text associated with the target condition is shown in each prompt.</li>
+</ul></div>
+<div class="b" id="L36" data-from="36" data-to="36"><span class="n">36</span><ul>
+<li><strong>E.2 Survey walk-through</strong> — One full 44-item scored battery is administered in one completion per condition-demographic cell. The prompt preserves the questionnaire item and option order and displays the native scale anchors. There is no context carry-over, item randomization, or added attention/comprehension item.</li>
+</ul></div>
+<div class="b" id="L37" data-from="37" data-to="37"><span class="n">37</span><ul>
+<li><strong>E.3 Response elicitation</strong> — Free-generation JSON object with one numeric group-mean prediction per item. Token log-probabilities and constrained decoding are not used.</li>
+</ul></div>
+<div class="b" id="L39" data-from="39" data-to="39"><span class="n">39</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L40" data-from="40" data-to="40"><span class="n">40</span><ul>
+<li><strong>F.1 Runs &amp; seeds</strong> — Exactly one completion per condition-demographic cell, for 459 completions total. vLLM uses engine seed 0 and QSTN default base seed 42 generates a distinct deterministic request seed for each prompt. No repeated generations are averaged.</li>
+</ul></div>
+<div class="b" id="L41" data-from="41" data-to="41"><span class="n">41</span><ul>
+<li><strong>F.2 Aggregation rule</strong> — Parsed item means are converted to the 13 benchmark outcomes: six composites are arithmetic means of their required components, funding_perceptions is reverse-coded as 100 minus the model response, and the remaining outcomes use their direct item values. Newsletter forecasts produced on the legacy 1=Yes, 2=No mean scale are converted to a signup proportion as 2 − x; the single response expressed directly as 35 percent is converted to 0.35. Duplicate cell values, if present, are averaged. The moderator file contains the completed condition × moderator level × outcome grid. The main mean for each condition and outcome is the unweighted arithmetic mean of its 27 moderator-level values.</li>
+</ul></div>
+<div class="b" id="L43" data-from="43" data-to="43"><span class="n">43</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L44" data-from="44" data-to="44"><span class="n">44</span><ul>
+<li><strong>G.1 Human validation</strong> — N/A.</li>
+</ul></div>
+<div class="b" id="L45" data-from="45" data-to="45"><span class="n">45</span><ul>
+<li><strong>G.2 Post-processing</strong> — Direct JSON parsing is attempted first, followed by JSON repair. Of 459 responses, five required repair and two remained unparseable, leaving 457 parsed response objects. Numeric strings are accepted by extracting their first numeric value, and a composite is emitted only when all its component predictions are present. Under the generation-time parser this yielded 5,928 observed moderator cells; 39 of 5,967 cells were completed deterministically using, in order: the mean for the same condition/outcome/moderator, the same condition/outcome, the same outcome/moderator level across conditions, the same outcome overall, then the native-scale midpoint. To harmonize the newsletter output with the required 0–1 proportion, values on the prompted legacy 1=Yes, 2=No mean scale were recoded as 2 − x, the single percentage-form value 35 was divided by 100, and values already in [0,1] were retained. The 17 main newsletter means were then recomputed from the corrected moderator cells. No generated prompt-cell record was manually excluded.</li>
+</ul></div>
+<div class="b" id="L46" data-from="46" data-to="46"><span class="n">46</span><ul>
+<li><strong>G.3 Calibration corrections</strong> — No empirical or outcome-fitted calibration is applied. The newsletter conversion described in G.2 is deterministic scale harmonization only.</li>
+</ul></div>
+<div class="b" id="L48" data-from="48" data-to="48"><span class="n">48</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L49" data-from="49" data-to="49"><span class="n">49</span><ul>
+<li><strong>H.1 Fine-tuning data</strong> — N/A.</li>
+</ul></div>
+<div class="b" id="L50" data-from="50" data-to="50"><span class="n">50</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora</strong> — N/A.</li>
+</ul></div>
+<div class="b" id="L52" data-from="52" data-to="52"><span class="n">52</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L53" data-from="53" data-to="53"><span class="n">53</span><ul>
+<li><strong>I.1 Competing interests ★</strong> — N/A.</li>
+</ul></div>
+<div class="b" id="L54" data-from="54" data-to="54"><span class="n">54</span><ul>
+<li><strong>I.2 External human data †</strong> — N/A; no external human dataset is used for fine-tuning, retrieval, in-context examples, calibration, or post-processing.</li>
+</ul></div>
+<div class="b" id="L55" data-from="55" data-to="55"><span class="n">55</span><ul>
+<li><strong>I.3 Blinding attestation ★</strong> — The signed blinding attestation is included in the primary submission repository and will also be supplied directly with the submission email. No team member accessed, solicited, or was shown any human outcome data from this study, including pilots, before the prediction lock.</li>
+</ul></div>
+<div class="b" id="L56" data-from="56" data-to="56"><span class="n">56</span><ul>
+<li><strong>I.4 Contamination note †</strong> — There is no known exposure or contamination. Qwen does not publish a precise training-data cutoff for this checkpoint. Qwen/Qwen3.6-27B was publicly released on 2026-04-22, while the benchmark condition, questionnaire, and survey materials were first released on 2026-07-21; the released checkpoint therefore predates the public benchmark materials.</li>
+</ul></div>
+<div class="b" id="L58" data-from="58" data-to="58"><span class="n">58</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L59" data-from="59" data-to="59"><span class="n">59</span><ul>
+<li><strong>J.1 Design-space search †</strong> — Multiple local single-model direct-forecast runs were produced during development. Qwen/Qwen3.6-27B was selected as the latest dense Qwen production run for this Tier 2 entry. Human benchmark outcomes were unavailable, so no pipeline or model was selected against benchmark performance.</li>
+</ul></div>
+<div class="b" id="L61" data-from="61" data-to="61"><span class="n">61</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L62" data-from="62" data-to="62"><span class="n">62</span><ul>
+<li><strong>K.1 Code &amp; materials</strong> — https://github.com/dess-mannheim/silicon_sampling_benchmark; relevant files include the group prompt builder, questionnaire and condition inputs, launcher, JSON parser, outcome construction, fallback completion code, and the source 27B prediction files. This deposit contains predictions/team_X_T2_secondary-3_v1_cells_main.csv and predictions/team_X_T2_secondary-3_v1_cells_moderator.csv. The code DOI can be found in metadata.json after the Zenodo upload.</li>
+</ul></div>
+<div class="b" id="L63" data-from="63" data-to="63"><span class="n">63</span><ul>
+<li><strong>K.2 Raw output logs †</strong> — The complete unprocessed Qwen/Qwen3.6-27B run-6501 record and its SHA-256 checksum are uploaded to https://zenodo.org/records/22124448 with DOI: 10.5281/zenodo.22124447.</li>
+</ul></div>
+<div class="b" id="L64" data-from="64" data-to="64"><span class="n">64</span><ul>
+<li><strong>K.3 Computational resources</strong> — 459 local model completions and no API calls or API cost. Run 6501 used two NVIDIA H100 PCIe GPUs. The battery completed in 27 m 54 s; end-to-end time from launch through writing all artifacts was 30 m 35 s on 2026-07-23. The logs retain aggregate throughput but not exact total token counts.</li>
+</ul></div>
+<div class="b" id="L66" data-from="66" data-to="66"><span class="n">66</span><h2>L · Disclosure class</h2></div>
+<div class="b" id="L68" data-from="68" data-to="68"><span class="n">68</span><ul>
+<li><strong>A · Open</strong> — all items public. External resources are all publicly available.</li>
+</ul></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

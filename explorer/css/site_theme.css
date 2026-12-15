@@ -1,0 +1,72 @@
+/* Website theme for the public copy of the submission explorer. Added by sync_explorer.py as css/site_theme.css,
+   after the explorer's own stylesheets. Always dark, in the palette of the website (theme.scss). The colours that
+   carry data keep the explorer's dark values. Layout and functions of the explorer are not changed. */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Press+Start+2P&display=swap');
+
+:root, :root:root {
+  color-scheme: dark;
+  --page: #160F2E;
+  --surface: #1E1547;
+  --surface-2: #2A1F5C;
+  --ink: #ECE4FF;
+  --ink-2: #B4AADB;
+  --ink-3: #9489C0;
+  --rule: #2E2156;
+  --rule-strong: #4A3B80;
+  --accent: #36E1FF;
+  --shadow: 0 8px 28px rgba(0, 0, 0, .6);
+  --kind-forecast: #338ced;
+  --kind-persona: #e76624;
+  --route-respondents: #e76624;
+  --route-group_means: #00a888;
+  --route-forecast: #338ced;
+  --route-forecast_generate: #9dc8f7;
+  --cat-1: #338ced;
+  --cat-2: #e76624;
+  --cat-3: #00a888;
+  --cat-4: #9dc8f7;
+  --cat-5: #e24d8b;
+  --cat-6: #d28e05;
+  --cat-other: #808080;
+  --seq-1: #0f4a96;
+  --seq-2: #1b64be;
+  --seq-3: #338ced;
+  --seq-4: #6aabf1;
+  --seq-5: #b6d5f8;
+  --absent: #40356a;
+  --absent-stroke: #8a80b0;
+  --na: #2a2058;
+  --band: rgba(236, 228, 255, .1);
+  --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.view-overview, .view-overview.view-overview {
+  --hm-neg: #c59ad6;
+  --hm-pos: #6fc47a;
+  --hm-seq: #9dc8f7;
+  --hm-mid: #2C2452;
+  --hm-on: #111111;
+}
+
+/* the control strip stays a darker band, as in the explorer */
+.bar, .bar.bar {
+  --page: #0E0922; --surface: #1E1547; --surface-2: #2A1F5C; --ink: #ECE4FF; --ink-2: #B4AADB; --ink-3: #9489C0;
+  --rule: #2E2156; --rule-strong: #4A3B80; --accent: #36E1FF;
+}
+.bar .fchip, .bar .fchip .fchip-x, .bar .fchip:hover .fchip-x { color: #0E0922; }
+
+/* the pixel font only for the title */
+.brand-title { font-family: "Press Start 2P", monospace; font-size: 13px; font-weight: 400; line-height: 1.6;
+  letter-spacing: 0; color: #FF4D9D; text-shadow: 0 0 6px rgba(255, 77, 157, .45); }
+.brand-eyebrow { color: var(--ink-2); }
+.tab[aria-current="page"] { border-bottom-color: var(--accent); }
+
+/* slim bar with the site name and a link home */
+.site-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 7px 24px; background: #0E0922; border-bottom: 1px solid #2E2156;
+  font: 500 13px/1.4 "Space Grotesk", system-ui, sans-serif; }
+.site-bar a { color: #9A8FC4; text-decoration: none; }
+.site-bar a:hover, .site-bar a:focus-visible { color: #36E1FF; text-decoration: underline; }
+.site-bar .site-home { color: #ECE4FF; font-weight: 600; letter-spacing: .02em; }
+.site-bar .site-back::before { content: "← "; }
+@media (max-width: 600px) { .site-bar { padding: 6px 16px; font-size: 12.5px; } }

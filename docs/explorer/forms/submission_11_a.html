@@ -1,0 +1,502 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 11a</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 11a</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22208823" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1></div>
+<div class="b" id="L3" data-from="3" data-to="3"><span class="n">3</span><p>Entry: <strong>team_X · Tier 1 · primary</strong> — <em>Anchored Decomposition</em></p></div>
+<div class="b" id="L5" data-from="5" data-to="5"><span class="n">5</span><blockquote>
+<p>This form is the full methodological record of the submission. Every fixed constant referenced below is also emitted mechanically to <code>out/constants.json</code> by <code>src/constants.py</code>, from the modules that use it. Numerical values can therefore be checked directly against the deposited code and outputs.</p>
+</blockquote></div>
+<div class="b" id="L7" data-from="7" data-to="7"><span class="n">7</span><hr /></div>
+<div class="b" id="L9" data-from="9" data-to="9"><span class="n">9</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L11" data-from="11" data-to="11"><span class="n">11</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L13" data-from="13" data-to="13"><span class="n">13</span><ul>
+<li><strong>0.2 Plain-language summary ★</strong> — This approach separates the prediction target into distinct estimands and assigns each to the source most directly informative about it.</li>
+</ul></div>
+<div class="b" id="L15" data-from="15" data-to="15"><span class="n">15</span><p>The synthetic population is built from public human survey microdata: respondents are resampled from Yale/GMU's <em>Climate Change in the American Mind</em> (CCAM), supplemented with institutional-trust information from the General Social Survey (GSS), and post-stratified to the study's census quotas. These data determine who the respondents are and how their observed attitudes covary.</p></div>
+<div class="b" id="L17" data-from="17" data-to="17"><span class="n">17</span><p>The model ensemble is used for quantities not directly observed in those surveys. It estimates where the benchmark's 0–100 item scales sit, ranks the 16 interventions on each outcome, and separately estimates the plausible scale of intervention effects from the published megastudy and message-intervention literature. The raw effect magnitudes supplied in the intervention-ranking task are not used in this entry.</p></div>
+<div class="b" id="L19" data-from="19" data-to="19"><span class="n">19</span><p>Predicted treatment effects are then applied to each synthetic respondent by moving them monotonically along the corresponding control distribution. No demographic-specific treatment response is imposed: subgroup differences arise only from differences already present in the anchored control distributions and from floor and ceiling effects.</p></div>
+<div class="b" id="L21" data-from="21" data-to="21"><span class="n">21</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★</strong> — Tier 1. Hybrid population model with an ensemble-derived intervention effect surface; five-model ensemble with three replications per model; separate literature-framed magnitude elicitation; <strong>no per-respondent role-play</strong>.</li>
+</ul></div>
+<div class="b" id="L23" data-from="23" data-to="23"><span class="n">23</span><ul>
+<li><strong>0.4 Pipeline diagram</strong> —</li>
+</ul></div>
+<div class="b" id="L25" data-from="25" data-to="53"><span class="n">25</span><p><code>text
+  PUBLIC HUMAN MICRODATA                         MODEL ENSEMBLE (5 models × 3 replications)
+  ----------------------                         -----------------------------------------
+  CCAM 2018–2024 (OSF jw79p)                     (a) measurement equating:
+    -&gt; 6 benchmark moderators                        verbal category -&gt; 0–100 position
+    -&gt; climate-attitude latent (PC1 of 15 items) (b) control response distributions:
+  GSS 2010–2024 (NORC)                               item means/SDs + behavioural marginals
+    -&gt; confidence in science / institutions      (c) forced RANKING of 16 arms, per outcome
+    -&gt; fused onto CCAM via 6 shared covariates   (d) literature-framed effect MAGNITUDE
+                |                                                |
+                v                                                v
+       [1] synthetic population   &lt;--- raked to census gender × age, gender × race
+                |
+                v
+       [2] control potential outcomes for 42 slider items + donation + newsletter
+           anchored path : respondent's own CCAM answer, equated and rescaled
+           latent path   : Gaussian copula from respondent latents to Beta marginals
+                |
+                v
+       [3] effect surface = ensemble ORDERING + elicited magnitude prior,
+           shrunk according to BETWEEN-MODEL agreement         -&gt; 16 × 13 ATE matrix
+                |
+                v
+       [4] realization: probit-scale quantile transport of each base profile through
+           the control distribution in all 17 arms; then one response-heaping pass
+                |
+                v
+       [5] composites -&gt; predictions/team_X_T1_primary_v1.csv (102,000 rows)</code></p></div>
+<div class="b" id="L55" data-from="55" data-to="55"><span class="n">55</span><ul>
+<li><strong>0.5 Coverage ★</strong> — 102,000 respondent-condition records generated from <strong>6,000 distinct base profiles</strong>, each propagated counterfactually through all 17 conditions (see D.3). Per-arm N is 6,000: 12× the required 500 observations per intervention and 6× the required 1,000 control observations. All 16 interventions and all 13 outcomes are predicted.</li>
+</ul></div>
+<div class="b" id="L57" data-from="57" data-to="57"><span class="n">57</span><hr /></div>
+<div class="b" id="L59" data-from="59" data-to="59"><span class="n">59</span><h2>A · Scope of model use</h2></div>
+<div class="b" id="L61" data-from="61" data-to="61"><span class="n">61</span><ul>
+<li><strong>A.1 Purpose</strong> — Models are used at four stages, all upstream of the final predictions:</li>
+</ul></div>
+<div class="b" id="L63" data-from="63" data-to="66"><span class="n">63</span><ol>
+<li><strong>Measurement equating</strong> — estimating where a respondent choosing a given verbal response category would fall on the corresponding 0–100 benchmark scale.</li>
+<li><strong>Control response distributions</strong> — estimating means and SDs for the 42 slider items, plus the marginal distribution of donation and the baseline newsletter-signup rate.</li>
+<li><strong>Effect ordering</strong> — producing a forced ranking of the 16 interventions on each outcome.</li>
+<li><strong>Magnitude prior</strong> — estimating the mean and between-arm dispersion of plausible effects in a separate prompt framed around the published megastudy and message-intervention literature.</li>
+</ol></div>
+<div class="b" id="L68" data-from="68" data-to="68"><span class="n">68</span><p>Models never generate an individual respondent's survey answers. Their raw intervention-effect magnitudes from stage 3 are discarded in this entry.</p></div>
+<div class="b" id="L70" data-from="70" data-to="70"><span class="n">70</span><ul>
+<li><strong>A.2 Degree of automation ★</strong> — Fully automated. Every value in the submitted prediction file is generated by the deposited code from the deposited model outputs and public datasets. No prediction is manually edited, curated, or overridden. Author judgement enters through prompt design, model architecture, and the fixed assumptions recorded below and in <code>out/constants.json</code>.</li>
+</ul></div>
+<div class="b" id="L72" data-from="72" data-to="72"><span class="n">72</span><hr /></div>
+<div class="b" id="L74" data-from="74" data-to="74"><span class="n">74</span><h2>B · Model / system details</h2></div>
+<div class="b" id="L76" data-from="76" data-to="76"><span class="n">76</span><ul>
+<li><strong>B.1 Model name(s)</strong> — Five models queried through the Requesty router (<code>https://router.requesty.ai/v1</code>), using the following identifiers exactly as routed:</li>
+</ul></div>
+<div class="b" id="L78" data-from="78" data-to="82"><span class="n">78</span><ul>
+<li><code>anthropic/claude-opus-5</code></li>
+<li><code>openai/gpt-5.4</code></li>
+<li><code>google/gemini-3.1-pro-preview</code></li>
+<li><code>xai/grok-4.6</code></li>
+<li><code>deepseek/deepseek-v4-pro-0813</code></li>
+</ul></div>
+<div class="b" id="L84" data-from="84" data-to="84"><span class="n">84</span><p>Requesty is an aggregator. The underlying provider checkpoints cannot be pinned more precisely than these routed identifier strings.</p></div>
+<div class="b" id="L86" data-from="86" data-to="86"><span class="n">86</span><ul>
+<li><strong>B.2 Access &amp; context mode</strong> — HTTPS API using an OpenAI-compatible <code>/chat/completions</code> endpoint. All calls are <strong>stateless and single-turn</strong>: no conversation history, memory, or context is carried between calls. <strong>All calls were made on 2026-08-31 (CEST).</strong></li>
+</ul></div>
+<div class="b" id="L88" data-from="88" data-to="88"><span class="n">88</span><ul>
+<li><strong>B.3 Configuration</strong> — <strong>Temperature 1.0</strong> for every call. Top-p, top-k, frequency/presence penalties, and stop sequences were left at provider defaults and not set explicitly. Reasoning effort was likewise left at provider default because it was not exposed consistently through the router.</li>
+</ul></div>
+<div class="b" id="L90" data-from="90" data-to="90"><span class="n">90</span><p>Completion budgets on the first pass were:</p></div>
+<div class="b" id="L92" data-from="92" data-to="94"><span class="n">92</span><ul>
+<li>effect and equating tasks: <code>max_tokens = 6000</code></li>
+<li>item means: <code>max_tokens = 9000</code></li>
+<li>magnitude prior: <code>max_tokens = 5000</code></li>
+</ul></div>
+<div class="b" id="L96" data-from="96" data-to="96"><span class="n">96</span><p>Failed calls attributable to completion limits were retried at <code>max_tokens = 32000</code> as described in G.2.</p></div>
+<div class="b" id="L98" data-from="98" data-to="98"><span class="n">98</span><p>The router exposes no seed parameter. Exact regeneration from the live APIs is therefore not guaranteed; reproducibility is provided instead by the deposited response cache.</p></div>
+<div class="b" id="L100" data-from="100" data-to="100"><span class="n">100</span><ul>
+<li><strong>B.4 Customization</strong> — None. No fine-tuning, retrieval-augmented generation, retrieval index, tool use, web search, agentic scaffold, or provider-side structured-output mode. Prompts are single-turn.</li>
+</ul></div>
+<div class="b" id="L102" data-from="102" data-to="102"><span class="n">102</span><ul>
+<li><strong>B.5 Persistent memory</strong> — None. Responses are cached locally using a SHA-256 key over <code>(model, messages, temperature, replication index, max_tokens)</code>. The cache is used only for deterministic pipeline reconstruction; no cached response is supplied as context to another model call.</li>
+</ul></div>
+<div class="b" id="L104" data-from="104" data-to="104"><span class="n">104</span><ul>
+<li><strong>B.6 Inference stack</strong> — Hosted APIs only. The downstream pipeline runs on a laptop CPU; no GPU is used.</li>
+</ul></div>
+<div class="b" id="L106" data-from="106" data-to="106"><span class="n">106</span><ul>
+<li><strong>B.7 Ensemble construction</strong> — Five models × three replications. Aggregation is task-specific.</li>
+</ul></div>
+<div class="b" id="L108" data-from="108" data-to="110"><span class="n">108</span><ul>
+<li><strong>Measurement equating, control marginals, item moments, and magnitude prior:</strong> pooled median across all available model × replication responses, cell by cell.</li>
+<li><strong>Effect ordering:</strong> ranks are first averaged within each model across its replications, producing five model-level rankings. The consensus is the equal-weight mean of those five rankings. Each model therefore contributes once to the intervention ordering.</li>
+<li><strong>Raw effect magnitudes:</strong> not used in this entry. For the team's Tier-3 companion entry, ATEs are aggregated using a median within model followed by a median across the five models.</li>
+</ul></div>
+<div class="b" id="L112" data-from="112" data-to="112"><span class="n">112</span><p>Replications of the same model are therefore not treated as independent raters when estimating the reliability of the intervention ordering. This distinction is important for the shrinkage term in G.3.</p></div>
+<div class="b" id="L114" data-from="114" data-to="114"><span class="n">114</span><hr /></div>
+<div class="b" id="L116" data-from="116" data-to="116"><span class="n">116</span><h2>C · Prompts</h2></div>
+<div class="b" id="L118" data-from="118" data-to="118"><span class="n">118</span><ul>
+<li><strong>C.1 Exact prompts</strong> — Verbatim prompts are deposited in:</li>
+</ul></div>
+<div class="b" id="L120" data-from="120" data-to="123"><span class="n">120</span><ul>
+<li><code>src/equate.py</code> — <code>equate_prompt</code>, <code>marginal_prompt</code></li>
+<li><code>src/items.py</code> — <code>prompt</code></li>
+<li><code>src/effects.py</code> — <code>build_prompt</code></li>
+<li><code>src/prior.py</code> — <code>prompt</code></li>
+</ul></div>
+<div class="b" id="L125" data-from="125" data-to="125"><span class="n">125</span><p>The effect prompt embeds all 16 intervention texts verbatim, extracted programmatically from the benchmark's <code>survey/questionnaire.txt</code>.</p></div>
+<div class="b" id="L127" data-from="127" data-to="127"><span class="n">127</span><p>Prompts were written against the published benchmark materials and were not selected by comparing their predictions with target-study outcomes. Two mechanical revisions were made before final elicitation to improve parseability: an explicit instruction to use each rank exactly once, and a JSON-only output instruction.</p></div>
+<div class="b" id="L129" data-from="129" data-to="129"><span class="n">129</span><ul>
+<li><strong>C.2 System-wide instructions</strong> — Three short system prompts are deposited with the corresponding scripts:</li>
+</ul></div>
+<div class="b" id="L131" data-from="131" data-to="133"><span class="n">131</span><ul>
+<li>forecasting scientist for intervention effects;</li>
+<li>survey methodologist for equating and control distributions;</li>
+<li>meta-analyst for the magnitude prior.</li>
+</ul></div>
+<div class="b" id="L135" data-from="135" data-to="135"><span class="n">135</span><p>Each asks the model to give calibrated estimates and not to invent empirical results.</p></div>
+<div class="b" id="L137" data-from="137" data-to="137"><span class="n">137</span><ul>
+<li><strong>C.3 Prompt-design rationale</strong> — Each elicitation is separated according to the information it is intended to recover.</li>
+</ul></div>
+<div class="b" id="L139" data-from="139" data-to="139"><span class="n">139</span><p>Equating and control-distribution prompts ask about published U.S. survey evidence. The magnitude prompt asks about the published megastudy and message-intervention literature. The intervention prompt asks models to compare the 16 texts and produce a forced ranking.</p></div>
+<div class="b" id="L141" data-from="141" data-to="141"><span class="n">141</span><p>The intervention prompt deliberately does <strong>not</strong> tell the models that megastudy treatment effects tend to be small. Effect ordering and effect scale are elicited separately so that the primary entry can combine them explicitly, while the Tier-3 companion can retain the models' raw ATE estimates from the same calls.</p></div>
+<div class="b" id="L143" data-from="143" data-to="143"><span class="n">143</span><ul>
+<li><strong>C.4 Stimulus ordering (disclosure)</strong> — The 16 interventions appear in the effect prompt in a <strong>fixed order</strong>, defined by <code>config.INTERVENTIONS</code>, and the order is identical across models and replications. It was not randomised. Any primacy or recency effect is therefore shared across elicitation calls rather than averaged out.</li>
+</ul></div>
+<div class="b" id="L145" data-from="145" data-to="145"><span class="n">145</span><hr /></div>
+<div class="b" id="L147" data-from="147" data-to="147"><span class="n">147</span><h2>D · Persona / profile construction</h2></div>
+<div class="b" id="L149" data-from="149" data-to="149"><span class="n">149</span><ul>
+<li><strong>D.1 Profile source</strong> — Public survey microdata, not generated personas.</li>
+</ul></div>
+<div class="b" id="L151" data-from="151" data-to="151"><span class="n">151</span><p><strong>Backbone:</strong> <em>Climate Change in the American Mind</em> cumulative file, Yale Program on Climate Change Communication / George Mason University, OSF <code>jw79p</code>, <code>CCAM SPSS Data 2008-2024.sav</code>. The analysis uses <strong>survey years 2018–2024</strong>, with <code>n = 15,172</code> after listwise deletion on the six benchmark moderators. Each base profile is a resampled CCAM respondent carrying that person's observed answers to 15 climate items.</p></div>
+<div class="b" id="L153" data-from="153" data-to="153"><span class="n">153</span><p><strong>Fusion source:</strong> <em>General Social Survey 1972–2024</em> cumulative file, NORC, <code>gss7224_r3a.dta</code>. The analysis uses <strong>2010 onward</strong>, with <code>n = 9,013</code> respondents with valid confidence measures, for <code>consci</code>, <code>coneduc</code>, <code>confed</code>, and <code>conbus</code>, which CCAM does not measure.</p></div>
+<div class="b" id="L155" data-from="155" data-to="155"><span class="n">155</span><p><strong>Temporal pooling:</strong> CCAM waves from 2018–2024 are pooled after applying <code>weight_aggregate</code>. No wave fixed effects, recency weights, or projection to the 2026 field date are applied. A 2018 respondent can therefore contribute as strongly as a 2024 respondent after survey weighting. This is more defensible for estimating joint structure than for recovering exact 2026 population levels. The same limitation applies more strongly to the wider GSS 2010+ window.</p></div>
+<div class="b" id="L157" data-from="157" data-to="157"><span class="n">157</span><p>Condition assignment is performed by the pipeline: each base profile appears in every condition (D.3).</p></div>
+<div class="b" id="L159" data-from="159" data-to="159"><span class="n">159</span><ul>
+<li><strong>D.2 Profile verbalization</strong> — <strong>None.</strong> Profiles remain numeric throughout the pipeline. No respondent profile is rendered into natural language or shown to a model. The model ensemble therefore never receives individual demographic profiles.</li>
+</ul></div>
+<div class="b" id="L161" data-from="161" data-to="161"><span class="n">161</span><ul>
+<li><strong>D.3 Assignment, weighting, pairing, and imputation</strong></li>
+</ul></div>
+<div class="b" id="L163" data-from="163" data-to="163"><span class="n">163</span><p><strong>Raking.</strong> CCAM <code>weight_aggregate</code> values are raked for 60 iterations over the study's stated gender × age and gender × race margins, using ACS 2023 adult population targets hard-coded in <code>src/config.py</code>. Education, income, and party are not separately post-stratified because the study quotas only on gender, age, and race.</p></div>
+<div class="b" id="L165" data-from="165" data-to="165"><span class="n">165</span><p><strong>Imputation and mapping.</strong> Three gaps between CCAM categories and the benchmark moderators require imputation:</p></div>
+<div class="b" id="L167" data-from="167" data-to="169"><span class="n">167</span><ol>
+<li>CCAM has no separate Asian category. <strong>72%</strong> of the pooled "Other, non-Hispanic" stratum is relabelled Asian, using the Asian-to-other ratio among ACS adults.</li>
+<li>CCAM has no third gender category. <strong>0.8%</strong> of respondents under age 45 are relabelled "Other".</li>
+<li>CCAM pools professional and doctoral degrees in one category. Half of that category is reassigned to "Master's / Professional" to match the benchmark coding.</li>
+</ol></div>
+<div class="b" id="L171" data-from="171" data-to="171"><span class="n">171</span><p>A fourth decision is a mapping rather than an imputation: CCAM's "no party / not interested in politics" category is assigned <strong>80% to Independent and 20% to Other</strong> because the benchmark uses a forced four-category party item.</p></div>
+<div class="b" id="L173" data-from="173" data-to="173"><span class="n">173</span><p>Predictions for Asian respondents and the third gender category are therefore less directly anchored than predictions for groups explicitly observed in CCAM.</p></div>
+<div class="b" id="L175" data-from="175" data-to="175"><span class="n">175</span><p><strong>Pairing.</strong> Each of the 6,000 base profiles is propagated through <strong>all 17 conditions</strong>, yielding 102,000 respondent-condition records.</p></div>
+<div class="b" id="L177" data-from="177" data-to="177"><span class="n">177</span><p>Using independent samples in each arm would reproduce both the study's between-subject design and additional simulation noise. At 6,000 respondents per arm, the standard error of a difference in means on the primary outcome is roughly 0.4 points, comparable to the predicted between-arm signal. Because the benchmark evaluates point predictions, the pipeline instead uses common base profiles across conditions.</p></div>
+<div class="b" id="L179" data-from="179" data-to="179"><span class="n">179</span><p>This makes arm composition identical by construction. The realized-versus-target ATE correlation is 0.9999 and the maximum absolute discrepancy is 0.046 points. The response-heaping stage likewise uses a common random vector per item across arms. This is a common-random-numbers variance-reduction device and adds no information about the human study.</p></div>
+<div class="b" id="L181" data-from="181" data-to="181"><span class="n">181</span><p><strong><code>profile_id</code>.</strong> Identifiers are unique across the submitted file. They retain the underlying base-profile ID, e.g. <code>b00137_a05</code> denotes base profile 137 in arm 05 (<code>a00</code> = control), making the pairing visible in the submission.</p></div>
+<div class="b" id="L183" data-from="183" data-to="183"><span class="n">183</span><p><strong>Non-independence.</strong> Records sharing a base-profile prefix are not statistically independent; they are counterfactual realizations of the same underlying profile. The benchmark's Tier-1 refit uses HC2 standard errors without clustering on the base profile. Those standard errors therefore treat the 102,000 records as independent observations and do not reflect the common-random-number design. This is disclosed because it may affect any score that uses submission-side uncertainty estimates.</p></div>
+<div class="b" id="L185" data-from="185" data-to="185"><span class="n">185</span><hr /></div>
+<div class="b" id="L187" data-from="187" data-to="187"><span class="n">187</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L189" data-from="189" data-to="189"><span class="n">189</span><ul>
+<li><strong>E.1 Stimulus presentation</strong> — All 16 intervention texts are passed <strong>verbatim</strong>, extracted programmatically from <code>survey/questionnaire.txt</code>, together with an excerpt from one control filler text. No intervention is paraphrased, truncated, or summarised. All 16 appear in a single effect-elicitation context to allow direct ranking. Order is fixed as described in C.4.</li>
+</ul></div>
+<div class="b" id="L191" data-from="191" data-to="191"><span class="n">191</span><ul>
+<li><strong>E.2 Survey walk-through</strong> — No simulated respondent traverses the questionnaire. Item wordings and response scales enter through <code>codebook.csv</code> and <code>questionnaire.txt</code> and are used in the equating and control-distribution prompts.</li>
+</ul></div>
+<div class="b" id="L193" data-from="193" data-to="193"><span class="n">193</span><p>Consequently, questionnaire order, option order, randomisation, and attention checks are not simulated. Bounded response behaviour is instead imposed structurally through the quantile-transport procedure described in G.3.</p></div>
+<div class="b" id="L195" data-from="195" data-to="195"><span class="n">195</span><ul>
+<li><strong>E.3 Response elicitation</strong> — Model responses are requested as structured JSON and parsed using a bracket-matching extractor (<code>llm.extract_json</code>), with fuzzy matching of intervention names to canonical labels. Free-text explanations are not scored. Token log-probabilities are not used because they are not available consistently across routed providers.</li>
+</ul></div>
+<div class="b" id="L197" data-from="197" data-to="197"><span class="n">197</span><hr /></div>
+<div class="b" id="L199" data-from="199" data-to="199"><span class="n">199</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L201" data-from="201" data-to="201"><span class="n">201</span><ul>
+<li><strong>F.1 Runs &amp; seeds</strong> — Three completions per <code>(model, task)</code> at temperature 1.0. The router exposes no seed. Model-stage reproducibility is therefore supplied by the deposited response cache (<code>llm_cache/</code>, 331 files), from which the prediction file can be rebuilt without new API calls.</li>
+</ul></div>
+<div class="b" id="L203" data-from="203" data-to="203"><span class="n">203</span><p>All downstream randomness — population resampling, imputation draws, copula draws, and response heaping — is seeded from <code>SEED = 20260831</code> in <code>src/config.py</code>.</p></div>
+<div class="b" id="L205" data-from="205" data-to="205"><span class="n">205</span><ul>
+<li><strong>F.2 Aggregation rule</strong> — See B.7. Auxiliary elicitation tasks use pooled medians across model × replication responses. Intervention ordering uses model-balanced mean ranks after within-model aggregation. Raw ATEs used by the Tier-3 companion use a model-balanced median of medians.</li>
+</ul></div>
+<div class="b" id="L207" data-from="207" data-to="207"><span class="n">207</span><hr /></div>
+<div class="b" id="L209" data-from="209" data-to="209"><span class="n">209</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L211" data-from="211" data-to="211"><span class="n">211</span><ul>
+<li><strong>G.1 Human validation</strong> — None. No individual model output was manually filtered or edited before entering the pipeline. Internal diagnostics such as marginal distributions, party gaps, demographic R², and heaping shares were examined during development; the resulting structural changes are disclosed in J.1.</li>
+</ul></div>
+<div class="b" id="L213" data-from="213" data-to="213"><span class="n">213</span><ul>
+<li><strong>G.2 Post-processing, drop rules, and realised yields</strong> — Responses that fail the relevant task-specific parser are dropped as complete elicitation units. For the intervention task, a response is also dropped if it omits any of the 16 interventions.</li>
+</ul></div>
+<div class="b" id="L215" data-from="215" data-to="215"><span class="n">215</span><p>On the first pass, DeepSeek V4 Pro and, in some cases, Gemini 3.1 Pro exhausted the original completion budget while producing internal reasoning and returned no usable response. Only failed cells were re-issued at <code>max_tokens = 32000</code> using <code>src/retry_effects.py</code> and <code>src/retry_aux.py</code>; successfully parsed first-pass responses were retained unchanged.</p></div>
+<div class="b" id="L217" data-from="217" data-to="217"><span class="n">217</span><p><strong>Realised yields after recovery</strong> (also recorded in <code>out/constants.json</code>):</p></div>
+<div class="b" id="L219" data-from="219" data-to="225"><span class="n">219</span><table>
+<thead>
+<tr>
+<th>task</th>
+<th>Opus 5</th>
+<th>GPT-5.4</th>
+<th>Gemini 3.1 Pro</th>
+<th>Grok 4.6</th>
+<th>DeepSeek V4 Pro</th>
+<th>total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>effect task (cells of 39)</td>
+<td>39</td>
+<td>39</td>
+<td>38</td>
+<td>39</td>
+<td>39</td>
+<td><strong>194 / 195</strong></td>
+</tr>
+<tr>
+<td>equating (reps of 3)</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>15 / 15</td>
+</tr>
+<tr>
+<td>marginals (reps of 3)</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>15 / 15</td>
+</tr>
+<tr>
+<td>item means (reps of 3)</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>15 / 15</td>
+</tr>
+<tr>
+<td>magnitude prior (reps of 3)</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>15 / 15</td>
+</tr>
+</tbody>
+</table></div>
+<div class="b" id="L227" data-from="227" data-to="227"><span class="n">227</span><p>The only missing effect cell is one Gemini replication for one outcome. That outcome's Gemini ranking is therefore averaged across its two surviving replications. All five model families still contribute to every outcome.</p></div>
+<div class="b" id="L229" data-from="229" data-to="229"><span class="n">229</span><p>Final range enforcement:</p></div>
+<div class="b" id="L231" data-from="231" data-to="233"><span class="n">231</span><ul>
+<li>slider responses: clipped to <code>[0, 100]</code> and rounded to integers;</li>
+<li><code>donation_ams</code>: clipped to <code>[0, 10]</code> and rounded to whole dollars;</li>
+<li><code>newsletter_signup</code>: binary <code>0/1</code>.</li>
+</ul></div>
+<div class="b" id="L235" data-from="235" data-to="235"><span class="n">235</span><p>Composite outcomes are calculated from the submitted item columns and therefore agree with those items by construction. Effective N is 6,000 per condition; no respondent records are dropped.</p></div>
+<div class="b" id="L237" data-from="237" data-to="237"><span class="n">237</span><ul>
+<li><strong>G.3 Calibration and construction — full specification</strong> — No quantity below is fitted to the target-study outcomes. Every value is either derived from public data, elicited from the model ensemble, or fixed in advance. Constants are also recorded in <code>out/constants.json</code>.</li>
+</ul></div>
+<div class="b" id="L239" data-from="239" data-to="239"><span class="n">239</span><h3>(i) Level rescaling of anchored items</h3></div>
+<div class="b" id="L241" data-from="241" data-to="241"><span class="n">241</span><p>Where a benchmark item has a CCAM analogue, the CCAM respondent's categorical response is first equated onto the 0–100 scale using a truncated-normal draw within the elicited mean and SD for that response category.</p></div>
+<div class="b" id="L243" data-from="243" data-to="243"><span class="n">243</span><p>An item-specific noise term is added where multiple benchmark items share the same CCAM anchor, preventing those items from becoming near-duplicates. The resulting variable is then linearly rescaled to the elicited item-level mean and SD.</p></div>
+<div class="b" id="L245" data-from="245" data-to="245"><span class="n">245</span><p>The human response therefore determines the respondent's relative position, while the elicited moments determine the benchmark item's marginal scale. Item-specific noise SDs are recorded in <code>constants.json</code> under <code>baseline.anchor_unique_sd</code>.</p></div>
+<div class="b" id="L247" data-from="247" data-to="247"><span class="n">247</span><h3>(ii) Effect surface</h3></div>
+<div class="b" id="L249" data-from="249" data-to="249"><span class="n">249</span><p>For outcome (o) and intervention (j),</p></div>
+<div class="b" id="L251" data-from="251" data-to="253"><span class="n">251</span><pre><code class="language-text">ATE_j = GLOBAL_SCALE × (prior_mean + prior_sd × rho × z_j)
+</code></pre></div>
+<div class="b" id="L255" data-from="255" data-to="255"><span class="n">255</span><p>with the terms defined as follows.</p></div>
+<div class="b" id="L257" data-from="257" data-to="257"><span class="n">257</span><p><strong><code>z_j</code>: normal score of the consensus ordering.</strong></p></div>
+<div class="b" id="L259" data-from="259" data-to="259"><span class="n">259</span><p>Let <code>mean_rank_j</code> denote the model-balanced consensus rank of intervention (j). Define</p></div>
+<div class="b" id="L261" data-from="261" data-to="263"><span class="n">261</span><pre><code class="language-text">r_j = rankdata(mean_rank_j)
+</code></pre></div>
+<div class="b" id="L265" data-from="265" data-to="265"><span class="n">265</span><p>using average ranks for ties, with <code>r_j = 1</code> denoting the most positive intervention. Then</p></div>
+<div class="b" id="L267" data-from="267" data-to="269"><span class="n">267</span><pre><code class="language-text">z_j = Phi^-1[(n - r_j + 0.5) / n]
+</code></pre></div>
+<div class="b" id="L271" data-from="271" data-to="271"><span class="n">271</span><p>with <code>n = 16</code>, followed by standardisation to mean 0 and unit SD within each outcome. Tied consensus ranks receive identical values. This is a van der Waerden normal score.</p></div>
+<div class="b" id="L273" data-from="273" data-to="273"><span class="n">273</span><p><strong><code>rho</code>: shrinkage according to between-model agreement.</strong></p></div>
+<div class="b" id="L275" data-from="275" data-to="277"><span class="n">275</span><pre><code class="language-text">rho = sqrt(reliability) × VALIDITY
+</code></pre></div>
+<div class="b" id="L279" data-from="279" data-to="279"><span class="n">279</span><p><code>reliability</code> is the Spearman-Brown reliability of the mean of the five model-level rankings. If <code>rbar</code> is the average pairwise Spearman correlation among the five rankings and <code>k = 5</code>,</p></div>
+<div class="b" id="L281" data-from="281" data-to="283"><span class="n">281</span><pre><code class="language-text">reliability = k × rbar / [1 + (k - 1) × rbar].
+</code></pre></div>
+<div class="b" id="L285" data-from="285" data-to="285"><span class="n">285</span><p>Replications are aggregated within model before this calculation. Variation across repeated generations of one model therefore cannot inflate the estimated agreement between models.</p></div>
+<div class="b" id="L287" data-from="287" data-to="287"><span class="n">287</span><p>Within-model replication agreement is calculated only as a diagnostic and does not enter the predictions. It is reported in <code>out/ensemble_reliability.csv</code>. In the realised elicitation, mean within-model agreement was approximately 0.80, compared with approximately 0.47 between models.</p></div>
+<div class="b" id="L289" data-from="289" data-to="289"><span class="n">289</span><p><code>VALIDITY = 0.50</code> is a fixed assumption about the maximum association expected between the consensus ranking and true intervention effects. It was set in advance and is not fitted to the target study. The realised values of <code>rho</code> range from 0.38 to 0.49 across outcomes.</p></div>
+<div class="b" id="L291" data-from="291" data-to="291"><span class="n">291</span><p><strong><code>prior_mean</code>, <code>prior_sd</code>: separately elicited magnitude prior.</strong></p></div>
+<div class="b" id="L293" data-from="293" data-to="293"><span class="n">293</span><p>These quantities do <strong>not</strong> come from a numerical meta-analysis. No published effect sizes were extracted or averaged.</p></div>
+<div class="b" id="L295" data-from="295" data-to="295"><span class="n">295</span><p>Instead, the same five-model ensemble is queried separately, with three replications per model, using the prompt in <code>src/prior.py</code>. For each outcome, the prompt asks the models to reason from the published megastudy, science-communication, trust, and message-intervention literatures and estimate:</p></div>
+<div class="b" id="L297" data-from="297" data-to="297"><span class="n">297</span><ul>
+<li>the mean ATE across interventions;</li>
+</ul></div>
+<div class="b" id="L298" data-from="298" data-to="298"><span class="n">298</span><ul>
+<li>the SD of true ATEs across interventions;</li>
+</ul></div>
+<div class="b" id="L299" data-from="299" data-to="299"><span class="n">299</span><ul>
+<li>the probability that a randomly chosen intervention has a positive effect.</li>
+</ul></div>
+<div class="b" id="L301" data-from="301" data-to="301"><span class="n">301</span><p>The prompt names these literatures but supplies no documents. The models therefore rely on their parametric knowledge. The resulting quantities should be interpreted as <strong>model estimates of the expected literature-based effect scale</strong>, not as effect sizes extracted from the literature.</p></div>
+<div class="b" id="L303" data-from="303" data-to="303"><span class="n">303</span><p>The prior is outcome-specific: 13 <code>(prior_mean, prior_sd)</code> pairs are recorded in <code>out/prior.csv</code>. The elicited <code>p_positive</code> value is retained for transparency but not used in the submitted predictions.</p></div>
+<div class="b" id="L305" data-from="305" data-to="305"><span class="n">305</span><p><code>MEAN_DISCOUNT</code> exists in the implementation and is <code>1.0</code> for both Tier-1 entries.</p></div>
+<div class="b" id="L307" data-from="307" data-to="307"><span class="n">307</span><p><strong><code>GLOBAL_SCALE</code>.</strong></p></div>
+<div class="b" id="L309" data-from="309" data-to="309"><span class="n">309</span><p><code>GLOBAL_SCALE = 1.00</code> for this primary entry. The team's Tier-1 <code>secondary-2</code> entry uses <code>GLOBAL_SCALE = 0.55</code>; this is the sole parameter difference between those two entries.</p></div>
+<div class="b" id="L311" data-from="311" data-to="311"><span class="n">311</span><h3>(iii) Realization by quantile transport</h3></div>
+<div class="b" id="L313" data-from="313" data-to="313"><span class="n">313</span><p>For a slider item with empirical control CDF (F),</p></div>
+<div class="b" id="L315" data-from="315" data-to="317"><span class="n">315</span><pre><code class="language-text">y' = F^-1[ Phi( Phi^-1(F(y)) + delta ) ].
+</code></pre></div>
+<div class="b" id="L319" data-from="319" data-to="319"><span class="n">319</span><p>Implementation details:</p></div>
+<div class="b" id="L321" data-from="321" data-to="321"><span class="n">321</span><ul>
+<li><code>F(y)</code> is calculated as</li>
+</ul></div>
+<div class="b" id="L323" data-from="323" data-to="325"><span class="n">323</span><p><code>text
+  (searchsorted_left(sorted_control, y) + 0.5) / N</code></p></div>
+<div class="b" id="L327" data-from="327" data-to="327"><span class="n">327</span><p>so tied integer values receive the same mid-rank-style probability.</p></div>
+<div class="b" id="L329" data-from="329" data-to="329"><span class="n">329</span><ul>
+<li>The probability is clipped to <code>[1e-4, 1 - 1e-4]</code> before applying <code>Phi^-1</code>.</li>
+</ul></div>
+<div class="b" id="L331" data-from="331" data-to="331"><span class="n">331</span><ul>
+<li><code>F^-1</code> is represented by a 2,000-point grid of empirical control quantiles covering <code>[0.0005, 0.9995]</code>, with linear interpolation between grid points.</li>
+</ul></div>
+<div class="b" id="L333" data-from="333" data-to="333"><span class="n">333</span><ul>
+<li><code>delta</code> is solved numerically by bisection over <code>[-3, 3]</code> for 40 iterations.</li>
+</ul></div>
+<div class="b" id="L335" data-from="335" data-to="335"><span class="n">335</span><ul>
+<li>One <code>delta</code> is estimated for each intervention × outcome pair, satisfying</li>
+</ul></div>
+<div class="b" id="L337" data-from="337" data-to="340"><span class="n">337</span><p><code>text
+  mean over respondents and over the outcome's constituent items of y'
+      = control_mean + ATE_target.</code></p></div>
+<div class="b" id="L342" data-from="342" data-to="342"><span class="n">342</span><ul>
+<li>A single <code>delta</code> is shared across the items in a composite. Different items can therefore move by different raw point amounts because their control distributions differ, while the composite moves by the target ATE.</li>
+</ul></div>
+<div class="b" id="L344" data-from="344" data-to="344"><span class="n">344</span><ul>
+<li>Transport is applied to the unheaped control values. The response-form step is applied afterward to control and treatment conditions alike.</li>
+</ul></div>
+<div class="b" id="L346" data-from="346" data-to="346"><span class="n">346</span><ul>
+<li>The final heaping and rounding stage slightly perturbs realised means; the maximum difference between target and realised ATEs is 0.046 points.</li>
+</ul></div>
+<div class="b" id="L348" data-from="348" data-to="348"><span class="n">348</span><p>No demographic interaction enters this transformation. Subgroup differences arise only because a common latent shift maps differently through different baseline response distributions.</p></div>
+<div class="b" id="L350" data-from="350" data-to="350"><span class="n">350</span><h3>(iv) Behavioural outcomes</h3></div>
+<div class="b" id="L352" data-from="352" data-to="352"><span class="n">352</span><p>The probit transport above governs the 0–100 survey items. The two behavioural outcomes use separate procedures.</p></div>
+<div class="b" id="L354" data-from="354" data-to="354"><span class="n">354</span><p><strong><code>donation_ams</code> — whole dollars, 0–10.</strong></p></div>
+<div class="b" id="L356" data-from="356" data-to="356"><span class="n">356</span><p>The control distribution is zero-inflated. The zero share is the ensemble-median <code>pct_zero</code> from the marginal elicitation: <strong>56.4%</strong>, subject to a predefined clipping interval of <code>[15%, 85%]</code>.</p></div>
+<div class="b" id="L358" data-from="358" data-to="358"><span class="n">358</span><p>A respondent donates if <code>Phi(u) &gt; p_zero</code>, where (u) is a standardised composite of the respondent's climate and science-trust latents plus item-specific noise.</p></div>
+<div class="b" id="L360" data-from="360" data-to="360"><span class="n">360</span><p>Conditional donation amounts follow a fixed discrete distribution over <code>$1–$10</code>, with additional mass on <code>$1</code>, <code>$2</code>, <code>$5</code>, and <code>$10</code>. Exact weights are in <code>constants.json</code>. The distribution is rescaled so that its unconditional mean matches the elicited value of <strong>$1.94</strong>. Amounts are rank-matched to (u), so respondents with higher latent support are assigned larger donations.</p></div>
+<div class="b" id="L362" data-from="362" data-to="362"><span class="n">362</span><p>Treatment is applied through quantile transport fitted to the integer donation distribution, followed by rounding to whole dollars.</p></div>
+<div class="b" id="L364" data-from="364" data-to="364"><span class="n">364</span><p>The realised control donation mean in the submitted finite sample is <strong>$2.02</strong>, with <strong>55.5%</strong> zero donations.</p></div>
+<div class="b" id="L366" data-from="366" data-to="366"><span class="n">366</span><p><strong><code>newsletter_signup</code> — binary.</strong></p></div>
+<div class="b" id="L368" data-from="368" data-to="368"><span class="n">368</span><p>The elicited baseline signup rate is <strong>13.8%</strong>, subject to a predefined clipping interval of <code>[2%, 60%]</code>.</p></div>
+<div class="b" id="L370" data-from="370" data-to="370"><span class="n">370</span><p>A respondent signs up if</p></div>
+<div class="b" id="L372" data-from="372" data-to="374"><span class="n">372</span><pre><code class="language-text">u &gt; Phi^-1(1 - rate).
+</code></pre></div>
+<div class="b" id="L376" data-from="376" data-to="376"><span class="n">376</span><p>For intervention (j), the target signup rate is</p></div>
+<div class="b" id="L378" data-from="378" data-to="380"><span class="n">378</span><pre><code class="language-text">rate + ATE_j
+</code></pre></div>
+<div class="b" id="L382" data-from="382" data-to="382"><span class="n">382</span><p>clipped to <code>[0.5%, 95%]</code>, and the corresponding threshold is recomputed.</p></div>
+<div class="b" id="L384" data-from="384" data-to="384"><span class="n">384</span><p>The realised control signup rate in the submitted finite sample is 12.7%.</p></div>
+<div class="b" id="L386" data-from="386" data-to="386"><span class="n">386</span><h3>(v) Response form</h3></div>
+<div class="b" id="L388" data-from="388" data-to="388"><span class="n">388</span><p>The 0–100 items include a final heaping step intended to reproduce the tendency of respondents to choose round values.</p></div>
+<div class="b" id="L390" data-from="390" data-to="390"><span class="n">390</span><p>The fixed rule is:</p></div>
+<div class="b" id="L392" data-from="392" data-to="392"><span class="n">392</span><ul>
+<li>with probability <strong>0.34</strong>, snap to the nearest multiple of 10;</li>
+</ul></div>
+<div class="b" id="L393" data-from="393" data-to="393"><span class="n">393</span><ul>
+<li>otherwise, with probability <strong>0.22</strong>, snap to the nearest multiple of 5;</li>
+</ul></div>
+<div class="b" id="L394" data-from="394" data-to="394"><span class="n">394</span><ul>
+<li>otherwise, round to the nearest integer;</li>
+</ul></div>
+<div class="b" id="L395" data-from="395" data-to="395"><span class="n">395</span><ul>
+<li>independently, if the value is within 8 points of 0 or 100, move it to the nearest endpoint with probability <strong>0.10</strong>.</li>
+</ul></div>
+<div class="b" id="L397" data-from="397" data-to="397"><span class="n">397</span><p>These constants were <strong>not estimated from slider microdata</strong>. They are fixed modelling assumptions and are reported as such. Applied once after treatment transport, the procedure produces roughly 50% of item responses on multiples of ten.</p></div>
+<div class="b" id="L399" data-from="399" data-to="399"><span class="n">399</span><p>Composite outcomes are means of the resulting item values and therefore remain more finely distributed than the individual items.</p></div>
+<div class="b" id="L401" data-from="401" data-to="401"><span class="n">401</span><p>The donation zero share and newsletter baseline rate are likewise elicited ensemble estimates rather than direct measurements.</p></div>
+<div class="b" id="L403" data-from="403" data-to="403"><span class="n">403</span><hr /></div>
+<div class="b" id="L405" data-from="405" data-to="405"><span class="n">405</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L407" data-from="407" data-to="407"><span class="n">407</span><ul>
+<li><strong>H.1 Fine-tuning data</strong> — N/A. No fine-tuning.</li>
+</ul></div>
+<div class="b" id="L409" data-from="409" data-to="409"><span class="n">409</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora</strong> — No retrieval index and no external documents supplied in context. The only benchmark materials placed directly into prompts are the 16 intervention texts, one control filler excerpt, item wordings, and response scales from the supplied <code>survey/</code> materials and <code>codebook.csv</code>.</li>
+</ul></div>
+<div class="b" id="L411" data-from="411" data-to="411"><span class="n">411</span><p>The magnitude prompt refers to relevant published literatures by name but does not supply papers or extracted findings.</p></div>
+<div class="b" id="L413" data-from="413" data-to="413"><span class="n">413</span><hr /></div>
+<div class="b" id="L415" data-from="415" data-to="415"><span class="n">415</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L417" data-from="417" data-to="417"><span class="n">417</span><ul>
+<li><strong>I.1 Competing interests ★</strong> — None. No funding was received specifically for this entry. Model access was purchased at commercial rates using Requesty credits. No model vendor supplied free access, in-kind compute, or other support for the submission.</li>
+</ul></div>
+<div class="b" id="L419" data-from="419" data-to="419"><span class="n">419</span><ul>
+<li><strong>I.2 External human data †</strong> — Two public human datasets are used. Neither contains data from the target study.</li>
+</ul></div>
+<div class="b" id="L421" data-from="421" data-to="422"><span class="n">421</span><ol>
+<li><strong>Climate Change in the American Mind</strong>, Yale Program on Climate Change Communication and George Mason University Center for Climate Change Communication. OSF project <code>jw79p</code>, file <code>CCAM SPSS Data 2008-2024.sav</code> (5,824,540 bytes; retrieved 2026-08-31 from <code>https://osf.io/download/gthac/</code>). <strong>Waves 2018–2024 used.</strong></li>
+<li><strong>General Social Survey 1972–2024 cumulative file</strong>, NORC at the University of Chicago, Stata release <code>gss7224_r3a.dta</code> (retrieved 2026-08-31 from <code>https://gss.norc.org</code>). <strong>Years 2010 onward used</strong>, for confidence-in-institutions measures.</li>
+</ol></div>
+<div class="b" id="L424" data-from="424" data-to="424"><span class="n">424</span><p>The raw datasets are not redistributed because they carry their own terms of use. <code>src/fetch_data.py</code> retrieves them and records SHA-256 hashes of the files used. All derived quantities consumed by the submitted pipeline are deposited.</p></div>
+<div class="b" id="L426" data-from="426" data-to="426"><span class="n">426</span><p>ACS 2023 adult population margins for gender, age, and race/ethnicity are used as raking targets and are hard-coded in <code>src/config.py</code>.</p></div>
+<div class="b" id="L428" data-from="428" data-to="428"><span class="n">428</span><p><strong>Known limitation of the CCAM/GSS fusion.</strong> GSS confidence measures are modelled using the six moderators shared by the two surveys. This reproduces their association with observed demographics but cannot identify the residual covariance between climate attitudes and science trust within demographic cells because no suitable bridge variable is observed in both datasets.</p></div>
+<div class="b" id="L430" data-from="430" data-to="430"><span class="n">430</span><p>The fused science-trust latent is therefore assigned a residual correlation of <strong>0.45</strong> with the CCAM climate latent. This is an assumed constant, not an estimate from either dataset, and is an important unverified assumption in the population model.</p></div>
+<div class="b" id="L432" data-from="432" data-to="432"><span class="n">432</span><ul>
+<li><strong>I.3 Blinding attestation ★</strong> — <strong>I attest that no member of this team accessed, solicited, was shown, or otherwise obtained human outcome data from this study — including pilot data, preliminary results, or partial results presented at a talk — before the prediction lock. No such data were used, directly or indirectly, in this pipeline. The only study-specific materials used were those made public through the benchmark call, preregistration, and submission materials.</strong></li>
+</ul></div>
+<div class="b" id="L434" data-from="434" data-to="434"><span class="n">434</span><p>Signed: [team member], 2026-08-31. The team's signed exposure declaration accompanies the deposit email.</p></div>
+<div class="b" id="L436" data-from="436" data-to="436"><span class="n">436</span><ul>
+<li><strong>I.4 Potential model exposure to benchmark materials †</strong> — The benchmark call, preregistration, intervention texts, and submission template were public before these API calls were made. We therefore cannot exclude the possibility that one or more models had previously encountered some of these public materials.</li>
+</ul></div>
+<div class="b" id="L438" data-from="438" data-to="438"><span class="n">438</span><p>No target-study human outcomes were supplied to the models or accessed by the team. To the team's knowledge, those outcomes had not been publicly released before the prediction lock. No team member attended any of the three disclosed presentations of the study.</p></div>
+<div class="b" id="L440" data-from="440" data-to="440"><span class="n">440</span><hr /></div>
+<div class="b" id="L442" data-from="442" data-to="442"><span class="n">442</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L444" data-from="444" data-to="444"><span class="n">444</span><ul>
+<li><strong>J.1 Design-space search †</strong> — No candidate specification was selected by comparing predictions with target-study outcomes, because those outcomes were unavailable throughout development.</li>
+</ul></div>
+<div class="b" id="L446" data-from="446" data-to="446"><span class="n">446</span><p>The final architecture was implemented and debugged using internal diagnostics. The following changes were made after inspecting those diagnostics:</p></div>
+<div class="b" id="L448" data-from="448" data-to="452"><span class="n">448</span><ol>
+<li>CCAM party coding was revised so that the politically disengaged category maps primarily to Independent rather than Other, to better match the structure of forced-choice national party identification.</li>
+<li>A duplicated response-heaping pass was removed after it produced implausibly strong bunching on round numbers.</li>
+<li>Item-specific variation was added to benchmark items sharing a single CCAM anchor, which otherwise became near-duplicates.</li>
+<li>Independent arm assignment was replaced with the paired counterfactual design in D.3 after the simulated between-arm spread on the primary outcome was found to be dominated by Monte Carlo composition noise.</li>
+<li>Ensemble reliability was changed from a calculation over all 15 model × replication rankings to one over the five model-level rankings, because repeated generations of one model should not count as independent raters. This reduced <code>rho</code> on outcomes for which models disagreed.</li>
+</ol></div>
+<div class="b" id="L454" data-from="454" data-to="454"><span class="n">454</span><p>These were specification and implementation changes based on the internal behaviour of the synthetic pipeline, not on human outcomes from the benchmark.</p></div>
+<div class="b" id="L456" data-from="456" data-to="456"><span class="n">456</span><p><code>VALIDITY</code>, the five-model set, the number of replications, and the final heaping constants were not selected by comparison with alternative benchmark scores. Roughly a dozen end-to-end runs of the pipeline were carried out during development, primarily for debugging and after the corrections listed above.</p></div>
+<div class="b" id="L458" data-from="458" data-to="458"><span class="n">458</span><ul>
+<li><strong>J.2 Deliberate restriction: no modelled demographic moderation</strong> — The submission includes <strong>no demographic-specific treatment-response model</strong>.</li>
+</ul></div>
+<div class="b" id="L460" data-from="460" data-to="460"><span class="n">460</span><p>The ensemble is not asked whether interventions work differently by party, race, age, gender, education, or income, and no demographic interaction is introduced during realization.</p></div>
+<div class="b" id="L462" data-from="462" data-to="462"><span class="n">462</span><p>Subgroup treatment differences can arise only through differences in baseline response distributions and floor or ceiling constraints: the same latent shift can correspond to a smaller raw movement for a group already near the top of the scale than for one near the middle.</p></div>
+<div class="b" id="L464" data-from="464" data-to="464"><span class="n">464</span><p>This restriction is deliberate. If the true experiment contains demographic treatment heterogeneity beyond what can be generated by these baseline differences, this entry will not recover it.</p></div>
+<div class="b" id="L466" data-from="466" data-to="466"><span class="n">466</span><hr /></div>
+<div class="b" id="L468" data-from="468" data-to="468"><span class="n">468</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L470" data-from="470" data-to="470"><span class="n">470</span><ul>
+<li><strong>K.1 Code &amp; materials</strong> — The complete pipeline is deposited under <code>src/</code>:</li>
+</ul></div>
+<div class="b" id="L472" data-from="472" data-to="472"><span class="n">472</span><p><code>config.py</code>, <code>population.py</code>, <code>llm.py</code>, <code>equate.py</code>, <code>items.py</code>, <code>effects.py</code>, <code>prior.py</code>, <code>retry_effects.py</code>, <code>retry_aux.py</code>, <code>scale.py</code>, <code>baseline.py</code>, <code>realize.py</code>, <code>pipeline.py</code>, <code>tier3_unscaled.py</code>, <code>diagnostics.py</code>, <code>constants.py</code>, <code>resources.py</code>, <code>validate.py</code>, <code>fetch_data.py</code>, <code>assemble.py</code>.</p></div>
+<div class="b" id="L474" data-from="474" data-to="474"><span class="n">474</span><p>The API key is read from a gitignored <code>.env</code> and is not included. All downstream stochasticity is seeded from <code>SEED = 20260831</code>. The code repository is also recorded in <code>metadata.json</code>.</p></div>
+<div class="b" id="L476" data-from="476" data-to="476"><span class="n">476</span><ul>
+<li><strong>K.2 Raw output logs †</strong> — Every model response is deposited verbatim in <code>llm_cache/</code> (<strong>331 JSON files</strong>), including the response text and provider-reported token use.</li>
+</ul></div>
+<div class="b" id="L478" data-from="478" data-to="478"><span class="n">478</span><p><code>out/llm_calls.jsonl</code> records each call with model, token counts, and timestamp.</p></div>
+<div class="b" id="L480" data-from="480" data-to="480"><span class="n">480</span><p>Parsed and consensus intermediates deposited under <code>out/</code> include:</p></div>
+<div class="b" id="L482" data-from="482" data-to="491"><span class="n">482</span><ul>
+<li><code>effects_raw.csv</code></li>
+<li><code>equating_raw.csv</code></li>
+<li><code>item_means_raw.csv</code></li>
+<li><code>marginals_raw.csv</code></li>
+<li><code>prior_raw.csv</code></li>
+<li>corresponding consensus files</li>
+<li><code>ensemble_reliability.csv</code></li>
+<li><code>ate_scaled_*.csv</code></li>
+<li><code>latent_deltas_*.csv</code></li>
+<li><code>constants.json</code></li>
+</ul></div>
+<div class="b" id="L493" data-from="493" data-to="493"><span class="n">493</span><ul>
+<li><strong>K.3 Computational resources</strong> — Exact values are recorded in <code>out/resource_report.json</code>.</li>
+</ul></div>
+<div class="b" id="L495" data-from="495" data-to="495"><span class="n">495</span><p>Summary:</p></div>
+<div class="b" id="L497" data-from="497" data-to="501"><span class="n">497</span><ul>
+<li><strong>331 API calls</strong></li>
+<li><strong>2.86M prompt tokens</strong></li>
+<li><strong>1.64M completion tokens</strong></li>
+<li><strong>USD 20.10</strong></li>
+<li>approximately <strong>38 minutes</strong> of wall-clock API time, including recovery calls</li>
+</ul></div>
+<div class="b" id="L503" data-from="503" data-to="503"><span class="n">503</span><p>The downstream pipeline runs in roughly 40 seconds on a laptop CPU from the warm cache. No GPU is used.</p></div>
+<div class="b" id="L505" data-from="505" data-to="505"><span class="n">505</span><hr /></div>
+<div class="b" id="L507" data-from="507" data-to="507"><span class="n">507</span><h2>L · Disclosure class</h2></div>
+<div class="b" id="L509" data-from="509" data-to="509"><span class="n">509</span><p><strong>Class A · Open.</strong> All methodological information is public. Nothing is escrowed or withheld.</p></div>
+<div class="b" id="L511" data-from="511" data-to="511"><span class="n">511</span><p>The two external human datasets are public but are retrieved by the deposited script rather than redistributed, in accordance with their respective terms of use. All derived quantities used by the pipeline are deposited.</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

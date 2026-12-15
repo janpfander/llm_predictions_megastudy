@@ -1,0 +1,148 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 16b</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 16b</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22213554" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form (completed, T1_secondary-1)</h1></div>
+<div class="b" id="L3" data-from="3" data-to="3"><span class="n">3</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L4" data-from="4" data-to="4"><span class="n">4</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L5" data-from="5" data-to="5"><span class="n">5</span><ul>
+<li><strong>0.2 Plain-language summary ★</strong> — We simulate 9,000 synthetic U.S. survey respondents with a budget-tier LLM. Each synthetic person has a census-calibrated demographic profile, reads their assigned condition's exact stimulus text, and answers the scored survey items as an ordinary, imperfectly attentive participant. Condition-level results emerge from averaging individual simulated responses, exactly as in the human study.</li>
+</ul></div>
+<div class="b" id="L6" data-from="6" data-to="6"><span class="n">6</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★</strong> — Tier 1; per-respondent simulation; single model (claude-haiku-4-5); literature-informed prompt, zero-shot.</li>
+</ul></div>
+<div class="b" id="L7" data-from="7" data-to="7"><span class="n">7</span><ul>
+<li><strong>0.4 Pipeline diagram</strong> — benchmark materials + published-evidence library -&gt; frozen prompt template (tier1_respondent_prompt_v1.txt + batched variant in tier1_run.py) -&gt; batched respondent generation (20/call) -&gt; raw Qualtrics-format export -&gt; official <code>make clean</code> -&gt; deterministic post-processing -&gt; prediction file(s). Full code: method/pipelines/.</li>
+</ul></div>
+<div class="b" id="L8" data-from="8" data-to="8"><span class="n">8</span><ul>
+<li><strong>0.5 Coverage ★</strong> — 9,000 respondents: 500 per intervention x 16 + 1,000 control; one condition each. Full coverage confirmed: all 16 interventions and all 13 outcomes (+ control where required).</li>
+</ul></div>
+<div class="b" id="L10" data-from="10" data-to="10"><span class="n">10</span><h2>A · Scope of LLM use</h2></div>
+<div class="b" id="L11" data-from="11" data-to="11"><span class="n">11</span><ul>
+<li><strong>A.1 Purpose</strong> — LLM simulates individual survey respondents (generation); a separate agent session orchestrated code and docs. No LLM in cleaning/scoring (deterministic scripts).</li>
+</ul></div>
+<div class="b" id="L12" data-from="12" data-to="12"><span class="n">12</span><ul>
+<li><strong>A.2 Degree of automation ★</strong> — Fully automated at prediction time: scripted pipeline (method/pipelines/), no human selection, editing, or review of any predicted value. Human input limited to pre-registered design and budget decisions before generation.</li>
+</ul></div>
+<div class="b" id="L14" data-from="14" data-to="14"><span class="n">14</span><h2>B · Model / system details</h2></div>
+<div class="b" id="L15" data-from="15" data-to="15"><span class="n">15</span><ul>
+<li><strong>B.1 Model name(s)</strong> — claude-haiku-4-5 (Anthropic hosted, 2026; provider does not publish size). Orchestration agent: claude-fable-5 / Claude Code v2.1.214.</li>
+</ul></div>
+<div class="b" id="L16" data-from="16" data-to="16"><span class="n">16</span><ul>
+<li><strong>B.2 Access &amp; context mode</strong> — Claude Code CLI v2.1.214 headless mode (<code>claude -p --output-format json --disallowed-tools "*" --no-session-persistence</code>), stateless single-turn calls, tools disabled; calls on 2026-08-30/31 (timestamps in raw logs).</li>
+</ul></div>
+<div class="b" id="L17" data-from="17" data-to="17"><span class="n">17</span><ul>
+<li><strong>B.3 Configuration</strong> — Provider-default sampling; temperature/top-p/seeds NOT exposed by this interface (disclosed limitation). Max tokens: interface default. Completions per item: see F.</li>
+</ul></div>
+<div class="b" id="L18" data-from="18" data-to="18"><span class="n">18</span><ul>
+<li><strong>B.4 Customization</strong> — None: no fine-tuning, no retrieval index, no web access at prediction time, no agentic scaffold (tools disabled).</li>
+</ul></div>
+<div class="b" id="L19" data-from="19" data-to="19"><span class="n">19</span><ul>
+<li><strong>B.5 Persistent memory</strong> — None; every call stateless (<code>--no-session-persistence</code>).</li>
+</ul></div>
+<div class="b" id="L20" data-from="20" data-to="20"><span class="n">20</span><ul>
+<li><strong>B.6 Inference stack</strong> — N/A (hosted models).</li>
+</ul></div>
+<div class="b" id="L21" data-from="21" data-to="21"><span class="n">21</span><ul>
+<li><strong>B.7 Ensembles</strong> — None (single model; one generation per respondent).</li>
+</ul></div>
+<div class="b" id="L23" data-from="23" data-to="23"><span class="n">23</span><h2>C · Prompts</h2></div>
+<div class="b" id="L24" data-from="24" data-to="24"><span class="n">24</span><ul>
+<li><strong>C.1 Exact prompts</strong> — Verbatim frozen templates in method/pipelines/ (tier1_respondent_prompt_v1.txt + batched variant in tier1_run.py); per-call filled prompts archived verbatim in the raw logs (K.2). Pre-specified before target prediction (hashed in method/DESIGN_LOCK.sha256); not refined in response to target outputs.</li>
+</ul></div>
+<div class="b" id="L25" data-from="25" data-to="25"><span class="n">25</span><ul>
+<li><strong>C.2 System-wide instructions</strong> — None beyond the template (no system prompt injected; CLI defaults).</li>
+</ul></div>
+<div class="b" id="L26" data-from="26" data-to="26"><span class="n">26</span><ul>
+<li><strong>C.3 Prompt-design rationale</strong> — Follows Hewitt et al. (Nature 2024) demographics-conditioned simulation evidence and conservative-forecasting literature; ordinary-respondent framing to counter over-attentiveness; explicit permission for null/negative effects to counter optimism bias; details in method/EVIDENCE_MEMO.md.</li>
+</ul></div>
+<div class="b" id="L28" data-from="28" data-to="28"><span class="n">28</span><h2>D · Persona / profile construction (Tiers 1–2)</h2></div>
+<div class="b" id="L29" data-from="29" data-to="29"><span class="n">29</span><ul>
+<li><strong>D.1 Profile source</strong> — Fully synthetic profiles drawn by seeded sampler (seed 20260831) from public marginals: 2024 Census PEP age/race/gender shares (the benchmark's own quota targets), CPS-consistent education &amp; income shares, Gallup/ANES-consistent party shares, population-proportional state. No microdata used.</li>
+</ul></div>
+<div class="b" id="L30" data-from="30" data-to="30"><span class="n">30</span><ul>
+<li><strong>D.2 Profile verbalization</strong> — Template rendering of exactly 7 variables (gender, birth year, race, education, income, party, state) in one line per respondent; no generated narratives, no attitudinal traits (avoids encoding expected effects).</li>
+</ul></div>
+<div class="b" id="L31" data-from="31" data-to="31"><span class="n">31</span><ul>
+<li><strong>D.3 Assignment &amp; weighting</strong> — Matched design: one 500-profile pool replicated across all 16 interventions; control = pool x2 (distinct profile_ids); each synthetic respondent appears in exactly one condition. No weighting; quotas approximated by construction.</li>
+</ul></div>
+<div class="b" id="L33" data-from="33" data-to="33"><span class="n">33</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L34" data-from="34" data-to="34"><span class="n">34</span><ul>
+<li><strong>E.1 Stimulus presentation</strong> — Verbatim stimulus texts parsed from survey/questionnaire.txt (method/pipelines/stimuli.py). Control: one of the three fillers randomly assigned per respondent. Extreme-weather arm: state-adaptive — respondent's state mapped to flood/wildfire/winter case per the official lists; the case text shown verbatim with the state-relevance noted in the profile line.</li>
+</ul></div>
+<div class="b" id="L35" data-from="35" data-to="35"><span class="n">35</span><ul>
+<li><strong>E.2 Survey walk-through</strong> — Whole session in one call: definition transition, stimulus, then all 44 scored raw items in a fixed order (trust battery first, then the outcome blocks in one fixed canonical order for all respondents — block randomization not reproduced; disclosed simplification). Unscored filler items (attention checks, religion, alienation, pre-measures) omitted per FAQ. The verbatim newsletter offer-page text precedes the newsletter item.</li>
+</ul></div>
+<div class="b" id="L36" data-from="36" data-to="36"><span class="n">36</span><ul>
+<li><strong>E.3 Response elicitation</strong> — Constrained CSV line per respondent (integers 0-100; whole dollars 0-10; binary newsletter); parsed by strict regex.</li>
+</ul></div>
+<div class="b" id="L38" data-from="38" data-to="38"><span class="n">38</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L39" data-from="39" data-to="39"><span class="n">39</span><ul>
+<li><strong>F.1 Runs &amp; seeds</strong> — One generation per respondent (9,000 total). Profile sampling seeded/deterministic; model sampling not seedable via this interface (B.3) — regeneration would vary at respondent level while condition means are stabilized by N.</li>
+</ul></div>
+<div class="b" id="L40" data-from="40" data-to="40"><span class="n">40</span><ul>
+<li><strong>F.2 Aggregation rule</strong> — None at respondent level (individual rows are the submission); composites computed by the official <code>make clean</code>.</li>
+</ul></div>
+<div class="b" id="L42" data-from="42" data-to="42"><span class="n">42</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L43" data-from="43" data-to="43"><span class="n">43</span><ul>
+<li><strong>G.1 Human validation</strong> — None of outputs (automation attestation A.2); pre-registered numeric gates only.</li>
+</ul></div>
+<div class="b" id="L44" data-from="44" data-to="44"><span class="n">44</span><ul>
+<li><strong>G.2 Post-processing</strong> — Strict regex parse; per-call retry (&lt;=2) then one regeneration round for missing (condition, profile) rows; integer/range enforcement at parse; no exclusions by response content; effective N per condition = 500 (control 1,000) minus any residual failures (exact counts in the deposit's raw export; no imputation — residual missing rows regenerated until complete or documented).</li>
+</ul></div>
+<div class="b" id="L45" data-from="45" data-to="45"><span class="n">45</span><ul>
+<li><strong>G.3 Calibration corrections</strong> — None at respondent level (frozen decision: respondent-level shrinkage would corrupt distributions/composites).</li>
+</ul></div>
+<div class="b" id="L47" data-from="47" data-to="47"><span class="n">47</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L48" data-from="48" data-to="48"><span class="n">48</span><ul>
+<li><strong>H.1 Fine-tuning data</strong> — N/A (no fine-tuning).</li>
+</ul></div>
+<div class="b" id="L49" data-from="49" data-to="49"><span class="n">49</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora</strong> — In-context evidence limited to the frozen baseline/evidence tables inside the prompt templates (derived from method/EVIDENCE_LIBRARY.csv; all published sources).</li>
+</ul></div>
+<div class="b" id="L51" data-from="51" data-to="51"><span class="n">51</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L52" data-from="52" data-to="52"><span class="n">52</span><ul>
+<li><strong>I.1 Competing interests ★</strong> — No funding for this project; model access via the member's paid Claude subscription (Anthropic). No other relationships with LLM-interested entities.</li>
+</ul></div>
+<div class="b" id="L53" data-from="53" data-to="53"><span class="n">53</span><ul>
+<li><strong>I.2 External human data †</strong> — Published aggregate estimates only (no microdata): Hewitt et al. 2024 Nature archive results; Vlasceanu et al. 2024 Sci Adv; Rode et al. 2021 meta-analysis; PNAS Nexus pgae485 (2024) &amp; pgaf400 (2026); CCAM 2025 (Yale/GMU); PLOS Climate trust review; full list with roles in method/EVIDENCE_LIBRARY.csv.</li>
+</ul></div>
+<div class="b" id="L54" data-from="54" data-to="54"><span class="n">54</span><ul>
+<li><strong>I.3 Blinding attestation ★</strong> — I attest that no team member accessed, solicited, or was shown any human outcome data from this study, including pilots or preliminary results presented at talks, before the prediction lock. The pipeline used only the public benchmark materials and previously published external studies (see I.2). — team_X, 2026-08-31</li>
+</ul></div>
+<div class="b" id="L55" data-from="55" data-to="55"><span class="n">55</span><ul>
+<li><strong>I.4 Contamination note †</strong> — claude-fable-5 and claude-haiku-4-5 (Anthropic, 2026; exact training cutoffs not disclosed by provider) postdate this benchmark's public call (July 2026); the survey instrument and intervention texts are public in the template repo and may be in training data, but the human outcomes are sealed and cannot be. The external validation study (Vlasceanu et al. 2024) is published and presumably in training data — disclosed as a limitation of the validation probe (method/validation/VALIDATION_SPEC.md).</li>
+</ul></div>
+<div class="b" id="L57" data-from="57" data-to="57"><span class="n">57</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L58" data-from="58" data-to="58"><span class="n">58</span><ul>
+<li><strong>J.1 Design-space search †</strong> — One frozen configuration per tier; no hyperparameter sweep. Design chosen from external literature (method/EVIDENCE_MEMO.md), then a single pre-registered validation probe per pipeline (method/validation/VALIDATION_SPEC.md): Tier-3 protocol run blind on the Vlasceanu 2024 megastudy (11x4 ATEs; checked sign/null pattern, best-arm top-3, magnitude bias -&gt; selected identity calibration per frozen rule R1); Tier-1 protocol checked on 12-30-respondent probes for schema validity, dispersion, and party gradient. Design frozen in hashed DESIGN_LOCK.md (+4 pre-prediction amendments, all documented with rationale and timestamps) before target forecasts. Budget-driven amendments changed Tier-1 model (sonnet-&gt;haiku) and primary designation (T1-&gt;T3), both decided before any target prediction existed.</li>
+</ul></div>
+<div class="b" id="L60" data-from="60" data-to="60"><span class="n">60</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L61" data-from="61" data-to="61"><span class="n">61</span><ul>
+<li><strong>K.1 Code &amp; materials</strong> — All code, prompts, evidence files, and design lock in this deposit (method/); no secrets; stochastic (no seed control — see B.3), profile construction seeded and deterministic.</li>
+</ul></div>
+<div class="b" id="L62" data-from="62" data-to="62"><span class="n">62</span><ul>
+<li><strong>K.2 Raw output logs †</strong> — Complete raw model responses (prompt + full JSON incl. cost + timestamp per call): method/raw_model_logs.tar.gz (public, in-deposit).</li>
+</ul></div>
+<div class="b" id="L63" data-from="63" data-to="63"><span class="n">63</span><ul>
+<li><strong>K.3 Computational resources</strong> — ~470 calls (claude-haiku-4-5, incl. retries/probes), ~9,000 respondents in batches of 10-20; ≈$40-45; ~2-3h wall time on consumer hardware (8 parallel workers).</li>
+</ul></div>
+<div class="b" id="L65" data-from="65" data-to="66"><span class="n">65</span><h2>L · Disclosure class</h2>
+<p>Class <strong>A · Open</strong> — every item above public; nothing escrowed or withheld.</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

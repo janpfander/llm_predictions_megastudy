@@ -1,0 +1,215 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 5a</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 5a</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22150649" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1></div>
+<div class="b" id="L3" data-from="3" data-to="3"><span class="n">3</span><p>This registration documents one Tier 1 primary submission from Team X (the team). Items marked <strong>★</strong> are public. Items marked <strong>†</strong> are available at least through escrow. Items that do not apply are marked <code>N/A</code>.</p></div>
+<div class="b" id="L5" data-from="5" data-to="5"><span class="n">5</span><hr /></div>
+<div class="b" id="L7" data-from="7" data-to="7"><span class="n">7</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L9" data-from="9" data-to="10"><span class="n">9</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L11" data-from="11" data-to="12"><span class="n">11</span><ul>
+<li><strong>0.2 Plain-language summary ★ — one paragraph describing the approach:</strong>
+We used person-specific digital twins based on Twin-2K-500, a multi-wave survey of a representative sample of 2,058 U.S. respondents (Toubia et al. 2025). Each twin completed the pre-study questions once, and those answers were reused when the twin completed each of the 17 study conditions in a separate session. We retained twins with complete responses in every condition and selected a demographically stratified panel of 500 twins for all 16 interventions. The control sample contained the same 500 twins plus 500 additional twins. The Tier 1 submission contains the resulting individual-level responses without calibration, weighting, or outcome-based adjustment.</li>
+</ul></div>
+<div class="b" id="L13" data-from="13" data-to="14"><span class="n">13</span><ul>
+<li><strong>0.3 Submission tier and approach family ★:</strong>
+Tier 1; per-respondent simulation; single language model; zero-shot. We used no fine-tuning, retrieval, or literature conditioning.</li>
+</ul></div>
+<div class="b" id="L15" data-from="15" data-to="21"><span class="n">15</span><ul>
+<li><strong>0.4 Pipeline diagram — ordered steps from inputs to the submitted file:</strong>
+  1. We parsed <code>survey/survey.qsf</code> with the SurveyTwin QSF engine and divided the instrument immediately before the “Transition to Study” block. An automated flow audit found no cross-boundary logic.
+  2. All 2,058 Twin-2K-500 personas completed the pre-study section once through synchronous API calls using the full persona representation. The section required four stages because later questions depended on earlier answers. We excluded 44 twins that failed an attention check. We issued one targeted retry for 67 profile conflicts among the remaining twins; 60 conflicts were resolved and seven remained, leaving 2,007 eligible twins. We then froze the pre-study answers.
+  3. Each eligible twin completed all 17 conditions using the summary persona representation. We rendered 34,119 first-round requests offline and submitted them through the OpenAI Batch API. Sixteen conditions were completed in one stage. “Extreme weather predictions” required a second stage for all 2,007 twins because its passage depended on the state reported in the first stage.
+  4. Incomplete sessions received at most one rerun with the original request body. The reruns were issued in two repair batches. After repair, 34,031 of the 34,119 sessions contained exactly the requested answer set.
+  5. We retained the 1,921 twins whose responses were exactly complete in all 17 conditions. We selected one 500-person panel by constrained integer optimization against a 40-cell gender × age × race target table constructed from the benchmark's published margins and public U.S. Census information. The same panel was used in all 16 interventions. The control sample contained this panel plus 500 additional twins selected with the panel counts imposed as lower bounds.
+  6. We exported the selected 9,000 respondent-condition sessions in Qualtrics format and applied the benchmark’s cleaning rules. The final file is <code>predictions/team_X_T1_primary_v1.csv</code>.</li>
+</ul></div>
+<div class="b" id="L22" data-from="22" data-to="23"><span class="n">22</span><ul>
+<li><strong>0.5 Coverage ★ — respondents, conditions, and outcomes:</strong>
+The submission contains 9,000 rows: 500 rows for each of the 16 interventions and 1,000 control rows. It covers all 13 outcomes. The rows represent 1,000 underlying twins: the same 500 twins appear in every intervention and in control, and 500 additional twins appear only in control. Each <code>profile_id</code> combines a condition code with the underlying twin identifier, producing a unique row identifier while preserving the cross-condition linkage. No twin appears more than once within a condition.</li>
+</ul></div>
+<div class="b" id="L25" data-from="25" data-to="25"><span class="n">25</span><h2>A · Scope of LLM use</h2></div>
+<div class="b" id="L27" data-from="27" data-to="28"><span class="n">27</span><ul>
+<li><strong>A.1 Purpose — every workflow stage where LLMs were used:</strong>
+We used an LLM to generate pre-study and study responses. Stratification, completeness checks, cleaning, and export were deterministic. LLM assistance was also used during software development, but no development-agent output entered the prediction file.</li>
+</ul></div>
+<div class="b" id="L29" data-from="29" data-to="30"><span class="n">29</span><ul>
+<li><strong>A.2 Degree of automation ★:</strong>
+Prediction generation was fully automated. No simulated answer was manually selected or edited. Human decisions were limited to the pipeline design and the exclusion and repair rules reported in section G.2.</li>
+</ul></div>
+<div class="b" id="L32" data-from="32" data-to="32"><span class="n">32</span><h2>B · Model and system details</h2></div>
+<div class="b" id="L34" data-from="34" data-to="35"><span class="n">34</span><ul>
+<li><strong>B.1 Model name — provider and exact identifier:</strong>
+OpenAI <code>gpt-5.6-luna</code> (platform alias: “GPT-5.6 Luna”). The same model was used in all phases.</li>
+</ul></div>
+<div class="b" id="L36" data-from="36" data-to="37"><span class="n">36</span><ul>
+<li><strong>B.2 Access and context mode — API, endpoint, and call dates:</strong>
+The pre-study and demographic-repair calls used OpenAI’s synchronous Responses API (<code>/v1/responses</code>) on August 26–27, 2026. The study and session-repair calls used <code>/v1/chat/completions</code> through the Batch API (<code>/v1/batches</code>, 24-hour completion window) on August 27–28, 2026. Each request was stateless at the provider level; prior answers were included explicitly in subsequent prompts.</li>
+</ul></div>
+<div class="b" id="L38" data-from="38" data-to="39"><span class="n">38</span><ul>
+<li><strong>B.3 Configuration — decoding, token limits, reasoning effort, and seeds:</strong>
+We used <code>reasoning_effort="medium"</code> and <code>response_format={"type":"json_object"}</code>. Temperature and top-p were not sent. We used no penalties or stop sequences and requested one completion per stage. The study requests used <code>max_completion_tokens</code> values from 8,000 to 8,820 according to the number of requested answers. The global pipeline seed was 42. Each twin-condition session also received a deterministic seed derived from SHA-256(<code>global_seed|twin_id|condition</code>) for survey-side block and choice randomization. Provider-side token generation was not seedable.</li>
+</ul></div>
+<div class="b" id="L40" data-from="40" data-to="41"><span class="n">40</span><ul>
+<li><strong>B.4 Customization — fine-tuning, retrieval, tools, and web access:</strong>
+None. We used no fine-tuning, retrieval, tools, web access, or agentic response scaffold.</li>
+</ul></div>
+<div class="b" id="L42" data-from="42" data-to="43"><span class="n">42</span><ul>
+<li><strong>B.5 Persistent memory:</strong>
+No provider-side memory was used. The frozen pre-study question-answer pairs were inserted into every study prompt for the same twin. No information from another condition was included.</li>
+</ul></div>
+<div class="b" id="L44" data-from="44" data-to="45"><span class="n">44</span><ul>
+<li><strong>B.6 Inference stack:</strong>
+N/A; the model was accessed through a hosted API.</li>
+</ul></div>
+<div class="b" id="L46" data-from="46" data-to="47"><span class="n">46</span><ul>
+<li><strong>B.7 Ensembles:</strong>
+N/A.</li>
+</ul></div>
+<div class="b" id="L49" data-from="49" data-to="49"><span class="n">49</span><h2>C · Prompts</h2></div>
+<div class="b" id="L51" data-from="51" data-to="52"><span class="n">51</span><ul>
+<li><strong>C.1 Exact prompts — deposited materials and refinement:</strong>
+The prompts were generated by the SurveyTwin production prompt builder. Each request contained the system instructions, persona text, frozen pre-study answers, displayed survey text, and requested questions. The builders are included in <code>code/sbench/</code>; 19 complete condition examples and the full request archive are retained with the run materials. Pilot changes corrected structural rendering, including text-only stimuli and scale labels. No prompt was selected or revised using outcome values.</li>
+</ul></div>
+<div class="b" id="L53" data-from="53" data-to="54"><span class="n">53</span><ul>
+<li><strong>C.2 System-wide instructions:</strong>
+The system instructions directed the model to answer as the specified persona and return JSON. Option responses had to match a displayed option, and numeric responses had to fall within the displayed range. The exact text is preserved in the prompt archive and prompt-building code.</li>
+</ul></div>
+<div class="b" id="L55" data-from="55" data-to="56"><span class="n">55</span><ul>
+<li><strong>C.3 Prompt-design rationale:</strong>
+The prompt preserved the QSF-defined survey sequence, displayed each assigned stimulus once, included earlier answers in their original order, and requested structured responses for deterministic parsing.</li>
+</ul></div>
+<div class="b" id="L58" data-from="58" data-to="58"><span class="n">58</span><h2>D · Persona and profile construction</h2></div>
+<div class="b" id="L60" data-from="60" data-to="62"><span class="n">60</span><ul>
+<li><strong>D.1 Profile source — source data and condition assignment:</strong>
+We used the Twin-2K-500 panel, which contains responses to more than 500 questions collected across four waves from a representative sample of 2,058 U.S. respondents (Toubia et al. 2025). The pre-study used each respondent’s full persona representation. The study used the respondent’s summary representation. Every eligible twin completed all 17 conditions; condition-specific samples were selected only after simulation.
+The three control texts were assigned across the 2,007-twin simulation pool in equal groups of 669.</li>
+</ul></div>
+<div class="b" id="L63" data-from="63" data-to="64"><span class="n">63</span><ul>
+<li><strong>D.2 Profile verbalization:</strong>
+The full representation contained the panel member’s recorded question-answer history. The summary representation was the panel’s existing narrative summary of the member’s demographics and other measured characteristics. We used both representations without regenerating or editing them.</li>
+</ul></div>
+<div class="b" id="L65" data-from="65" data-to="69"><span class="n">65</span><ul>
+<li><strong>D.3 Assignment and weighting:</strong>
+The 2,007 eligible twins each completed all 17 conditions. Sampling used the 1,921 twins whose sessions were exactly complete in every condition.
+The benchmark reports gender × age and gender × race counts in table 3 but does not report their 40-cell three-way cross-classification. With assistance from a Claude coding agent, we constructed this joint target table by starting from a Census-informed estimate of the age composition within each racial group and applying iterative proportional fitting (raking) until both published two-way margins were reproduced. Because the published margins do not uniquely determine the three-way table, the 40 interior cells are modeled estimates rather than benchmark-supplied counts. The two published margins differed by one person in their male totals; we reconciled this by moving one White non-Hispanic count from male to female while preserving the published White total and all other counts. The resulting table and its provenance are recorded in <code>artifacts/quota_joint_gender_age_race.csv</code> and <code>artifacts/quota_joint_gender_age_race.json</code>.
+A capacitated integer optimizer selected one 500-person panel against this target table, followed by a 1,000-person control sample constrained to contain the panel. Seed 42 determined selection within cells. We applied no post-simulation weights.
+All 18 published margins were exact for the 500-person panel. For the 1,000-person control, all eight gender × age margins and 13 of 18 published margins overall were exact. The universal pool contained 71 Hispanic/Latina women against a target of 90; all 71 were selected, and the 19-person shortfall was allocated across the other four female race groups as +5, +5, +5, and +4. Cell-level targets, availability, and realized counts are reported in <code>artifacts/tier1_cells.csv</code> and <code>artifacts/tier1_margins.csv</code>.</li>
+</ul></div>
+<div class="b" id="L71" data-from="71" data-to="71"><span class="n">71</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L73" data-from="73" data-to="74"><span class="n">73</span><ul>
+<li><strong>E.1 Stimulus presentation:</strong>
+Stimulus text was reproduced verbatim from the QSF. Each session contained exactly one assigned intervention or control text. In “Extreme weather predictions,” the first stage collected the twin’s state; the second stage displayed the corresponding geographic passage and continued the same survey state.</li>
+</ul></div>
+<div class="b" id="L75" data-from="75" data-to="77"><span class="n">75</span><ul>
+<li><strong>E.2 Survey walk-through:</strong>
+The pre-study required four sequential calls per twin because of answer-dependent routing. Sixteen study conditions required one call; “Extreme weather predictions” required two. Earlier answers were included in later-stage prompts.
+QSF-defined block order, sub-block order, outcome order, and choice order were randomized separately for every twin-condition session using deterministic session seeds. Scale endpoints and numeric ranges were included in the prompt. Both attention checks were administered; 44 twins failed the second attention check and were excluded before study simulation.</li>
+</ul></div>
+<div class="b" id="L78" data-from="78" data-to="79"><span class="n">78</span><ul>
+<li><strong>E.3 Response elicitation:</strong>
+The model returned one JSON object per answer with <code>question_id</code>, <code>answer_value</code>, and <code>answer_label</code>. Option responses used the displayed labels, and slider responses used numeric values. We did not request token log-probabilities.</li>
+</ul></div>
+<div class="b" id="L81" data-from="81" data-to="81"><span class="n">81</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L83" data-from="83" data-to="84"><span class="n">83</span><ul>
+<li><strong>F.1 Runs and seeds:</strong>
+Each twin completed each condition once. Global seed 42 governed the pipeline, and a deterministic twin-condition seed governed survey randomization. Rebuilding the instrument and samples with the same inputs reproduces their structure and assignments. Provider-side response generation was not seedable and may vary in a new run.</li>
+</ul></div>
+<div class="b" id="L85" data-from="85" data-to="86"><span class="n">85</span><ul>
+<li><strong>F.2 Aggregation rule:</strong>
+We retained the first complete response. If a session was incomplete, it received one rerun with the original request body, and the response with the larger complete answer set was retained. The rule did not use response values.</li>
+</ul></div>
+<div class="b" id="L88" data-from="88" data-to="88"><span class="n">88</span><h2>G · Validation and post-processing</h2></div>
+<div class="b" id="L90" data-from="90" data-to="91"><span class="n">90</span><ul>
+<li><strong>G.1 Human validation:</strong>
+No human ratings or manual response editing were used.</li>
+</ul></div>
+<div class="b" id="L92" data-from="92" data-to="99"><span class="n">92</span><ul>
+<li><strong>G.2 Post-processing — parsing, repair, exclusions, and effective sample size:</strong>
+The SurveyTwin normalizer parsed the JSON responses. A session was classified as exactly complete when its returned question-ID set equaled its requested question-ID set across all applicable stages. After the repair reruns, 34,031 of 34,119 sessions met this criterion. A twin entered the sampling pool only if all 17 of its sessions were exactly complete, leaving 1,921 of the 2,007 eligible twins.
+During export, we:</li>
+<li>deduplicated 43 repeated answer entries by question ID; all duplicate values were identical;</li>
+<li>converted five nonstandard donation strings to integers from 0 to 10;</li>
+<li>converted two number-word responses (“fifty-five”) to digits; and</li>
+<li>treated 67 “I never fly” or “I never drive by myself” responses as not applicable when calculating <code>behavior_mean</code>, following the benchmark cleaner’s available-item mean.
+  The final effective sample was 500 per intervention and 1,000 in control. All submitted outcome fields were nonmissing.</li>
+</ul></div>
+<div class="b" id="L100" data-from="100" data-to="101"><span class="n">100</span><ul>
+<li><strong>G.3 Calibration corrections:</strong>
+None. This Tier 1 entry contains no post-hoc scaling, shifting, weighting, or debiasing.</li>
+</ul></div>
+<div class="b" id="L103" data-from="103" data-to="103"><span class="n">103</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L105" data-from="105" data-to="106"><span class="n">105</span><ul>
+<li><strong>H.1 Fine-tuning data:</strong>
+N/A.</li>
+</ul></div>
+<div class="b" id="L107" data-from="107" data-to="108"><span class="n">107</span><ul>
+<li><strong>H.2 Context and retrieval corpora:</strong>
+Each study request contained the twin’s summary persona, frozen pre-study answers, and applicable survey content. The pre-study used the full persona representation. We used no retrieval corpus.</li>
+</ul></div>
+<div class="b" id="L110" data-from="110" data-to="110"><span class="n">110</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L112" data-from="112" data-to="113"><span class="n">112</span><ul>
+<li><strong>I.1 Competing interests ★:</strong> 
+API costs were paid by Columbia Business School. The team has no relationship with the model provider beyond a paid API account.</li>
+</ul></div>
+<div class="b" id="L114" data-from="114" data-to="115"><span class="n">114</span><ul>
+<li><strong>I.2 External human data †:</strong>
+Twin-2K-500 panel data were used to provide persona context, compare pre-study demographic answers with the corresponding profile fields, and define the available persona pool. The dataset contains no outcome data from the benchmark study.</li>
+</ul></div>
+<div class="b" id="L116" data-from="116" data-to="117"><span class="n">116</span><ul>
+<li><strong>I.3 Blinding attestation ★:</strong>
+No team member accessed, solicited, or was shown human outcome data from this study, including pilot outcomes, before the prediction lock. [team member] signed the team’s “No exposure” declaration on August 18, 2026.</li>
+</ul></div>
+<div class="b" id="L118" data-from="118" data-to="119"><span class="n">118</span><ul>
+<li><strong>I.4 Contamination note †:</strong>
+OpenAI had not publicly disclosed a training-data cutoff for <code>gpt-5.6-luna</code> at the time of submission. The benchmark’s human outcomes were unpublished before the August 31, 2026 prediction lock. The organizers supplied the survey instrument to participating teams.</li>
+</ul></div>
+<div class="b" id="L121" data-from="121" data-to="121"><span class="n">121</span><h2>J · Design-space search</h2></div>
+<div class="b" id="L123" data-from="123" data-to="124"><span class="n">123</span><ul>
+<li><strong>J.1 Design-space search †:</strong>
+We used one production model and reasoning-effort configuration. Before the full run, we conducted a 25-twin pre-study pilot, 3- and 9-twin study pilots, and offline prompt checks. These checks evaluated parsing, stimulus inclusion, randomization, routing, and answer-set completeness. They did not use benchmark outcome values.</li>
+</ul></div>
+<div class="b" id="L126" data-from="126" data-to="126"><span class="n">126</span><h2>K · Reproducibility and frozen artifacts</h2></div>
+<div class="b" id="L128" data-from="128" data-to="129"><span class="n">128</span><ul>
+<li><strong>K.1 Code and materials:</strong>
+The public orchestration code is available at <a href="https://github.com/likelili/silicon-sample-team-9-tier1">https://github.com/likelili/silicon-sample-team-9-tier1</a>. The <code>code/sbench/</code> directory includes the QSF audit, instrument split, prompt construction, batch submission and collection, completeness checks, repairs, stratification, and export. It records global seed 42 and the per-session seed derivation. The code depends on the SurveyTwin QSF engine for parsing, staged rendering, and response normalization. An escrowed engine snapshot is deposited under restricted access at <a href="https://doi.org/10.5281/zenodo.22150315">https://doi.org/10.5281/zenodo.22150315</a> and recorded in <code>metadata.json</code> as <code>escrow_doi</code>.</li>
+</ul></div>
+<div class="b" id="L130" data-from="130" data-to="131"><span class="n">130</span><ul>
+<li><strong>K.2 Raw output logs †:</strong>
+For the synchronous pre-study and demographic repairs, we retained the exact prompts, raw staged answer objects, stage records, provider identifiers and usage, and SHA-256 manifests; the pipeline did not separately preserve full HTTP response envelopes. For the Batch API study stages and session repairs, we retained every complete request and response line. These records, together with the repair, completeness, and final-selection artifacts, are deposited under restricted access at <a href="https://doi.org/10.5281/zenodo.22150315">https://doi.org/10.5281/zenodo.22150315</a>. The public package also contains the 9,000 selected sessions in <code>raw_data_deposit/surveytwin_T1_raw_export.csv</code>.</li>
+</ul></div>
+<div class="b" id="L132" data-from="132" data-to="133"><span class="n">132</span><ul>
+<li><strong>K.3 Computational resources:</strong>
+The pre-study used 8,233 synchronous calls, 302,558,712 input tokens, 2,489,472 output tokens, and $63.1940. Targeted demographic repairs used 70 synchronous calls, 2,499,197 input tokens, 6,906 output tokens, and $0.0583. The study stages, probes, and session repairs used 36,629 Batch API calls, 558,389,790 input tokens, 63,774,385 output tokens, and $94.10. Total recorded cost was approximately $157.35. The full workflow completed in approximately one day on one workstation, excluding team review checkpoints.</li>
+</ul></div>
+<div class="b" id="L135" data-from="135" data-to="135"><span class="n">135</span><h2>L · Disclosure class</h2></div>
+<div class="b" id="L137" data-from="137" data-to="137"><span class="n">137</span><p>The entry is classified by its most restricted component:</p></div>
+<div class="b" id="L139" data-from="139" data-to="139"><span class="n">139</span><ul>
+<li><strong>A · Open:</strong> all items public.</li>
+</ul></div>
+<div class="b" id="L140" data-from="140" data-to="140"><span class="n">140</span><ul>
+<li><strong>B · Escrowed:</strong> at least one item is sealed from the public but available to the benchmark team and auditors.</li>
+</ul></div>
+<div class="b" id="L141" data-from="141" data-to="141"><span class="n">141</span><ul>
+<li><strong>C · Sealed:</strong> at least one permitted item is withheld from both the public and escrow.</li>
+</ul></div>
+<div class="b" id="L143" data-from="143" data-to="143"><span class="n">143</span><p><strong>This entry’s class: B (escrowed).</strong> The submission files and orchestration code are public. The SurveyTwin engine snapshot and full API logs are deposited under restricted access at <a href="https://doi.org/10.5281/zenodo.22150315">https://doi.org/10.5281/zenodo.22150315</a>.</p></div>
+<div class="b" id="L145" data-from="145" data-to="145"><span class="n">145</span><h2>References</h2></div>
+<div class="b" id="L147" data-from="147" data-to="147"><span class="n">147</span><p>[team member], George Z. Gui, [team member], Daniel J. Merlau, Ang Li, and Haozhe Chen (2025), “Database Report: Twin-2K-500: A Data Set for Building Digital Twins of over 2,000 People Based on Their Answers to over 500 Questions,” <em>Marketing Science</em>, 44 (6), 1446–1455. <a href="https://doi.org/10.1287/mksc.2025.0262">https://doi.org/10.1287/mksc.2025.0262</a>.</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

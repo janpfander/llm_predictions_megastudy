@@ -1,0 +1,19 @@
+/* Website theme for the registration-form pages of the explorer. Added by sync_explorer.py as css/site_forms.css. */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root { color-scheme: dark; }
+html body { font-family: "Space Grotesk", system-ui, -apple-system, sans-serif; background: #160F2E; color: #ECE4FF; }
+html body .top { color: #B4AADB; border-color: #2E2156; }
+html body .top b { color: #ECE4FF; }
+html body .b:target, html body .b.hit { background: rgba(255, 210, 63, .16); outline: 1px solid rgba(255, 210, 63, .45); }
+html body .b .n { color: #9489C0; }
+html body td, html body th { border-color: #2E2156; }
+html body pre { background: #0E0922; color: #ECE4FF; }
+html body code { color: #6EF7A0; }
+html body a { color: #36E1FF; }
+html body a:hover { color: #FF4D9D; }
+.site-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 7px 18px; background: #0E0922; border-bottom: 1px solid #2E2156; font: 500 13px/1.4 "Space Grotesk", system-ui, sans-serif; }
+.site-bar a { color: #9A8FC4; text-decoration: none; }
+.site-bar a:hover, .site-bar a:focus-visible { color: #36E1FF; text-decoration: underline; }
+.site-bar .site-home { color: #ECE4FF; font-weight: 600; }
+.site-bar .site-back::before { content: "← "; }

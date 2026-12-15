@@ -1,0 +1,342 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 15e</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 15e</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22212922" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1></div>
+<div class="b" id="L3" data-from="3" data-to="10"><span class="n">3</span><p>Fill in every item before the prediction lock; this file ships inside your repo's Zenodo release
+(see the README's <em>Deposit</em> step). This form covers <strong>one entry</strong> (one repo / one Zenodo release,
+<code>primary</code> or <code>secondary-k</code> — see the README's <em>What counts as a submission</em>); if you submit several
+entries, fill one form per entry. Items marked <strong>★</strong>
+must be disclosed <strong>fully publicly</strong> (never escrowed or withheld). Items marked <strong>†</strong> must be at
+minimum escrowed — they may be sealed from the public, but never withheld from the core team. Items
+not applicable to your approach: write <code>N/A</code>. When several models serve different pipeline stages, complete the model
+sections (B) once per model. See the call's <em>Disclosure policy</em> for escrow rules.</p></div>
+<div class="b" id="L12" data-from="12" data-to="12"><span class="n">12</span><hr /></div>
+<div class="b" id="L14" data-from="14" data-to="14"><span class="n">14</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L15" data-from="15" data-to="18"><span class="n">15</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L19" data-from="19" data-to="26"><span class="n">19</span><ul>
+<li><strong>0.2 Plain-language summary ★</strong> — one paragraph, what the approach does (not how):
+  A single frontier large language model is used as an expert forecaster. For each of the 16
+  intervention texts, the model reads the full stimulus exactly as respondents see it, together
+  with a description of the study design, the control condition, and the 13 outcome measures, and
+  directly outputs a calibrated point forecast of the average treatment effect (ATE vs. control)
+  for every outcome. Each intervention is forecast several times independently and the median
+  forecast is submitted. No synthetic respondents are simulated; the model predicts the
+  aggregate effects directly.</li>
+</ul></div>
+<div class="b" id="L27" data-from="27" data-to="30"><span class="n">27</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★</strong> — tier (1/2/3); family (e.g. per-respondent simulation / agent / direct forecast; single model / ensemble / multi-agent; zero-shot / literature-conditioned):
+  Tier 3; direct forecast / single model / zero-shot, literature-conditioned (calibration
+  guidance about typical effect sizes in comparable experiments is embedded in the prompt);
+  ensemble across 5 stochastic runs of the same model, aggregated by median.</li>
+</ul></div>
+<div class="b" id="L31" data-from="31" data-to="40"><span class="n">31</span><ul>
+<li><strong>0.4 Pipeline diagram</strong> — ordered steps from raw inputs to submitted file:
+  1. Parse the 16 intervention stimulus texts and 3 control filler texts from
+     <code>survey/questionnaire.txt</code> (<code>simulation/predict.mjs</code>).
+  2. For each intervention: 5 independent API calls to <code>claude-opus-5</code> (structured JSON output;
+     identical prompts; sampling variation only), each returning ATEs for all 13 outcomes.
+  3. Archive every raw API response under <code>simulation/logs/</code>.
+  4. Aggregate: per intervention × outcome, take the median of the 5 forecasts (deterministic
+     JavaScript, no LLM).
+  5. Write <code>predictions/team_X_T3_secondary-2_v1.csv</code>; fingerprint with <code>make manifest</code>;
+     validate with <code>make check</code>.</li>
+</ul></div>
+<div class="b" id="L41" data-from="41" data-to="42"><span class="n">41</span><ul>
+<li><strong>0.5 Coverage ★</strong> — number of respondents/cells/estimates; mapping to conditions. Full coverage is required: every submission predicts <strong>all 16 interventions and all 13 outcomes</strong> (partial coverage is not accepted). Confirm here:
+  Confirmed: 208 ATE estimates = 16 interventions × 13 outcomes, full coverage, no <code>NA</code> cells.</li>
+</ul></div>
+<div class="b" id="L44" data-from="44" data-to="44"><span class="n">44</span><h2>A · Scope of LLM use</h2></div>
+<div class="b" id="L45" data-from="45" data-to="48"><span class="n">45</span><ul>
+<li><strong>A.1 Purpose</strong> — every workflow stage where LLMs are used:
+  A single LLM produces the ATE forecasts (step 2 above). Parsing, aggregation, and file
+  generation are deterministic code. The pipeline code and prompts were drafted with the
+  assistance of an LLM coding agent (Claude Code), reviewed by the team.</li>
+</ul></div>
+<div class="b" id="L49" data-from="49" data-to="51"><span class="n">49</span><ul>
+<li><strong>A.2 Degree of automation ★</strong> — confirm fully automated, no human in the loop at prediction time; note any exception:
+  Fully automated at prediction time: prompts are fixed before generation, the model's numeric
+  outputs are aggregated by code and submitted without human editing.</li>
+</ul></div>
+<div class="b" id="L53" data-from="53" data-to="53"><span class="n">53</span><h2>B · Model / system details (once per model)</h2></div>
+<div class="b" id="L54" data-from="54" data-to="56"><span class="n">54</span><ul>
+<li><strong>B.1 Model name(s)</strong> — exact identifiers incl. provider, size, version/timestamp, source link:
+  <code>claude-opus-5</code> (Anthropic, first-party API; no dated snapshot suffix — this is the complete
+  model identifier). https://www.anthropic.com / https://docs.claude.com</li>
+</ul></div>
+<div class="b" id="L57" data-from="57" data-to="60"><span class="n">57</span><ul>
+<li><strong>B.2 Access &amp; context mode</strong> — API/web/local; API name + version; chat vs stateless; exact call dates:
+  Anthropic Messages API via the official TypeScript SDK <code>@anthropic-ai/sdk</code> v0.122.0;
+  stateless single-turn calls (no conversation state across calls). Call dates: 2026-08-30
+  (one 2-call smoke test at 17:32 UTC, production run 17:36–17:39 UTC).</li>
+</ul></div>
+<div class="b" id="L61" data-from="61" data-to="67"><span class="n">61</span><ul>
+<li><strong>B.3 Configuration</strong> — temperature, top-p/top-k, max tokens, penalties, stop sequences, seeds, reasoning effort, completions per item:
+  Sampling parameters (temperature/top-p/top-k) are not supported on this model and were not
+  set; adaptive thinking enabled (<code>thinking: {type: "adaptive", display: "summarized"}</code>);
+  reasoning effort <code>output_config.effort = "xhigh"</code>; <code>max_tokens = 16000</code>; structured JSON
+  output enforced via <code>output_config.format</code> (JSON schema from <code>zod</code>); no stop sequences; no
+  seed control available (API calls are non-deterministic); 5 completions per intervention
+  (each covering all 13 outcomes).</li>
+</ul></div>
+<div class="b" id="L68" data-from="68" data-to="70"><span class="n">68</span><ul>
+<li><strong>B.4 Customization</strong> — fine-tuning, RAG, prompt optimization, tool use, web search, agentic scaffolds (cross-ref H):
+  None. No fine-tuning, no retrieval, no tools, no web search, no agentic scaffold — one
+  prompt, one structured response per call.</li>
+</ul></div>
+<div class="b" id="L71" data-from="71" data-to="72"><span class="n">71</span><ul>
+<li><strong>B.5 Persistent memory</strong> — across interactions? what persisted:
+  None; every call is independent and stateless.</li>
+</ul></div>
+<div class="b" id="L73" data-from="73" data-to="74"><span class="n">73</span><ul>
+<li><strong>B.6 Inference stack</strong> — for local models: serving framework + version, quantization, hardware:
+  N/A (hosted API).</li>
+</ul></div>
+<div class="b" id="L75" data-from="75" data-to="77"><span class="n">75</span><ul>
+<li><strong>B.7 Ensembles</strong> — members + exact aggregation rule:
+  5 runs of the identical prompt on the same model; per intervention × outcome the submitted
+  ATE is the median of the 5 values, rounded to 3 decimals.</li>
+</ul></div>
+<div class="b" id="L79" data-from="79" data-to="79"><span class="n">79</span><h2>C · Prompts</h2></div>
+<div class="b" id="L80" data-from="80" data-to="88"><span class="n">80</span><ul>
+<li><strong>C.1 Exact prompts</strong> — verbatim text or link to deposited file; were they iteratively refined? pre-specified vs in response to outputs:
+  Verbatim in the deposited code: <code>simulation/predict.mjs</code> (constant <code>SYSTEM</code> and function
+  <code>userPromptFor</code>; the stimulus texts are inserted verbatim from <code>survey/questionnaire.txt</code>).
+  Prompts were authored before generating predictions and not tuned in response to model
+  outputs. Disclosure: before the production run, a 2-call smoke test on the "Consensus" arm
+  verified the pipeline end to end; its output prompted no prompt or design change (only
+  execution engineering: request concurrency and crash-safe incremental CSV writing). The two
+  smoke-test raw responses were overwritten on disk by the production run's five samples for
+  that arm (same filenames); the submitted values come exclusively from the production run.</li>
+</ul></div>
+<div class="b" id="L89" data-from="89" data-to="97"><span class="n">89</span><ul>
+<li><strong>C.2 System-wide instructions</strong>:
+  The <code>SYSTEM</code> constant in <code>simulation/predict.mjs</code>: study design, the three control filler
+  texts, the 13 outcome definitions with units, literature-based calibration guidance on
+  plausible effect magnitudes and signs, a curated evidence digest of published (pre-2026)
+  findings used as priors (consensus-messaging meta-analyses, the Vlasceanu et al. 2024
+  climate megastudy, messenger-congruence and inoculation literatures, Pew trust baselines,
+  effect-size conversion rules), and the instruction to forecast decisively. The digest was
+  hand-curated offline; no web search or retrieval runs at prediction time, deliberately, to
+  rule out any contact with this study's (non-public) outcome data.</li>
+</ul></div>
+<div class="b" id="L98" data-from="98" data-to="106"><span class="n">98</span><ul>
+<li><strong>C.3 Prompt-design rationale</strong> — brief rationale for the prompt design: why prompts were structured as they were, and the reasoning behind major design choices (recommended, not required):
+  (a) Expert-forecaster framing, because direct elicitation of effect sizes from a strong
+  reasoning model avoids the persona-caricature biases of small-scale simulated respondents;
+  (b) explicit calibration guidance (small effects on 0–100 scales, tiny effects on
+  incentivized behaviors, ceiling/anchoring considerations), because LLMs otherwise
+  systematically overestimate persuasion effects; (c) full verbatim stimuli including page
+  breaks and interactive elements, so the model can judge mechanism strength; (d) per-outcome
+  unit reminders and sign conventions (e.g. <code>distrust_post</code> reverse-signed) to prevent unit
+  errors; (e) median-of-5 aggregation to reduce run-to-run sampling noise.</li>
+</ul></div>
+<div class="b" id="L108" data-from="108" data-to="108"><span class="n">108</span><h2>D · Persona / profile construction (Tiers 1–2)</h2></div>
+<div class="b" id="L109" data-from="109" data-to="109"><span class="n">109</span><ul>
+<li><strong>D.1 Profile source</strong> — N/A (Tier 3, no personas or profiles are constructed).</li>
+</ul></div>
+<div class="b" id="L110" data-from="110" data-to="110"><span class="n">110</span><ul>
+<li><strong>D.2 Profile verbalization</strong> — N/A.</li>
+</ul></div>
+<div class="b" id="L111" data-from="111" data-to="111"><span class="n">111</span><ul>
+<li><strong>D.3 Assignment &amp; weighting</strong> — N/A.</li>
+</ul></div>
+<div class="b" id="L113" data-from="113" data-to="113"><span class="n">113</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L114" data-from="114" data-to="118"><span class="n">114</span><ul>
+<li><strong>E.1 Stimulus presentation</strong> — verbatim vs paraphrase; how state-contingent content is handled:
+  Verbatim, including page-break markers and the embedded interactive elements (slider
+  estimates with corrective feedback). For the state-adaptive "Extreme weather predictions"
+  arm, the model receives the complete case-assignment logic and all four case texts with the
+  note that each respondent sees exactly one case; it forecasts the arm-level ATE.</li>
+</ul></div>
+<div class="b" id="L119" data-from="119" data-to="122"><span class="n">119</span><ul>
+<li><strong>E.2 Survey walk-through</strong> — one item/call vs blocks vs whole survey; context carry-over; item/option ordering &amp; randomization; scale display; attention/comprehension handling:
+  N/A in the Tier-1 sense: no survey session is simulated. Each call covers one intervention
+  and elicits all 13 outcome ATEs at once; the prompt describes the measurement context
+  (primary outcome first, other blocks randomized, immediate post-treatment measurement).</li>
+</ul></div>
+<div class="b" id="L123" data-from="123" data-to="125"><span class="n">123</span><ul>
+<li><strong>E.3 Response elicitation</strong> — free text / constrained choice / structured output / token log-probabilities (if logprobs: normalization &amp; mapping):
+  Structured output: a JSON schema with one numeric ATE per outcome plus a short reasoning
+  summary; schema conformance enforced by the API.</li>
+</ul></div>
+<div class="b" id="L127" data-from="127" data-to="127"><span class="n">127</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L128" data-from="128" data-to="131"><span class="n">128</span><ul>
+<li><strong>F.1 Runs &amp; seeds</strong> — runs per respondent/item/estimate; seeds; reproducibility under identical settings:
+  5 runs per intervention. No seed control is available for this API; identical settings can
+  produce different outputs. All raw responses are archived so the submitted numbers are
+  exactly reproducible from the logs (median aggregation is deterministic).</li>
+</ul></div>
+<div class="b" id="L132" data-from="132" data-to="133"><span class="n">132</span><ul>
+<li><strong>F.2 Aggregation rule</strong> — how multiple generations become submitted values (mean/median/mode/first/sampled/…):
+  Median across the 5 runs, per intervention × outcome, rounded to 3 decimals.</li>
+</ul></div>
+<div class="b" id="L135" data-from="135" data-to="135"><span class="n">135</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L136" data-from="136" data-to="166"><span class="n">136</span><ul>
+<li><strong>G.1 Human validation</strong> — any human review of outputs (often N/A):
+  Sanity inspection of the aggregated CSV (ranges, signs, completeness) before depositing; no
+  value was hand-edited. Post-run diagnostics (after the production run, changing nothing):
+  (a) ensemble stability — median per-cell SD across the 5 runs was 0.076 scale points, with
+  sign disagreement only in 3 near-zero cells (<code>simulation/validate_stability.mjs</code>);
+  (b) coherence audit — all arms satisfy theory-required patterns (distrust opposite in sign
+  to trust, proximal ≥ distal, incentivized behaviors near zero);
+  (c) placebo test — the pipeline run on three neutral texts (two novel: paperclips,
+  sourdough; one shipped control filler) forecast |ATE| ≤ 0.18 on trust vs. 1.15–2.75 for
+  real interventions (<code>--placebo</code> mode in <code>simulation/predict.mjs</code>; raw responses in
+  <code>simulation/logs/placebo-*.json</code>);
+  (d) prompt-variant sensitivity probe — all 16 arms were re-forecast (3 samples each) under a
+  deliberately different framing: no evidence digest, no expected-magnitude anchors, and a
+  distribution-first elicitation (<code>--variant</code> mode). The probe's 3-sample responses were later
+  overwritten on disk by the 5-sample production run of our companion anchor-free entry (same
+  filenames); the <code>simulation/logs/variant-*.json</code> files shipped here are that 5-sample run,
+  whose values agree with the probe (summary in <code>simulation/logs/variant_results.json</code>).
+  Forecast levels were similar under both framings (the model's unanchored magnitudes were
+  only slightly higher), and Spearman rank correlations of the 16 arms were 0.83–0.95 for the
+  distal outcomes (belief, concern, policy, behavior), 0.63–0.78 for the trust-battery
+  outcomes and funding perceptions, and ~0.51 for the two single-item trust measures — the
+  lower trust-outcome correlations reflect near-ties among the top arms rather than
+  reordering of clearly-separated arms (the lowest-effect arms were identical under both
+  framings). We report this as a known limitation: the fine ordering among the strongest arms
+  is prompt-sensitive.
+  No prediction was altered in response to any diagnostic.
+  Convergent evidence from our team's companion entries (each a one-factor variation of this
+  one, deposited separately): an independently trained model (<code>gpt-5</code>, byte-identical
+  prompts) produced closely matching magnitudes and arm rankings (Spearman 0.71 on the
+  primary trust outcome, 0.74–0.91 on distal outcomes), and an anchor-free prompt framing on
+  the same model likewise agreed (0.71 trust, 0.85–0.97 distal).</li>
+</ul></div>
+<div class="b" id="L167" data-from="167" data-to="170"><span class="n">167</span><ul>
+<li><strong>G.2 Post-processing</strong> — parsing rules; handling of refusals/malformed/missing/out-of-range; exclusions; for approaches that generate individual responses, the resulting effective N per condition (descriptive disclosure, not a scoring input):
+  Parsing is handled by the API's structured-output validation; a malformed or refused
+  response triggers an automatic retry (up to 3 attempts) and is not otherwise used. No
+  exclusions, no out-of-range corrections. Effective N: N/A (no individual responses).</li>
+</ul></div>
+<div class="b" id="L171" data-from="171" data-to="173"><span class="n">171</span><ul>
+<li><strong>G.3 Calibration corrections</strong> — any post-hoc scaling/shifting/debiasing and exactly what data it was fit on (cross-ref H/I):
+  None. All calibration is a-priori prompt guidance; no post-hoc scaling or shifting of the
+  model's outputs, and nothing was fit to any data.</li>
+</ul></div>
+<div class="b" id="L175" data-from="175" data-to="175"><span class="n">175</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L176" data-from="176" data-to="177"><span class="n">176</span><ul>
+<li><strong>H.1 Fine-tuning data</strong> — exact corpus (hashes/DOIs), hyperparameters, checkpoints:
+  N/A (no fine-tuning).</li>
+</ul></div>
+<div class="b" id="L178" data-from="178" data-to="181"><span class="n">178</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora</strong> — exact document set in context / indexed, archived in the deposit:
+  The only documents placed in context are shipped in this repo: the stimulus and control
+  texts from <code>survey/questionnaire.txt</code> and the outcome definitions derived from
+  <code>codebook.csv</code> (both embedded in <code>simulation/predict.mjs</code>). No external retrieval corpus.</li>
+</ul></div>
+<div class="b" id="L183" data-from="183" data-to="183"><span class="n">183</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L184" data-from="184" data-to="190"><span class="n">184</span><ul>
+<li><strong>I.1 Competing interests ★</strong> — funding, in-kind compute/model access, relationships with LLM-interested entities:
+  No team member has any competing interest to disclose. API costs for this entry were paid
+  personally by [team member]; no financial or in-kind support from LLM-interested entities
+  was received for this work ([team member]'s in-kind MareNostrum 5 compute allocation,
+  disclosed in our Tier-1 entry, was not used here). Team members are employed by Graphwise,
+  the University of Konstanz, and the Barcelona Supercomputing Center; none of these entities
+  directed or funded this submission.</li>
+</ul></div>
+<div class="b" id="L191" data-from="191" data-to="197"><span class="n">191</span><ul>
+<li><strong>I.2 External human data †</strong> — all external human datasets that informed the approach anywhere (training/fine-tuning/retrieval/ICL/calibration):
+  No external human dataset was directly used in the pipeline (no fine-tuning, no retrieval,
+  no raw data in context). The system prompt embeds a hand-curated digest of published,
+  publicly available findings (Pew Research Center trust levels; Rode et al. 2021; Vlasceanu
+  et al. 2024; Milkman et al. megastudies; Banas &amp; Rains 2010; Benegal &amp; Scruggs 2018),
+  i.e. summary statistics from the literature, not datasets. No data from this study,
+  including pilots, was used in any form; no web search runs at prediction time.</li>
+</ul></div>
+<div class="b" id="L198" data-from="198" data-to="208"><span class="n">198</span><ul>
+<li><strong>I.3 Blinding attestation ★</strong> — <strong>mandatory.</strong> Signed attestation that no team member accessed, solicited, or was shown any human outcome data from this study, including pilots, before the prediction lock:
+  We attest that no team member accessed or solicited any human
+  outcome data from this study, including pilots, before the prediction lock, and that no
+  such data informed this entry in any way. One passive exposure is disclosed: [team member]
+  attended a 5-minute talk on preliminary results at the Behavioral Clones workshop (Max
+  Planck Institute for Human Development, Berlin, May 2026), confirmed with the benchmark
+  organizers (J. Pfänder, 20 Aug 2026). No specific results, effect sizes, or outcomes were
+  retained; no outcome information was shared within the team; nothing from that talk entered
+  this entry's design, prompts, or calibration. No other team member was exposed (see I.4 and
+  the team's signed exposure declaration).
+  — [team member], [team member], [team member], [team member], August 2026.</li>
+</ul></div>
+<div class="b" id="L209" data-from="209" data-to="220"><span class="n">209</span><ul>
+<li><strong>I.4 Contamination note †</strong> — training cutoff of every model vs public release dates of this project's materials; note any known exposure:
+  <code>claude-opus-5</code> has a training cutoff in early 2026 (per provider documentation). The
+  benchmark's public materials (survey instrument, stimulus texts, submission template) were
+  published on GitHub in 2026 and could in principle overlap with the model's training data;
+  however, the human outcome data remain sealed and have never been public, so no outcome
+  contamination is possible through the model. Preliminary results were presented at three
+  academic talks: one team member ([team member]) attended one — a 5-minute talk at the
+  Behavioral Clones workshop, MPI for Human Development, Berlin, May 2026 — a passive
+  exposure confirmed with the benchmark organizers (20 Aug 2026) and declared in the team's
+  signed exposure declaration (per the benchmark's rules this is declared, not
+  disqualifying). No other member had any exposure through any channel, and no information
+  from that talk was shared within the team or used in this entry (see I.3).</li>
+</ul></div>
+<div class="b" id="L222" data-from="222" data-to="222"><span class="n">222</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L223" data-from="223" data-to="230"><span class="n">223</span><ul>
+<li><strong>J.1 Design-space search †</strong> — how the final pipeline was chosen: how many configurations tried, internal validation criterion, what data it ran against:
+  The pipeline design (direct Tier-3 forecast, single model, median of 5, calibration-guided
+  prompt) was chosen a priori on theoretical grounds and time constraints; no configuration
+  search, no internal validation against any outcome data (none is available before the lock).
+  One configuration was run once. The only pre-production trial was the 2-call smoke test
+  disclosed in C.1, which led to no change in prompts, model, or aggregation. Post-production
+  diagnostics (stability, coherence, placebo — see G.1) were run after the prediction file
+  was fingerprinted and did not modify it.</li>
+</ul></div>
+<div class="b" id="L232" data-from="232" data-to="232"><span class="n">232</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L233" data-from="233" data-to="237"><span class="n">233</span><ul>
+<li><strong>K.1 Code &amp; materials</strong> — link/DOI, secrets removed, determinism/seeds documented (also record the link in <code>metadata.json</code> → <code>code_repository</code> / <code>code_doi</code>):
+  All code is in this repository (<code>simulation/predict.mjs</code>, plus the shipped validator
+  scripts), released with the Zenodo deposit; <code>code_repository</code> in <code>metadata.json</code> points to
+  the GitHub repository. No secrets in the repo (the API key lives in a gitignored <code>.env</code>).
+  Non-determinism of the API is documented in F.1; the logs make the submission reproducible.</li>
+</ul></div>
+<div class="b" id="L238" data-from="238" data-to="241"><span class="n">238</span><ul>
+<li><strong>K.2 Raw output logs †</strong> — complete unprocessed model responses archived, hashed, time-stamped (required for Tiers 1–2, public or escrowed; Tier 3 where intermediate generations exist; oversized logs may be a separate linked Zenodo upload):
+  Public, in the deposit: <code>simulation/logs/*.json</code> — one file per API call (16 interventions ×
+  5 runs) containing the complete raw API response (including summarized reasoning, token
+  usage, request configuration and timestamps), plus <code>simulation/logs/run_summary.json</code>.</li>
+</ul></div>
+<div class="b" id="L242" data-from="242" data-to="246"><span class="n">242</span><ul>
+<li><strong>K.3 Computational resources</strong> — API-call counts, total tokens, cost, compute time:
+  Production run (from <code>simulation/logs/run_summary.json</code>): 80 API calls (16 interventions ×
+  5 samples), 88,245 uncached input tokens + 520,240 cached-read input tokens, 109,825 output
+  tokens, ≈ USD 3.45, 3 minutes wall clock. Plus the 2-call smoke test (≈ USD 0.12; 6,503
+  cache-write tokens). Total ≈ USD 3.6. No local compute beyond a laptop driving the API.</li>
+</ul></div>
+<div class="b" id="L248" data-from="248" data-to="253"><span class="n">248</span><h2>L · Disclosure class</h2>
+<p>Each item above is deposited as <strong>public</strong>, <strong>escrowed</strong> (sealed from the public but available to the
+core team and auditors under confidentiality, with a public SHA-256 hash + timestamp so the lock is
+still verifiable — an embargo with a sunset date is encouraged), or <strong>withheld</strong> (permitted only for
+items marked neither ★ nor †). Your entry's class is set by its <strong>most restricted item</strong> and recorded
+in <code>metadata.json</code> → <code>disclosure_class</code> (and <code>escrow_doi</code> if anything is escrowed):</p></div>
+<div class="b" id="L254" data-from="254" data-to="254"><span class="n">254</span><ul>
+<li><strong>A · Open</strong> — all items public. Full results-table standing; all features enter the design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L255" data-from="255" data-to="255"><span class="n">255</span><ul>
+<li><strong>B · Escrowed</strong> — some items sealed but every item is available to the core team/auditors under confidentiality. Full standing with an <em>escrowed</em> badge; only publicly disclosed features enter the design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L256" data-from="256" data-to="256"><span class="n">256</span><ul>
+<li><strong>C · Sealed</strong> — one or more permitted items withheld even from escrow. Scored and reported with a <em>not independently verifiable</em> flag; excluded from the approach catalogue and design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L258" data-from="258" data-to="258"><span class="n">258</span><p><strong>This entry: Class A · Open — every item public, nothing escrowed or withheld.</strong></p></div>
+<div class="b" id="L260" data-from="260" data-to="261"><span class="n">260</span><p>★ items must always be public (never escrowed or withheld); † items must be at minimum escrowed. Full
+policy: &lt;https://janpfander.github.io/llm_predictions_megastudy/#disclosure&gt;</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

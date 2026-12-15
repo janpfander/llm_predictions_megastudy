@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submission explorer · The Silicon Sample Benchmark</title>
+<meta name="description" content="Explore the 66 submissions of the Silicon Sample Benchmark: how each approach was built and how well it predicted the human results.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/view_map.css">
+<link rel="stylesheet" href="css/view_scores.css">
+<link rel="stylesheet" href="css/view_compare.css">
+<link rel="stylesheet" href="css/site_theme.css">
+</head>
+<body>
+<div class="site-bar"><a class="site-home" href="../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../index.html">Back to the website</a></div>
+<button id="ex-skip" class="skip" type="button">Skip to content</button>
+
+<!-- Shared SVG definitions: the hatch marks codes that cannot be seen ("unclear"). -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="ex-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect class="hatch-bg" width="4" height="4"></rect>
+      <line class="hatch-ink" x1="0" y1="0" x2="0" y2="4"></line>
+    </pattern>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#">
+      <span class="brand-eyebrow">Silicon Sample Benchmark</span>
+      <span class="brand-title">Submission explorer </span>
+    </a>
+    <nav id="ex-tabs" class="tabs" aria-label="Views"></nav>
+    <div class="top-find" role="search">
+      <div class="find">
+        <label class="sr-only" for="ex-search">Go to a submission by label or model</label>
+        <input id="ex-search" type="search" placeholder="Go to a submission, for example 15f" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="ex-search-list" aria-autocomplete="list">
+        <ul id="ex-search-list" class="find-list" role="listbox" aria-label="Matching submissions" hidden></ul>
+      </div>
+      <a id="ex-all" class="find-all" href="#view=submission">All submissions</a>
+    </div>
+  </div>
+</header>
+
+<div id="ex-bar" class="bar" role="region" aria-label="Feature, filters and measure"></div>
+<div id="ex-cards" class="bar bar-cards" role="region" aria-label="Values of the chosen feature" hidden></div>
+
+<div class="page">
+  <main id="ex-main" tabindex="-1"></main>
+  <footer id="ex-foot" class="foot">Associations among self-selected submissions. Features come in bundles.</footer>
+</div>
+
+<aside id="ex-drawer" class="drawer" role="dialog" hidden></aside>
+<div id="ex-pop" class="pop" role="dialog" hidden></div>
+<div id="ex-tip" class="tip" role="tooltip" hidden></div>
+
+<script src="data/explorer.js"></script>
+<!-- Optional data. The page works without these two files, but a missing file logs a console error. -->
+<script src="data/process_map.js"></script>
+<script src="data/steps.js"></script>
+<script src="js/core.js"></script>
+<script src="js/components.js"></script>
+<script src="js/view_list.js"></script>
+<script src="js/view_submission.js"></script>
+<script src="js/view_about.js"></script>
+<script src="js/view_map.js"></script>
+<script src="js/view_overview.js"></script>
+<script src="js/view_scores.js"></script>
+<script src="js/view_compare.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1095 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 14a</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 14a</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22210379" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1></div>
+<div class="b" id="L3" data-from="3" data-to="10"><span class="n">3</span><p>Fill in every item before the prediction lock; this file ships inside your repo's Zenodo release
+(see the README's <em>Deposit</em> step). This form covers <strong>one entry</strong> (one repo / one Zenodo release,
+<code>primary</code> or <code>secondary-k</code> — see the README's <em>What counts as a submission</em>); if you submit several
+entries, fill one form per entry. Items marked <strong>★</strong>
+must be disclosed <strong>fully publicly</strong> (never escrowed or withheld). Items marked <strong>†</strong> must be at
+minimum escrowed — they may be sealed from the public, but never withheld from the core team. Items
+not applicable to your approach: write <code>N/A</code>. When several models serve different pipeline stages, complete the model
+sections (B) once per model. See the call's <em>Disclosure policy</em> for escrow rules.</p></div>
+<div class="b" id="L12" data-from="12" data-to="12"><span class="n">12</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L13" data-from="13" data-to="18"><span class="n">13</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L19" data-from="19" data-to="25"><span class="n">19</span><ul>
+<li><strong>0.2 Plain-language summary ★</strong> — one paragraph, what the approach does (not how):
+  We do not build synthetic people. We describe the study to a language model: who took part, what
+  they read, which questions they answered, and what number we want. We then show the model <strong>all
+  16 intervention texts at the same time</strong> and ask it for one number for each text — how far that
+  text moved the average answer, in points of the outcome scale. We ask the same question 8 times,
+  with the 16 texts in a new random order each time, and we take the mean. The model never learns
+  which study this is.</li>
+</ul></div>
+<div class="b" id="L26" data-from="26" data-to="30"><span class="n">26</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★</strong> — tier (1/2/3); family (e.g. per-respondent simulation / agent / direct forecast; single model / ensemble / multi-agent; zero-shot / literature-conditioned):
+  <strong>Tier 3.</strong> <strong>Direct effect forecast.</strong> Single model. An ensemble only in the weak sense that the
+  <strong>same</strong> prompt is asked 8 times and averaged; there is no second model, no multi-agent scaffold,
+  and no ensemble of different prompts. Zero-shot: no fine-tuning, no retrieval, no in-context
+  example of any study's results. The model is local open weights on our own hardware.</li>
+</ul></div>
+<div class="b" id="L31" data-from="31" data-to="51"><span class="n">31</span><ul>
+<li><strong>0.4 Pipeline diagram</strong> — ordered steps from raw inputs to submitted file:
+  1. <code>forecast/extract_materials.py</code> — read the 16 intervention texts from the benchmark's own
+     <code>survey/questionnaire.txt</code>, and the 13 outcome definitions from <code>codebook.csv</code>. Write
+     <code>forecast/materials/stimuli/*.txt</code>, <code>outcomes.json</code> and <code>stimuli_index.json</code>. The condition
+     order is checked against <code>scripts/lib/submission_spec.R</code>.
+  2. <code>forecast/megastudy.py</code> — fill the six prompt slots for this study. One cell = one outcome.
+  3. <code>forecast/core.py::render</code> builds one prompt for each of the 13 outcomes. Each prompt holds the
+     six sections and all 16 intervention texts, in a random order.
+  4. <code>forecast/core.py::build_work</code> makes 8 draws for each outcome. Each draw reshuffles the 16 texts
+     and uses a new seed. 13 outcomes x 8 draws = <strong>104 calls</strong>.
+  5. <code>forecast/run_vllm.py</code> runs those 104 prompts on local weights in one vLLM batch, and writes
+     <code>forecast/runs/&lt;run date&gt;_&lt;label&gt;/forecast.jsonl</code> and <code>forecast.meta.json</code>. It ran two times:
+     <strong><code>2026-08-30_B_pop_on_v2</code> with the population block, which is submitted</strong>, and
+     <code>2026-08-30_A_pop_off_v2</code> without it, which is the control.
+  6. <code>forecast/core.py::parse_listwise</code> reads the <code>&lt;position&gt;: &lt;number&gt;</code> lines and maps each position
+     back through the recorded arm order.
+  7. <code>forecast/build_predictions.py --out predictions/team_X_T3_primary_v1.csv</code> takes the mean
+     over the draws, writes <code>condition, outcome, ate</code> in the template's row order, and prints
+     <code>AUDIT.txt</code>. Without <code>--out</code> it writes no prediction file.
+  8. <code>make manifest</code>, then <code>make check</code>.
+  Full detail: <code>docs/METHOD.md</code> sections 3 to 8.</li>
+</ul></div>
+<div class="b" id="L52" data-from="52" data-to="58"><span class="n">52</span><ul>
+<li><strong>0.5 Coverage ★</strong> — number of respondents/cells/estimates; mapping to conditions. Full coverage is required: every submission predicts <strong>all 16 interventions and all 13 outcomes</strong> (partial coverage is not accepted). Confirm here:
+  <strong>Full coverage, confirmed. 16 interventions x 13 outcomes = 208 estimates, each present exactly
+  one time.</strong> No <code>control</code> row: Tier 3 reports effects <strong>against</strong> control, and a <code>control</code> row is a
+  fail (<code>scripts/lib/check_lib.R:452-453</code>). No <code>NA</code> and no empty <code>ate</code>. No respondents: this is a
+  direct forecast, so there is no synthetic sample and no per-respondent record. The condition and
+  outcome strings come from <code>scripts/lib/submission_spec.R</code>; none is typed by hand or written by the
+  model. The full contract is in <code>predictions/SPEC_NOTES.md</code>.</li>
+</ul></div>
+<div class="b" id="L60" data-from="60" data-to="60"><span class="n">60</span><h2>A · Scope of LLM use</h2></div>
+<div class="b" id="L61" data-from="61" data-to="67"><span class="n">61</span><ul>
+<li><strong>A.1 Purpose</strong> — every workflow stage where LLMs are used:
+  <strong>One stage produces submitted values: step 4, the forecast.</strong> Every other step is deterministic
+  Python. No language model reads the codebook, builds a prompt, computes a mean, or writes an
+  output file.
+  Two further models were run <strong>for method selection only</strong>, on public data, and neither contributed
+  any submitted value: <code>qwen/qwen3.8-flash</code> and <code>qwen/qwen3.8-27b</code>, both through OpenRouter. They
+  have their own model sections below. Their role is described in J.1 and their cost in K.3.</li>
+</ul></div>
+<div class="b" id="L68" data-from="68" data-to="72"><span class="n">68</span><ul>
+<li><strong>A.2 Degree of automation ★</strong> — confirm fully automated, no human in the loop at prediction time; note any exception:
+  <strong>Fully automated at prediction time. No exception.</strong> The prompts are built by code from the
+  benchmark materials before any answer exists. No answer is edited, selected, re-asked, or replaced.
+  A draw that fails to parse is dropped, not repaired — see G.2.
+  Human work was limited to writing the code, reading the code, and reading the aggregate reports.</li>
+</ul></div>
+<div class="b" id="L74" data-from="74" data-to="74"><span class="n">74</span><h2>B · Model / system details (once per model)</h2></div>
+<div class="b" id="L76" data-from="76" data-to="76"><span class="n">76</span><h3>B — Model 1: the forecasting model (produces every submitted value)</h3></div>
+<div class="b" id="L77" data-from="77" data-to="83"><span class="n">77</span><ul>
+<li><strong>B.1 Model name(s)</strong> — exact identifiers incl. provider, size, version/timestamp, source link:
+  <code>Qwen/Qwen3.8-27B</code> — 27 billion parameters, dense, instruction-tuned. Local weights from the
+  Hugging Face Hub, &lt;https://huggingface.co/Qwen/Qwen3.8-27B&gt;. Read from the local cache with
+  <code>HF_HUB_OFFLINE=1</code>; no hosted endpoint answers any submitted item.
+  Recorded by the run itself: <code>forecast/runs/2026-08-30_B_pop_on_v2/forecast.meta.json</code>, field
+  <code>model</code>. <strong><code>2026-08-30_B_pop_on_v2</code> is the submitted run.</strong>
+  The same model id is in <code>metadata.json</code>, field <code>models</code>.</li>
+</ul></div>
+<div class="b" id="L84" data-from="84" data-to="102"><span class="n">84</span><ul>
+<li><strong>B.2 Access &amp; context mode</strong> — API/web/local; API name + version; chat vs stateless; exact call dates:
+  Local inference on our own hardware, through the <strong>vLLM offline engine</strong>. No API, no provider, no
+  account, no key. The model's own chat template is applied with <code>enable_thinking=False</code>, so the
+  route is a <strong>single-turn chat message with reasoning off</strong>. Every one of the calls is stateless
+  with respect to every other; the model is given one prompt and keeps no history.
+  <strong>Call-date window of the SUBMITTED run, from
+  <code>forecast/runs/2026-08-31_B_pop_on_t050_uv/forecast.meta.json</code>:
+  <code>2026-08-31T13:41:39.792000+00:00</code> to <code>2026-08-31T13:43:30.644000+00:00</code></strong> — one continuous run of
+  1.8 minutes (<code>wall_clock_s</code> 110.9). No submitted value was generated outside this window.
+  Both values are ISO-8601 UTC and are copied, not rounded and not relabelled.
+  The control variant A ran immediately after, from <code>2026-08-31T13:44:21.855000+00:00</code> to
+  <code>2026-08-31T13:46:08.589000+00:00</code>
+  (<code>forecast/runs/2026-08-31_A_pop_off_t050_uv/forecast.meta.json</code>). <strong>No value from variant A is
+  submitted.</strong> The window that covers both runs is <code>2026-08-31T13:41:39Z</code> to
+  <code>2026-08-31T13:46:08Z</code>.
+  <strong>The SUPERSEDED temperature-0.85 pair ran on 2026-08-30</strong>, from <code>16:48:09Z</code> to <code>16:50:11Z</code>
+  (variant B) and <code>16:51:13Z</code> to <code>16:53:12Z</code> (variant A). <strong>No submitted value comes from either.</strong> The superseded first pass ran earlier the same day, from
+  <code>2026-08-30T16:04:04Z</code> to <code>2026-08-30T16:09:33Z</code>; no submitted value comes from it. Every
+  measurement run reported in <code>docs/EVIDENCE.md</code> ran on 2026-08-29 or 2026-08-30.</li>
+</ul></div>
+<div class="b" id="L103" data-from="103" data-to="114"><span class="n">103</span><ul>
+<li><strong>B.3 Configuration</strong> — temperature, top-p/top-k, max tokens, penalties, stop sequences, seeds, reasoning effort, completions per item:
+  <code>top_p 0.95</code>, no top-k, no penalties, no stop sequence, <code>seed 1</code> with the rule <code>seed + draw index</code>
+  so the 8 draws differ, <code>dtype bfloat16</code>, <code>max_model_len</code> set from the longest prompt plus the
+  reply. <code>max_tokens = 40 x (number of arms) + 128</code> for a listwise call.
+  <strong>Reasoning: OFF.</strong> <code>enable_thinking=False</code> in the chat template. With thinking on, 88 per cent of
+  answers never reach a number (measured 2026-08-30).
+  <strong>Completions: 8 draws for each outcome, one completion for each draw.</strong>
+  <strong>Temperature 0.85</strong>, from <code>forecast/runs/2026-08-30_B_pop_on_v2/forecast.meta.json</code>. Temperature
+  is a measured null on both public studies (0 of 46 paired tests significant, <code>docs/EVIDENCE.md</code>
+  section 5b), so this value was <strong>not</strong> selected on performance. It is the middle of the range that
+  keeps the parse rate high on local weights: the submitted run parsed 99.0 per cent of its arms,
+  and only 1 call of 104 failed. See G.2.</li>
+</ul></div>
+<div class="b" id="L115" data-from="115" data-to="118"><span class="n">115</span><ul>
+<li><strong>B.4 Customization</strong> — fine-tuning, RAG, prompt optimization, tool use, web search, agentic scaffolds (cross-ref H):
+  None. No fine-tuning, no retrieval, no web search, no tool use, no agentic scaffold. The published
+  weights are used as they are. The prompt was designed against <strong>public</strong> studies only — see J.1 —
+  and never against any outcome of the target study.</li>
+</ul></div>
+<div class="b" id="L119" data-from="119" data-to="121"><span class="n">119</span><ul>
+<li><strong>B.5 Persistent memory</strong> — across interactions? what persisted:
+  None. Each call sees one prompt and nothing else. vLLM's prefix cache is a speed optimization over
+  identical token prefixes; it changes no output.</li>
+</ul></div>
+<div class="b" id="L122" data-from="122" data-to="141"><span class="n">122</span><ul>
+<li><strong>B.6 Inference stack</strong> — for local models: serving framework + version, quantization, hardware:
+  vLLM 0.19.1, offline engine (<code>vllm.LLM</code>), torch 2.10.0+cu128, transformers 5.14.1, Python 3.11.
+  <strong>No quantization</strong> — the published BF16 weights. Hardware: one NVIDIA H100 80GB HBM3, driver
+  550.127.08, CUDA 12.4. <code>gpu_memory_utilization 0.90</code>, <code>max_num_seqs 32</code> (the default at
+  <code>forecast/run_vllm.py:168</code>; <code>forecast.meta.json</code> does not record it),
+  <code>enable_prefix_caching=True</code>, <code>additional_config={"gdn_prefill_backend": "triton"}</code>.
+  <strong>Why the Triton backend.</strong> Qwen3.8-27B has Gated Delta Net layers. vLLM by default picks the
+  FlashInfer prefill kernel and JIT-compiles it, which needs <code>nvcc</code>. This machine has no CUDA
+  toolkit, so the engine dies at the first prefill with
+  <code>RuntimeError: Could not find nvcc</code>. The Triton kernel needs no compiler.
+  <strong>The vLLM SERVER route does not work on this machine for the same reason.</strong> That is why the entry
+  uses the offline engine and not an HTTP server.
+  Recorded by the submitted run: <code>max_model_len 16080</code>, <code>gpu_memory_utilization 0.9</code>, longest prompt
+  44,401 characters, mean prompt 43,292.3 characters
+  (<code>forecast/runs/2026-08-30_B_pop_on_v2/forecast.meta.json</code>). The control variant A is 43,737 and
+  42,628.3 characters (<code>forecast/runs/2026-08-30_A_pop_off_v2/forecast.meta.json</code>); variant B is
+  longer because the population block adds about 664 characters.
+  <strong>The version strings are read from the interpreter that ran the job</strong>,
+  <code>/home/jovyan/LLMmegastudy/.venv-vllm/bin/python</code>; <code>forecast.meta.json</code> records the engine but not
+  the package versions, so they are named here and not copied.</li>
+</ul></div>
+<div class="b" id="L142" data-from="142" data-to="153"><span class="n">142</span><ul>
+<li><strong>B.7 Ensembles</strong> — members + exact aggregation rule:
+  <strong>One model. An ensemble of 8 DRAWS of the same prompt, not of different prompts or models.</strong>
+  Each draw reshuffles the 16 intervention texts and uses a new seed. The aggregation rule is the
+  <strong>unweighted arithmetic mean</strong> over the draws that parsed, computed for each (intervention,
+  outcome) pair. No median, no trimming, no weighting, no outlier rule.
+  <strong>Why 8 draws and not 1.</strong> At temperature 0 the model does <strong>not</strong> agree with itself when the same
+  arms are shown in a different order: measured self-agreement r = +0.5723 (local <code>Qwen3.8-27B</code>),
+  +0.6151 (hosted 27b), +0.7320 (hosted flash) — <code>docs/EVIDENCE.md</code> section 7. The ensemble averages
+  that position sensitivity away.
+  <strong>Why not an ensemble of 10 framing sentences.</strong> Measured, and rejected: the ranking of the 10
+  sentences does not repeat between the two public studies (Pearson -0.2698, p = 0.4509; Spearman
+  -0.0909, p = 0.8028) — <code>docs/EVIDENCE.md</code> section 5d.</li>
+</ul></div>
+<div class="b" id="L155" data-from="155" data-to="155"><span class="n">155</span><h3>B — Model 2: <code>qwen/qwen3.8-flash</code> (method selection only, no submitted value)</h3></div>
+<div class="b" id="L156" data-from="156" data-to="162"><span class="n">156</span><ul>
+<li><strong>B.1–B.7</strong> — <code>qwen/qwen3.8-flash</code>, hosted through OpenRouter, <code>/api/v1/chat/completions</code>,
+  <code>reasoning: {enabled: false}</code>, <code>top_p 0.95</code>, <code>seed 1</code> with the rule <code>seed + draw index</code>,
+  temperatures 0.0 / 0.5 / 0.85 / 1.0 / 1.6, 8 draws for each cell (2 at temperature 0.0). Call
+  window <strong>2026-08-29 to 2026-08-30</strong>. It ran the listwise-against-pointwise comparison, the
+  temperature sweep, the demographic-block test, the framing test and the stimulus-provenance test
+  on the two <strong>public</strong> studies. <strong>No value it produced reaches the deposited answers.</strong> Its spend is
+  in K.3.</li>
+</ul></div>
+<div class="b" id="L163" data-from="163" data-to="164"><span class="n">163</span><ul>
+<li><strong>B.2 note</strong> — This model is the best scorer in our grid on Broockman (+0.4400 within-cell at
+  temperature 0.0). <strong>It is not the submission model.</strong> The reasons are in J.1.</li>
+</ul></div>
+<div class="b" id="L166" data-from="166" data-to="166"><span class="n">166</span><h3>B — Model 3: <code>qwen/qwen3.8-27b</code> (method selection only, no submitted value)</h3></div>
+<div class="b" id="L167" data-from="167" data-to="171"><span class="n">167</span><ul>
+<li><strong>B.1–B.7</strong> — <code>qwen/qwen3.8-27b</code>, hosted through OpenRouter, same route and same settings as
+  model 2, same call window. It is the <strong>hosted</strong> counterpart of the submission model. Its purpose
+  was to check that the same weights give the same score through a provider and on our own hardware.
+  They do: three paired tests, differences -0.0082, -0.0499 and +0.0252, p = 0.7949, 0.2429 and
+  0.6643 (<code>docs/EVIDENCE.md</code> section 5a). <strong>No value it produced reaches the deposited answers.</strong></li>
+</ul></div>
+<div class="b" id="L173" data-from="173" data-to="173"><span class="n">173</span><h3>B — Models 4 to 7: the extended model comparison (no submitted value)</h3></div>
+<div class="b" id="L174" data-from="174" data-to="185"><span class="n">174</span><ul>
+<li><strong>B.1–B.7</strong> — Four more models were scored on the public archives on 2026-08-31, at the same
+  settings as the entry's own runs (listwise, temperature 0.5, top_p 0.95, 8 draws, seed 1 and
+  seed 2, reasoning off unless stated):</li>
+<li><code>google/gemma-4-26B-A4B-it</code> — local weights, vLLM offline engine, <code>HF_HUB_OFFLINE=1</code>. No cost.</li>
+<li><code>google/gemma-4-E4B-it</code> — local weights, same engine. No cost.</li>
+<li><code>deepseek/deepseek-v4-flash</code> — hosted through OpenRouter, <code>/api/v1/chat/completions</code>.</li>
+<li><code>z-ai/glm-5.3-flash</code> — hosted through OpenRouter, same route.
+  A 12-run arm turned the models' reasoning ON (<code>Qwen3.8-27B</code> at <code>reasoning_effort = xhigh</code>, the
+  Gemma models with <code>enable_thinking = true</code>). <strong>No value from any of these models, or from the
+  reasoning arm, reaches the deposited answers.</strong> Every run is in
+  <code>raw_data_deposit/method_search/</code>; the scores are in <code>docs/EVIDENCE.md</code> section 14; the spend is
+  in K.3.</li>
+</ul></div>
+<div class="b" id="L186" data-from="186" data-to="190"><span class="n">186</span><ul>
+<li><strong>B.2 note</strong> — On the two archives that carry published baselines, the submission model
+  <code>Qwen/Qwen3.8-27B</code> beats published gpt-4 and the human expert forecasters (Broockman +0.4641
+  against +0.2329 and +0.1486; Doell +0.5572 against +0.4374 and +0.4960) and wins two of the three
+  archives outright. <strong>It is confirmed as the submission model by this comparison, not displaced by
+  it.</strong></li>
+</ul></div>
+<div class="b" id="L192" data-from="192" data-to="192"><span class="n">192</span><h3>B — Models 8 and later: the earlier open-weight comparison (no submitted value)</h3></div>
+<div class="b" id="L193" data-from="193" data-to="197"><span class="n">193</span><ul>
+<li><strong>B.1–B.7</strong> — Eight open-weight models were scored earlier in the project, on the Ashokkumar
+  secondary archive, to choose a model for <code>team_X</code>'s <strong>Tier 1</strong> entry. That comparison is
+  described in the Tier 1 registration form and is <strong>not</strong> part of this entry's selection. It is
+  named here only because it is the reason <code>Qwen/Qwen3.8-27B</code> was already on this machine. <strong>None of
+  those models produced any value in this entry.</strong></li>
+</ul></div>
+<div class="b" id="L199" data-from="199" data-to="199"><span class="n">199</span><h2>C · Prompts</h2></div>
+<div class="b" id="L200" data-from="200" data-to="213"><span class="n">200</span><ul>
+<li><strong>C.1 Exact prompts</strong> — verbatim text or link to deposited file; were they iteratively refined? pre-specified vs in response to outputs:
+  The prompt is built by <code>structured_forecast.py::render</code> from six slots: <code>TASK</code>, <code>STUDY</code>, <code>OUTCOME</code>,
+  <code>ESTIMAND</code>, <code>ARMS</code>, <code>ASK</code>. A fully rendered example is in <code>docs/METHOD.md</code>
+  section 3.1, and the builder prints every prompt with <code>--print-prompts</code>, which sends nothing.
+  <strong>Refinement, stated honestly.</strong> The prompt WAS refined, twice, and both changes are recorded with
+  their dates:
+  1. <strong>2026-08-29, before any configuration was scored.</strong> The <code>Study description:</code> block, which named
+     the study and its authors, was <strong>removed</strong>, and <code>Answer with a single number and nothing else.</code>
+     was added. Measured on 60 calls: the parse rate rose from 48.3 per cent to 91.7 per cent, and
+     the model stopped answering by recall. This change is written into
+     the method-search preregistration, section 7b <strong>before</strong> the first score.
+  2. <strong>2026-08-30.</strong> A sign-convention bug was fixed. See G.2 and <code>docs/EVIDENCE.md</code> section 6.
+  <strong>Neither change was made in response to a score on the target study</strong>, whose outcomes we have
+  never seen. Both were made against public data.</li>
+</ul></div>
+<div class="b" id="L214" data-from="214" data-to="217"><span class="n">214</span><ul>
+<li><strong>C.2 System-wide instructions</strong>:
+  <strong>None.</strong> There is no system prompt. The whole context is the user message shown in
+  <code>docs/METHOD.md</code> section 3.1, wrapped in the model's own chat template. The model is not told to
+  be helpful, not told it is a language model, and not told anything about the benchmark.</li>
+</ul></div>
+<div class="b" id="L218" data-from="218" data-to="246"><span class="n">218</span><ul>
+<li><strong>C.3 Prompt-design rationale</strong> — brief rationale for the prompt design: why prompts were structured as they were, and the reasoning behind major design choices (recommended, not required):
+  <em>Six sections, in the published order.</em> All 504,840 prompts deposited by Ashokkumar et al. (2026)
+  put the instruction first, the context next, the stimulus late and the answer cue last. We copy
+  that order. Ruan et al. (2025) is the one adjacent controlled test of prompt structure on an ATE
+  estimate, and it found no effect, so there was no reason to depart from it.
+  <em>All arms in one call (listwise).</em> Tier 3 is scored on how the predicted effects rank against each
+  other. A call that sees one text cannot know the next text is stronger. Measured: listwise beat
+  pointwise in all six paired tests, on both studies and all three models (<code>docs/EVIDENCE.md</code>
+  section 1). One of the six reached p &lt; 0.05.
+  <em>The estimand is stated twice, in plain words and in statistical words.</em> The quantity is named as
+  the OLS coefficient of the condition with the control group as the reference level, which is what
+  the archive holds and what the benchmark asks for.
+  <em>No magnitude anchor.</em> No paper on disk tests a stated range for effect-size forecasting, and an
+  anchor can only pull every answer toward one value, which compresses the spread a Pearson
+  correlation needs.
+  <em>A population block, kept although it is a measured null.</em> The <code>STUDY</code> slot of the submitted
+  prompt carries the benchmark's own recruitment-quota table, projected to N = 18,000
+  (<code>forecast/materials/quotas_18000.csv</code>). It was tested four times, and it never moved the score:
+  on the OLD pointwise prompt +0.0592 (p = 0.5151), -0.1235 (p = 0.6395) and -0.1678 (p = 0.1440);
+  on the NEW structured listwise template that this entry uses, -0.0029 (p = 0.8671) on Broockman
+  and +0.0024 (p = 0.3910) on Voelkel. <strong>None is significant.</strong> The block is in the submitted prompt
+  for consistency with <code>team_X</code>'s Tier 1 entry, which describes the same population from the same
+  source file, and not because it improves the forecast. The control run without the block is
+  deposited, and the two agree at Pearson r = +0.9873 over the 208 cells. See <code>docs/EVIDENCE.md</code>
+  section 5c.
+  <em>No chain of thought.</em> No paper on disk measures it on direct effect-size forecasting, the three
+  adjacent results are flat or down, and with thinking on the local model's parse rate collapses.
+  <em>The prompt never names the study.</em> See I.4 and <code>docs/METHOD.md</code> section 7.
+  The full review behind these choices is our own prompt literature review.</li>
+</ul></div>
+<div class="b" id="L248" data-from="248" data-to="248"><span class="n">248</span><h2>D · Persona / profile construction (Tiers 1–2)</h2></div>
+<div class="b" id="L249" data-from="249" data-to="257"><span class="n">249</span><ul>
+<li><strong>D.1 Profile source</strong> — source of demographic profiles you constructed: a public survey (e.g. GSS / ANES / Census), other survey, fully synthetic, or none. The benchmark ships no participant pool; report how you built yours, incl. condition assignments:
+  <strong>None. N/A for this entry.</strong> No profile, no persona, no synthetic respondent, and no condition
+  assignment exists. This is a direct forecast of the effect, not a simulation of people.
+  The prompt does hold <strong>one aggregate description of the population</strong>: the benchmark's own
+  recruitment-quota table, projected to N = 18,000, in the <code>STUDY</code> slot. That is a description of a
+  sample, not a set of profiles. No number in it is drawn, sampled or assigned to anybody. Its
+  source is <code>forecast/materials/quotas_18000.csv</code>, copied from the benchmark preregistration's
+  quota table (<code>forecast/PROVENANCE.json</code>). It is a measured null — see C.3 and
+  <code>docs/EVIDENCE.md</code> section 5c.</li>
+</ul></div>
+<div class="b" id="L258" data-from="258" data-to="259"><span class="n">258</span><ul>
+<li><strong>D.2 Profile verbalization</strong> — which variables, rendered how (template vs generated narrative; if generated: model + prompt):
+  N/A. No profile is rendered.</li>
+</ul></div>
+<div class="b" id="L260" data-from="260" data-to="261"><span class="n">260</span><ul>
+<li><strong>D.3 Assignment &amp; weighting</strong> — number of personas, assignment to conditions (your responsibility, all 17 conditions), reuse, weighting/matching:
+  N/A. No persona, no assignment, no weighting.</li>
+</ul></div>
+<div class="b" id="L263" data-from="263" data-to="263"><span class="n">263</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L264" data-from="264" data-to="290"><span class="n">264</span><ul>
+<li><strong>E.1 Stimulus presentation</strong> — verbatim vs paraphrase; how state-contingent content is handled:
+  <strong>Verbatim.</strong> The 16 intervention texts are read from the benchmark's own <code>survey/</code> directory and
+  placed in the prompt unmodified. <strong>We measured why this matters.</strong> On Voelkel, sending a one-line
+  paraphrase of each treatment scored +0.2720 and sending the real OSF text scored +0.3101
+  (difference +0.0381, t = +0.47, p = 0.6735, n = 4 — not significant, but the paraphrase run could
+  not produce a single negative prediction across all 40 arms, and the real-text run could). See
+  <code>docs/EVIDENCE.md</code> section 9.
+  <strong>State-contingent content.</strong> <code>Extreme weather predictions</code> is the only state-adaptive arm of the
+  16. The benchmark's file for it is a kit for the survey programmer, not one message: its own first
+  line says that each participant sees only ONE version, and says not to feed the whole block
+  verbatim. The raw block is 11,435 characters and holds authoring scaffolding, a list of 51 states,
+  the state-to-case map, all four case texts, and a reference list marked
+  "[not displayed to participants]".
+  <strong>The first pass sent the whole block, and that was a measurement error.</strong> The 16 arm texts then
+  came to 47,032 characters, and this one arm was 24.5 per cent of them. Most of it was instruction
+  to the programmer that no participant ever read.
+  <strong>We now send what one participant read.</strong> A direct forecast has no respondent and therefore no
+  state, so <code>forecast/extract_materials.py::reduce_state_adaptive</code> renders the <strong>modal</strong>
+  participant: one intro paragraph, then <strong>Case 1</strong>, the flood text, which covers 27 states and the
+  District of Columbia — the largest share of the sample. One added line says the message was
+  tailored to the reader's home state, and that other readers got a wildfire text or a
+  cold-and-snow text. The extracted stimulus file
+  <code>forecast/materials/stimuli/extreme_weather_predictions.txt</code> is now <strong>2,213 bytes, 9 lines</strong>, or
+  5.9 per cent of the 37,722 characters of arm text. The reduction is documented in the comment
+  block above <code>reduce_state_adaptive</code>, and in <code>docs/METHOD.md</code> section 3.4. <strong>Both variants were run
+  again after the reduction</strong>; every submitted value comes from a run after it. The 15 other arms
+  are sent verbatim and unmodified.</li>
+</ul></div>
+<div class="b" id="L291" data-from="291" data-to="310"><span class="n">291</span><ul>
+<li><strong>E.2 Survey walk-through</strong> — one item/call vs blocks vs whole survey; context carry-over; item/option ordering &amp; randomization; scale display; attention/comprehension handling:
+  <strong>One call for each OUTCOME, holding all 16 interventions.</strong> 13 calls make one full draw; 8 draws
+  make 104 calls. There is no respondent walking through a survey, so there is no context
+  carry-over: each call is stateless.
+  <strong>The <code>OUTCOME</code> section prints every item of that outcome verbatim, with its scale and BOTH
+  anchor labels</strong>, re-pointed so a higher number always means more of the thing the outcome names.
+  For a composite outcome it prints all of its items and says that the outcome is their mean.
+  <strong>The <code>ESTIMAND</code> section states the study's own preregistered analysis</strong>, not a generic one: an
+  OLS fit of the post-treatment outcome on condition dummies with control as the omitted reference
+  and gender, age and race as covariates, heteroskedasticity-robust standard errors, and a
+  Benjamini-Hochberg false-discovery-rate correction <strong>inside</strong> each outcome. <code>newsletter_signup</code> is
+  described instead as a logistic regression reported as the average difference in predicted
+  probability. <strong>The <code>ASK</code> section names the units of THAT outcome</strong>, so <code>donation_ams</code> is asked in
+  dollars on a 0-10 scale and <code>newsletter_signup</code> in a change of a 0-1 rate, not in "points of the
+  0-100 scale".
+  <strong>Randomization.</strong> The 16 interventions are shown in a <strong>new random order in every draw</strong>, drawn
+  from <code>random.Random(seed)</code>. The order is written into every record as <code>arm_order</code>, so position
+  bias can be measured afterwards rather than assumed. Item order inside an outcome is codebook
+  order and is not randomised.
+  <strong>Attention and comprehension items are not forecast.</strong> The benchmark does not score them.</li>
+</ul></div>
+<div class="b" id="L311" data-from="311" data-to="314"><span class="n">311</span><ul>
+<li><strong>E.3 Response elicitation</strong> — free text / constrained choice / structured output / token log-probabilities (if logprobs: normalization &amp; mapping):
+  <strong>Free text, then a strict parse.</strong> The model is asked to write exactly n lines of the form
+  <code>&lt;position&gt;: &lt;number&gt;</code> and nothing else. No JSON mode, no grammar, no constrained decoding, and
+  <strong>no log-probabilities</strong>. The parser is described in G.2.</li>
+</ul></div>
+<div class="b" id="L316" data-from="316" data-to="316"><span class="n">316</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L317" data-from="317" data-to="326"><span class="n">317</span><ul>
+<li><strong>F.1 Runs &amp; seeds</strong> — runs per respondent/item/estimate; seeds; reproducibility under identical settings:
+  <strong>8 draws for each of the 13 outcomes.</strong> Base seed <code>1</code>; the seed sent to the engine is
+  <code>1 + draw index</code>, so the 8 draws are genuinely different. The arm order of each draw comes from
+  <code>random.Random(1)</code>, so the 8 orders rebuild byte for byte.
+  <strong>Reproducibility.</strong> Every prompt rebuilds exactly from the deposited inputs. The generations
+  themselves are sampled, so an identical rerun on identical hardware reproduces them only up to the
+  engine's own batching non-determinism. All raw generations are deposited (K.2), so no result
+  depends on a rerun.
+  Confirmed by the submitted run: <code>samples 8</code>, <code>seed 1</code>, <code>seed_rule "seed + sample index"</code>,
+  <code>framings 1</code>, <code>calls 104</code> (<code>forecast/runs/2026-08-30_B_pop_on_v2/forecast.meta.json</code>).</li>
+</ul></div>
+<div class="b" id="L327" data-from="327" data-to="332"><span class="n">327</span><ul>
+<li><strong>F.2 Aggregation rule</strong> — how multiple generations become submitted values (mean/median/mode/first/sampled/…):
+  <strong>The unweighted arithmetic mean over the draws that parsed</strong>, computed for each (intervention,
+  outcome) pair, by <code>structured_forecast.py::write_predictions</code>. No median, no trimming, no
+  weighting, no outlier removal. A draw that did not parse for an arm is not counted and is not
+  replaced, so different arms may rest on different numbers of draws. The realised count for every
+  arm is recoverable from the deposited <code>forecast.jsonl</code>.</li>
+</ul></div>
+<div class="b" id="L334" data-from="334" data-to="334"><span class="n">334</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L335" data-from="335" data-to="341"><span class="n">335</span><ul>
+<li><strong>G.1 Human validation</strong> — any human review of outputs (often N/A):
+  <strong>No human read, reviewed, edited or selected any forecast value.</strong> Human review was limited to
+  the code and to the aggregate reports.
+  One exception is worth naming, because it changed the method and not a value: a human read the
+  model's <strong>thinking trace</strong> on a public study and found the sign-convention bug described in G.2.
+  No output value was altered by that reading; the code was fixed and every affected run was
+  re-generated from the start.</li>
+</ul></div>
+<div class="b" id="L342" data-from="342" data-to="391"><span class="n">342</span><ul>
+<li><strong>G.2 Post-processing</strong> — parsing rules; handling of refusals/malformed/missing/out-of-range; exclusions; for approaches that generate individual responses, the resulting effective N per condition (descriptive disclosure, not a scoring input):
+  <strong>Parsing.</strong> <code>structured_forecast.py::parse_listwise</code> reads <code>&lt;position&gt;: &lt;number&gt;</code> lines. It
+  accepts <code>:</code>, <code>)</code>, <code>]</code> and <code>.</code> as separators, accepts <code>,</code> as a decimal separator, tolerates up to
+  12 leading letters (<code>Message 3: -1.2</code>), tolerates a missing line, an extra line, and a position
+  outside the range. On a repeated position the <strong>first</strong> answer wins. It never assumes the model
+  kept the order asked: the position in the reply is mapped back through the recorded <code>arm_order</code>.
+  <strong>Out of range.</strong> A value outside <code>[-100, +100]</code> is dropped.
+  <strong>Fallback.</strong> If no labelled line is found and the reply holds exactly n bare in-range numbers,
+  they are mapped in the order they appear and the record is stamped
+  <code>parse_mode = "bare numbers, in order"</code>, so the fallback can be removed from any analysis.
+  <strong>Nothing is repaired, imputed, re-asked or interpolated.</strong> No arm is excluded from the submission:
+  full coverage is mandatory, and the mean over the surviving draws is submitted.
+  <strong>Effective N: not applicable.</strong> This entry generates no individual responses. The analogous
+  figure is the number of parsed draws behind each of the 208 values.
+  <strong>The sign convention, and the bug that was found in it.</strong> The prompt is always written with
+  <code>100 = the named high end of the scale</code>, and the number is flipped afterwards where the archive's
+  truth points the other way (<code>structured_forecast.py:1185</code>, the same operation as
+  <code>codeocean/extracted/code/load_archive1_results.R:104</code>). An earlier prompt did <strong>not</strong> flip, and
+  half of the Broockman cells were scored with the sign reversed. Fixing it moved the score from
+  <strong>-0.1355 to +0.1215</strong> (difference +0.2570, t = +2.03, p = 0.0494). The bug never touched a
+  submitted value: it was found and fixed on public data, on 2026-08-30, before this entry was
+  generated. Full account: <code>docs/EVIDENCE.md</code> section 6.
+  <strong>Measured on the submitted run: 1,648 of 1,664 arms parsed. Parse rate 99.0 per cent.</strong>
+  <strong>Exactly one call of the 104 failed</strong>: the <code>donation_ams</code> outcome, draw 4. The model answered
+  with prose reasoning and never wrote the 16 required lines, so no labelled line was found and the
+  whole call was dropped. The record is in
+  <code>forecast/runs/2026-08-30_B_pop_on_v2/forecast.jsonl</code> with <code>parse_mode: unparsed</code>, <code>n_parsed 0</code>,
+  and the first 400 characters of the raw reply. <strong>That one failure is the whole of the 16 missing
+  arm-answers.</strong> The 16 <code>donation_ams</code> cells therefore rest on <strong>7</strong> draws and the other 192 cells
+  rest on <strong>8</strong> — minimum 7, maximum 8, mean 7.92
+  (<code>forecast/runs/2026-08-30_B_pop_on_v2/forecast.meta.json</code> and
+  <code>forecast/runs/2026-08-30_B_pop_on_v2/AUDIT.txt</code>). The control variant A lost two calls the same
+  way, <code>donation_ams</code> and <code>newsletter_signup</code>, both draw 4: 1,632 of 1,664 arms, 98.1 per cent, mean
+  7.85 draws. No cell was filled, no cell was dropped, and no draw was re-asked.
+  <strong>The direction rule for this study.</strong> Every prompt is written on the same scale the submission
+  uses, so <code>scale_flip</code> is <code>False</code> for all 13 outcomes and no number is turned. The flag is still
+  computed and written into every record, so the claim is auditable and not merely asserted.
+  <code>funding_perceptions</code> is the case that needs care: the submission defines it as <code>100 - funding_5</code>,
+  so the prompt prints that item <strong>with its anchors already swapped</strong>, and a positive effect means
+  more support for climate research funding.
+  <strong>The audit <code>make check</code> cannot make.</strong> <code>forecast/build_predictions.py</code> prints three checks that
+  the organizers' validator does not: the units of <code>newsletter_signup</code> (largest |ate| 0.0288, a
+  plausible proportion), the units of <code>donation_ams</code> (largest |ate| 0.400 dollars on a 0-10 scale),
+  and the sign agreement between <code>trust_post</code> and <code>distrust_post</code> (15 of 16 texts disagree in sign,
+  as a trust-building text should; <code>Social justice</code> is the one that does not, unchanged from the
+  first pass). Source: <code>forecast/runs/2026-08-30_B_pop_on_v2/AUDIT.txt</code>.
+  <strong>The submitted values, from <code>predictions/team_X_T3_primary_v1.csv</code>:</strong> 208 rows, no missing
+  value, <code>ate</code> from <strong>-5.100 to +4.975</strong>, mean <strong>+1.289</strong>. 27 of the 208 values are negative, 25 of
+  them among the 176 slider values. <code>newsletter_signup</code> runs from -0.0029 to +0.0288, a change of a
+  0-1 proportion. <code>donation_ams</code> runs from -0.0640 to +0.4000 dollars.</li>
+</ul></div>
+<div class="b" id="L392" data-from="392" data-to="401"><span class="n">392</span><ul>
+<li><strong>G.3 Calibration corrections</strong> — any post-hoc scaling/shifting/debiasing and exactly what data it was fit on (cross-ref H/I):
+  <strong>None.</strong> No scaling, no shifting, no debiasing, no clamping, no rounding beyond the decimal
+  precision of the CSV, and no reweighting. The submitted <code>ate</code> values are the means of parsed model
+  generations.
+  A calibration shrink <strong>was preregistered</strong> (the method-search preregistration, section 8:
+  an OLS fit on three donor studies with Broockman excluded, validated leave-one-study-out). <strong>It
+  was never fitted and it is not applied.</strong> It is a monotone linear map, so it could not have
+  changed a Pearson correlation or any ranking in any case; it would change only the calibration
+  slope and the RMSE. No human outcome data, from this study or any other, was used to adjust any
+  submitted value.</li>
+</ul></div>
+<div class="b" id="L403" data-from="403" data-to="403"><span class="n">403</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L404" data-from="404" data-to="405"><span class="n">404</span><ul>
+<li><strong>H.1 Fine-tuning data</strong> — exact corpus (hashes/DOIs), hyperparameters, checkpoints:
+  N/A — no fine-tuning. The published weights are used as they are.</li>
+</ul></div>
+<div class="b" id="L406" data-from="406" data-to="416"><span class="n">406</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora</strong> — exact document set in context / indexed, archived in the deposit:
+  <strong>No retrieval and no index.</strong> The entire context of every call is the prompt described in C.1,
+  built from two sources, both of which are benchmark materials shipped in this repository:
+  1. <code>survey/</code> — the 16 intervention texts, verbatim.
+  2. <code>codebook.csv</code> and <code>scripts/lib/submission_spec.R</code> — the 13 outcomes, their items, their
+     scales and their anchor labels.
+  3. <code>forecast/materials/quotas_18000.csv</code> — the benchmark preregistration's recruitment-quota
+     table, projected to N = 18,000. It is a <strong>design</strong> document: it says who was to be recruited,
+     and it holds no outcome of any kind.
+  Nothing else is ever placed in context. No paper, no prior result, no effect size, and no example
+  of any study's outcome.</li>
+</ul></div>
+<div class="b" id="L418" data-from="418" data-to="418"><span class="n">418</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L419" data-from="419" data-to="429"><span class="n">419</span><ul>
+<li><strong>I.1 Competing interests ★</strong> — funding, in-kind compute/model access, relationships with LLM-interested entities:
+  <strong><code>PENDING (team declaration)</code>. This item is NOT filled in.</strong> It needs a person, not a run, and
+  <strong>only the members named in 0.1 can complete and sign it.</strong> It must be done before the prediction
+  lock on 2026-08-31.
+  Facts known to the pipeline: the submission model is open weights, downloaded publicly and run on
+  the team's own hardware; no compute, credits or model access were granted by any model provider
+  for this benchmark; the hosted models used for method selection were paid for out of pocket
+  through OpenRouter, at the measured cost in K.3. Institutional affiliations are the Joint Research
+  Centre of the European Commission and the University of Konstanz. Any funding source and any
+  relationship with an entity with an interest in language-model performance must be listed here by
+  the team.</li>
+</ul></div>
+<div class="b" id="L430" data-from="430" data-to="444"><span class="n">430</span><ul>
+<li><strong>I.2 External human data †</strong> — all external human datasets that informed the approach anywhere (training/fine-tuning/retrieval/ICL/calibration):
+  <strong>Two. Neither contains any outcome of the target study, and neither is ever placed in context.</strong>
+  1. <strong>Broockman et al., 42 cells, 172 arms, 61,869 people.</strong> Our <strong>development set</strong>. It was used to
+     compare listwise against pointwise, to sweep temperature, to test the demographic block, and to
+     test the framing ensemble. Read from the Ashokkumar et al. (2026) Code Ocean capsule 9843791,
+     via the published megastudy archive.
+  2. <strong>Voelkel et al. (2025), 4 cells, 40 arms, 13,821 public individual responses.</strong> Our
+     <strong>confirmation set</strong>. Treatment texts from the study's own OSF materials, doi
+     <code>10.17605/OSF.IO/2MCF8</code>. It is a different study, on climate attitudes, with no measure of
+     trust in climate scientists.
+  A third artifact informed the <strong>method</strong> but is not human data: the Ashokkumar capsule's own R
+  code, which fixes the sign convention we follow (<code>load_archive1_results.R:104</code>) and supplies the
+  published gpt-4 and human-expert reference correlations we compare against.
+  <strong>No outcome data from the target study, or from any pilot of it, informed any part of this
+  entry.</strong></li>
+</ul></div>
+<div class="b" id="L445" data-from="445" data-to="457"><span class="n">445</span><ul>
+<li><strong>I.3 Blinding attestation ★</strong> — <strong>mandatory.</strong> Signed attestation that no team member accessed, solicited, or was shown any human outcome data from this study, including pilots, before the prediction lock:
+  <strong><code>PENDING (team signature)</code>. This attestation is NOT signed.</strong> It needs a person, not a run.
+  <strong>The members named in 0.1 must sign it, with a date</strong>, before the prediction lock on 2026-08-31.
+  Nobody signed it on the team's behalf.
+  Prepared text, to be signed: <em>"We attest that no member of team_X accessed, solicited, or was
+  shown any human outcome data from the target megastudy, including any pilot of it, at any time
+  before the prediction lock."</em>
+  Supporting facts for the signatories: we have never sought, accepted, or looked at any human
+  outcome data from the target study; the pipeline reads only the files listed in H.2, all of which
+  are benchmark materials that contain no outcome data; the population block in the prompt is the
+  benchmark's own <strong>recruitment target</strong> table, which is a design document and holds no outcome; the
+  submission model is local, so no network request of any kind is made during generation; and
+  <code>blinding_attestation</code> in <code>metadata.json</code> is <code>true</code>.</li>
+</ul></div>
+<div class="b" id="L458" data-from="458" data-to="479"><span class="n">458</span><ul>
+<li><strong>I.4 Contamination note †</strong> — training cutoff of every model vs public release dates of this project's materials; note any known exposure:
+  <code>Qwen/Qwen3.8-27B</code> publishes no exact training cutoff at the precision this item asks for. The
+  same is true of the two hosted models used for selection.
+  <strong>The exposure risk we can name.</strong> The benchmark's own materials — the call for participation, the
+  preregistration and the survey instrument — are public web pages, so a model with a later cutoff
+  may have seen the <strong>design</strong>, including the 16 intervention texts and the outcome items. That is
+  not an advantage on the outcomes, which do not exist publicly: the parent megastudy's results are
+  unpublished and the human data is sealed. The stimulus texts adapt previously published material,
+  so the model may have seen the source articles.
+  <strong>A measured contamination event on a PUBLIC study, and what we did about it.</strong> The first version
+  of our prompt held a <code>Study description:</code> block naming the study and its authors. The model
+  answered it by recall: it wrote <em>"this is a reference to the study by Broockman and Kalla
+  (2016)"</em> (measured 2026-08-29). <strong>The block was removed before any configuration was scored</strong>, and
+  the removal is recorded in the method-search preregistration, section 7b, with its date.
+  The submitted prompt therefore <strong>never names the target study, its authors, or the benchmark</strong>.
+  This is a guard, and it is also a selection safeguard: a method tuned on recall of a published
+  result cannot transfer to an unpublished study, so keeping the block would have let us select a
+  skill that does not exist on the target.
+  <strong>What we did NOT do.</strong> <code>structured_forecast.py</code> has a <code>--contamination-check</code> mode with two
+  probes — author identification and free recall. <strong>It was never run.</strong> No <code>CONTAMINATION.txt</code> exists
+  in any run directory. We report the qualitative recall event above and rely on the removal of the
+  naming block; we did not quantify recall rates.</li>
+</ul></div>
+<div class="b" id="L480" data-from="480" data-to="480"><span class="n">480</span><ul>
+<li><strong>I.5</strong> — not an item of this form.</li>
+</ul></div>
+<div class="b" id="L482" data-from="482" data-to="482"><span class="n">482</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L483" data-from="483" data-to="487"><span class="n">483</span><ul>
+<li><strong>J.1 Design-space search †</strong> — how the final pipeline was chosen: how many configurations tried, internal validation criterion, what data it ran against:<blockquote>
+<p><strong>EVERY RESULT IN THIS ITEM IS EXPLORATORY.</strong> Our own preregistration was breached in four
+ways, so the confirmatory comparison it defined is void by its own terms. <strong>Read the
+declaration in J.2 first.</strong> The measurements are real and reproducible; the inference is not
+confirmatory.</p>
+</blockquote>
+</li>
+</ul></div>
+<div class="b" id="L489" data-from="489" data-to="500"><span class="n">489</span><p><strong>The rules were fixed in writing before the first score</strong>, in
+  our own preregistration of the method search, dated 2026-08-29. <strong>They were then broken. See J.2.</strong> That file names the development set
+  (<code>broockman</code>), the confirmation set (<code>voelkel2025</code>), the primary endpoint (mean within-cell
+  <code>r_raw</code> over the 42 Broockman cells), the test (a paired comparison over the same 42 cells), and
+  the improvement threshold. It also states that the target megastudy is never used for selection.
+  <strong>How many configurations were scored: 34 runs, 32 of them in the indexed grid.</strong> Every one is
+  listed, winners and losers together, in <code>docs/EVIDENCE.md</code> section 11 and in
+  <code>raw_data_deposit/method_search/INDEX.csv</code>; the two population-block runs are in
+  <code>raw_data_deposit/method_search/runs/openrouter_qwen/</code> and are reported in <code>docs/EVIDENCE.md</code> section 5c.
+  <strong>The preregistration allowed six on Broockman. We scored 17 on Broockman. See J.2.</strong> The grid is
+  3 models x 2 modes x up to 5 temperatures x 2 public studies. A further 9 runs of the earlier
+  pointwise-with-personas forecaster are reported in <code>docs/EVIDENCE.md</code> sections 5c, 5d, 6 and 9.</p></div>
+<div class="b" id="L502" data-from="502" data-to="514"><span class="n">502</span><p><strong>UPDATE 2026-08-31 — the count is now 74 scored configurations, not 34.</strong> After the runs above,
+  the search was extended: four more models, a third public archive (<code>doell</code>), a second seed for
+  every local run, and a 12-run arm with the models' reasoning turned on. <strong>Every run of the whole
+  search is now deposited</strong>, winners and losers together, in
+  <code>raw_data_deposit/method_search/</code> — <strong>80 run folders, 74 scored
+  configurations and 6 smoke tests</strong>, with an <code>INDEX.csv</code> and a sha256 for every file, 1.68 MB
+  gzipped. The totals are 7 models, 3 public archives (broockman 34 runs, voelkel2025 34, doell 6),
+  2 modes (listwise 68, pointwise 6) and 2 reasoning settings (off 62, on 12). <strong>No value from any
+  of them reaches the submitted predictions.</strong> The extension does not change the entry: it scores
+  the same pipeline on more data. <strong>It does make the exploratory warning of J.2 stronger, not
+  weaker</strong> — more configurations were seen before this form was written, so the true false-positive
+  rate of any p value in this item is higher again. The results are in <code>docs/EVIDENCE.md</code> section
+  14. The added spend is in K.3.</p></div>
+<div class="b" id="L516" data-from="516" data-to="522"><span class="n">516</span><p><strong>UPDATE 2026-08-31 — the search was re-scored with the BENCHMARK's own Tier 3 metrics.</strong> Every
+  result above uses the within-cell correlation of Ashokkumar et al. The benchmark does not compute
+  that. It pools every intervention x outcome pair and computes ATE recovery (directional
+  agreement, Spearman rho, Pearson r, noise-corrected r) and the calibration regression (alpha,
+  beta). <code>docs/EVIDENCE.md</code> section 14 recomputes the search with the BENCHMARK preregistration's own
+  formulas. <strong>The conclusions of this item survive the change of metric.</strong> This closes the open
+  question of <code>docs/EVIDENCE.md</code> section 8.</p></div>
+<div class="b" id="L524" data-from="524" data-to="585"><span class="n">524</span><p><strong>What the search found — the factors that DID matter:</strong>
+  - <strong>Listwise beats pointwise. THIS IS THE ONE FINDING THAT HELD EVERYWHERE.</strong> Six paired tests on
+    the within-cell metric, all the same sign; one at p = 0.0369. Re-scored on the benchmark's own
+    pooled Pearson r, <strong>listwise wins 6 of 6 comparisons</strong> — 3 models x 2 archives, no exception —
+    by a mean of <strong>+0.113 on Broockman and +0.071 on Voelkel</strong>. On Broockman it wins EVERY Tier 3
+    metric for all three models. Two honest limits: on Voelkel pointwise has the better RMSE in all
+    three comparisons and the better Spearman rho in two of three, so listwise improves the LINEAR
+    agreement and not the ORDERING. <code>docs/EVIDENCE.md</code> section 14.1.
+    <strong>This is why the entry is listwise.</strong> It is the only factor of the search whose direction was
+    the same for every model and every archive tested. A model ranking was not: <code>Gemma4-26B</code> is
+    first on Voelkel and next to last on Doell.
+  - <strong>The direct forecast beats our own per-respondent simulation</strong> on the same 42 cells:
+    +0.4091 against +0.1917, paired t = +2.82, <strong>p = 0.0073</strong>, better in 30 of 42 cells. This is the
+    only comparison in the project that reached p &lt; 0.05.
+    <strong>EXPLORATORY.</strong> This result was selected after seeing 34 runs. <strong>Its true false-positive rate
+    is higher than 0.0073.</strong> It is not a confirmatory result and must not be read as one. The
+    preregistered test was a paired bootstrap with a 0.14 minimum difference, and it was never run
+    (J.2, breach 3).
+  - <strong>Sending the real stimulus text beats sending a paraphrase</strong> (+0.3101 against +0.2720, not
+    significant with 4 cells, but the paraphrase run could not produce a negative prediction at all).
+  - <strong>A sign-convention bug is worth 0.26 in r.</strong> Fixing it moved the score from -0.1355 to +0.1215.
+  <strong>What the search found — the factors that did NOT matter.</strong> These are given equal weight, because
+  a null is a result:
+  - <strong>Model choice.</strong> 1 of 8 paired tests significant, and that one is the weakest run in the grid.
+    The sign reverses across temperatures.
+  - <strong>Temperature.</strong> <strong>0 of 46</strong> paired tests significant. Smallest p = 0.0543.
+  - <strong>A demographic / population block.</strong> Four tests, none significant. Three used the OLD
+    pointwise prompt: +0.0592 (p = 0.5151), -0.1235 (p = 0.6395), -0.1678 (p = 0.1440). The fourth
+    used the NEW structured listwise template that this entry actually uses, and is therefore the
+    one that counts: <strong>Broockman -0.0029 (p = 0.8671), Voelkel +0.0024 (p = 0.3910)</strong>
+    (<code>raw_data_deposit/method_search/runs/openrouter_qwen/2026-08-30_Qwen3.8-27B-local_*_listwise_t085_pop/RESULTS.txt</code>
+    against the same runs without <code>_pop</code>). The block does not help and it does not hurt.
+    <strong>It is in the submitted prompt anyway</strong>, for consistency with <code>team_X</code>'s Tier 1 entry, which
+    describes the same population from the same quota file. That is a consistency choice, not a
+    performance claim. The control run without the block is deposited in <code>raw_data_deposit/</code>.
+  - <strong>A framing-sentence ensemble.</strong> 0 of 45 pairwise tests significant on Broockman and 6 of 45 on
+    Voelkel, but the two studies rank the 10 sentences at Pearson -0.2698 (p = 0.4509) and Spearman
+    -0.0909 (p = 0.8028). Choosing a winner would be choosing noise.
+  <strong>Why <code>Qwen/Qwen3.8-27B</code> on local weights is the submission model, when a hosted model scored
+  higher.</strong> <code>qwen/qwen3.8-flash</code> scored +0.4400 on Broockman against the local model's +0.3398. We
+  did not pick it, for three stated reasons:
+  1. <strong>The difference is not significant.</strong> Five of the eight model-choice tests give p &gt; 0.2, and
+     the one significant test is the 2-draw temperature-0 run whose parse rate was 95.6 per cent.
+     The sign even reverses at temperature 1.0.
+  2. <strong>The same weights served two ways give the same score</strong> (three tests, all p &gt; 0.24), so the
+     local route costs nothing in accuracy.
+  3. <strong>A local run is reproducible by anyone at $0.00 and makes no network request</strong>, which is worth
+     more to this benchmark than an unproven 0.10 in a correlation over 42 cells.
+  <strong>What we could NOT decide, and did not pretend to.</strong> The three scoring metrics do not rank the
+  runs the same way. On mean within-cell r the hosted flash run at temperature 0.5 is best; on
+  pooled r over all 172 arms the local 27b run at temperature 1.0 is best. Tier 3 scores 208 rows
+  together, which is structurally a pooled correlation, but pooled r on Broockman also rewards
+  knowing which policy <strong>issue</strong> moves most — a skill that does not transfer to a one-topic study.
+  <strong>This is an open question and we flag it rather than resolve it.</strong> See <code>docs/EVIDENCE.md</code>
+  section 8.
+  <strong>What we have NOT beaten.</strong> On Voelkel — the study that most resembles the target — our best run
+  in the whole grid scores <strong>+0.6600</strong> against published gpt-4's <strong>+0.7454</strong>. We are 0.085 below.
+  The submitted configuration itself — local <code>Qwen/Qwen3.8-27B</code>, listwise, t = 0.85, population
+  block on — scores <strong>+0.6509</strong> on Voelkel
+  (<code>raw_data_deposit/method_search/runs/openrouter_qwen/2026-08-30_Qwen3.8-27B-local_voelkel2025_listwise_t085_pop/RESULTS.txt</code>),
+  which is 0.095 below gpt-4. We report this and do not explain it away. We did not test whether the
+  gap is significant; with 4 cells we could not.</p></div>
+<div class="b" id="L586" data-from="586" data-to="592"><span class="n">586</span><ul>
+<li><strong>J.2 Selection blinding †</strong> — confirm no selection used outcome data from this study:
+  <strong>Confirmed, for the target study.</strong> No model, prompt, mode, temperature, ensemble size or
+  parsing rule was chosen using any outcome data from the target study, or from any pilot of it.
+  Every selection used the two public studies named in I.2. That part of the blinding holds without
+  qualification.
+  We disclose, as the form requires, that selection <strong>did</strong> use visible human outcome data — from
+  <code>broockman</code> and <code>voelkel2025</code>. Both are public, neither is the target, and both are named above.</li>
+</ul></div>
+<div class="b" id="L594" data-from="594" data-to="594"><span class="n">594</span><p>### <strong>DECLARATION: our own preregistration was breached in four ways. Read this before any p value in this form.</strong></p></div>
+<div class="b" id="L596" data-from="596" data-to="599"><span class="n">596</span><p>our own preregistration of the method search was written on 2026-08-29, before any configuration was
+  scored. It fixed the development set, the held-out set, the endpoint, the test and the number of
+  configurations. <strong>The work that followed broke four of its own rules.</strong> We declare all four. We do
+  not soften them.</p></div>
+<div class="b" id="L601" data-from="601" data-to="606"><span class="n">601</span><table>
+<thead>
+<tr>
+<th>#</th>
+<th>The rule, and where it is written</th>
+<th>What we actually did</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>"AT MOST SIX configurations may be scored on Broockman... A seventh configuration voids the comparison."</strong> PREREG lines 77-78.</td>
+<td><strong>We scored far more than six.</strong> <code>raw_data_deposit/method_search/runs/openrouter_qwen/</code> holds <strong>34 run directories</strong>, 17 of them on Broockman; <code>raw_data_deposit/method_search/INDEX.csv</code> indexes 32 of them, 16 on Broockman. By the rule's own words, the comparison is void.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>The held-out set <code>voelkel2025</code> "is scored ONE TIME, at the end, on the single winning configuration."</strong> PREREG lines 26-27.</td>
+<td><strong>We scored it 17 times</strong>, on 17 configurations (<code>raw_data_deposit/method_search/runs/openrouter_qwen/*voelkel2025*</code>). It was used as a second development set, not as a held-out set. It is not held out any more.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>The test is a PAIRED BOOTSTRAP: 10,000 resamples of the 42 cell indices, a 95 per cent percentile interval, and a minimum mean difference of 0.14.</strong> PREREG lines 55-60 and the threshold that follows them.</td>
+<td><strong>We report a paired t-test</strong> (the method-search test script, <code>scipy.stats.ttest_rel</code>). <strong>No bootstrap interval exists on disk</strong> for any Tier 3 comparison. The preregistered decision rule was never applied, so no configuration was ever formally accepted or rejected by it.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Configuration 1, <code>baseline_seed2</code>, is the abandonment check.</strong> PREREG section 7 row 1 and section 10: if a second seed of the baseline moves the score by more than 0.14, the noise floor is larger than the effect, and the search stops.</td>
+<td><strong>It was never run.</strong> No <code>baseline_seed2</code> run directory exists. <strong>We never measured our own noise floor</strong>, so we cannot say how much of any difference below 0.14 is noise.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="b" id="L608" data-from="608" data-to="613"><span class="n">608</span><p><strong>The consequence, stated plainly. The preregistered confirmatory comparison is void by its own
+  terms.</strong> Every result in <code>docs/EVIDENCE.md</code> and in J.1 must be read as <strong>EXPLORATORY</strong>. The
+  headline — the direct forecast against our own simulation, +0.2174, t = +2.82, <strong>p = 0.0073</strong> —
+  was selected after seeing 34 runs. <strong>Its true false-positive rate is higher than 0.0073.</strong> How
+  much higher we cannot say, because the number of comparisons we could have made is not fixed in
+  advance. It is <strong>not</strong> a confirmatory result and it must not be presented as one.</p></div>
+<div class="b" id="L615" data-from="615" data-to="619"><span class="n">615</span><p><strong>What is NOT in doubt.</strong> The measurements themselves are real, reproducible and unfabricated.
+  Every run directory holds its own prompts, its own raw generations, its own seed and its own
+  score. <code>raw_data_deposit/method_search/INDEX.csv</code> lists every run, the losers with the winners. Nothing
+  was dropped, re-run to a better number, or reported selectively. <strong>The problem is the inference,
+  not the data.</strong></p></div>
+<div class="b" id="L621" data-from="621" data-to="625"><span class="n">621</span><p><strong>This needs a human decision before the prediction lock</strong>, by the members named in 0.1: whether
+  to keep the entry as it is with this declaration attached, or to re-run the preregistered test as
+  written. We recommend keeping it with the declaration, because the submitted forecast does not
+  depend on the significance test — it depends on the listwise design, which is supported by six
+  paired tests all of one sign.</p></div>
+<div class="b" id="L627" data-from="627" data-to="627"><span class="n">627</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L628" data-from="628" data-to="660"><span class="n">628</span><ul>
+<li><strong>K.1 Code &amp; materials</strong> — link/DOI, secrets removed, determinism/seeds documented (also record the link in <code>metadata.json</code> → <code>code_repository</code> / <code>code_doi</code>):
+  <strong>What is in this deposit:</strong> the submitted prediction file, its build contract
+  (<code>predictions/SPEC_NOTES.md</code>), the method in reimplementable detail
+  (<code>docs/METHOD.md</code>), and every measurement that shaped it
+  (<code>docs/EVIDENCE.md</code>).
+  <strong>The pipeline that produced the submitted values IS in this deposit</strong>, in <code>forecast/</code>. It is
+  self-contained: it reads only <code>survey/questionnaire.txt</code>, <code>codebook.csv</code> and
+  <code>scripts/lib/submission_spec.R</code> of this repository, plus one copied quota file. It makes no
+  network call and no paid call. <code>forecast/PROVENANCE.json</code> records, for every file, where it was
+  copied from, its source SHA-256, what was kept and what was removed.
+  <code>forecast/core.py</code> and <code>forecast/run_vllm.py</code> are adapted copies of
+  <code>forecast/core.py</code> and <code>forecast/run_vllm.py</code>. <strong>One change was
+  made to <code>render</code>:</strong> the source always asks for "points of the 0-100 scale", but 2 of the 13
+  outcomes of this study are not on that scale (<code>donation_ams</code> is 0-10 dollars, <code>newsletter_signup</code>
+  is a rate). The study spec now supplies three more slot functions — <code>ask_units</code>, <code>scale_top</code> and
+  <code>scale_bottom</code> — whose default values make the rendered text byte for byte identical to the
+  source. <code>forecast/tests/test_render_parity.py</code> proves that identity.
+  <strong>What is deliberately NOT in this deposit:</strong> the working project <code>modelbench</code>, which holds the
+  original <code>structured_forecast.py</code> and <code>structured_forecast_vllm.py</code>, plus <code>tier3_index.py</code>,
+  <code>tier3_tests.py</code>, the Ashokkumar archive loader, the scorer, the OpenRouter transport and all 41
+  measurement runs. Those ran against <strong>public</strong> archives only, and this repository has no ground
+  truth to score against. No value they produced enters a prediction. <code>docs/EVIDENCE.md</code> carries
+  their conclusions.
+  <strong>No secrets, no credentials and no API keys</strong> are stored in this repository; the submission model
+  is local and needs none.
+  <strong>Determinism:</strong> base seed <code>1</code>; the engine seed is <code>1 + draw index</code>; the arm orders come from
+  <code>random.Random(1)</code> and rebuild byte for byte; every prompt rebuilds byte for byte from the
+  benchmark materials in <code>survey/</code> and <code>codebook.csv</code>.
+  <strong>Code repository:</strong> <code>https://github.com/AndresLaverdeMarin/silicon-sample-submission-tier3</code>,
+  recorded in <code>metadata.json</code>, field <code>code_repository</code>.
+  <strong><code>code_doi</code>: <code>PENDING (Zenodo deposit)</code>.</strong> <code>metadata.json</code> holds <code>null</code> for <code>code_doi</code> and for
+  <code>zenodo_doi</code>. <strong>The members named in 0.1 must set both after the Zenodo release</strong>, and before the
+  prediction lock on 2026-08-31. Nobody else can: the deposit is made from the team's own account.</li>
+</ul></div>
+<div class="b" id="L661" data-from="661" data-to="669"><span class="n">661</span><ul>
+<li><strong>K.2 Raw output logs †</strong> — complete unprocessed model responses archived, hashed, time-stamped (required for Tiers 1–2, public or escrowed; Tier 3 where intermediate generations exist; oversized logs may be a separate linked Zenodo upload):
+  <strong>Public, not escrowed. Intermediate generations DO exist for this entry</strong>, so this item applies.
+  The final run's <code>forecast.jsonl</code> holds one record for each call: the study, the outcome, the draw
+  index, the seed, the arm order, the parse mode, and every value both <strong>before</strong> and <strong>after</strong> the
+  sign flip. Where parsing was not complete, the record also holds the first 400 characters of the
+  raw reply.
+  <strong>Deposited in this repository.</strong> The run directory
+  <code>forecast/runs/2026-08-30_B_pop_on_v2/</code> holds the raw log of the submitted run.
+  <code>forecast/runs/2026-08-30_A_pop_off_v2/</code> holds the raw log of the control.</li>
+</ul></div>
+<div class="b" id="L671" data-from="671" data-to="680"><span class="n">671</span><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Records</th>
+<th>Bytes</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>forecast/runs/2026-08-31_B_pop_on_t050_uv/forecast.jsonl</code> — <strong>the submitted run</strong></td>
+<td>104</td>
+<td>402,742</td>
+<td><code>8a9e664f2c50a45b241f02c24d41f54996183dd1b01e5159667f3bdc8ce41ccd</code></td>
+</tr>
+<tr>
+<td><code>forecast/runs/2026-08-31_B_pop_on_t050_uv/forecast.meta.json</code></td>
+<td>—</td>
+<td>4,869</td>
+<td><code>2646435bef424f7dfc57bb23ead444396dcba493ac91ccedcb4d0c171b78fdc8</code></td>
+</tr>
+<tr>
+<td><code>forecast/runs/2026-08-31_B_pop_on_t050_uv/AUDIT.txt</code></td>
+<td>—</td>
+<td>2,139</td>
+<td><code>c24662fc2ec5d79039bdf52a891da91c961c59480c85f67d03c71a1f4dbd5d38</code></td>
+</tr>
+<tr>
+<td><code>forecast/runs/2026-08-31_A_pop_off_t050_uv/forecast.jsonl</code> — the control</td>
+<td>104</td>
+<td>402,830</td>
+<td><code>b121f11d2b9ac776fcf00b864ac56cd276a99e649e4c7ad26f99ecf1077c6243</code></td>
+</tr>
+<tr>
+<td><code>forecast/runs/2026-08-31_A_pop_off_t050_uv/forecast.meta.json</code></td>
+<td>—</td>
+<td>4,870</td>
+<td><code>9cbbdee616dc747b79a59de0921bfb074504e7a7151a4def2b4ed16d2c683eaa</code></td>
+</tr>
+<tr>
+<td><code>forecast/runs/2026-08-31_A_pop_off_t050_uv/AUDIT.txt</code></td>
+<td>—</td>
+<td>2,140</td>
+<td><code>0fa9e67e2b389149373d87a0310f873f3a9f077390722e1b6fcd72f7d40422e9</code></td>
+</tr>
+<tr>
+<td><code>raw_data_deposit/variantA_pop_off_t050_uv_T3_ate.csv</code> — the control's 208 rows</td>
+<td>208</td>
+<td>8,785</td>
+<td><code>cfe90bc70d113f803578b8be45d8fce4ec4a60d3c9899dc8164e233fbc28b858</code></td>
+</tr>
+<tr>
+<td><code>predictions/team_X_T3_primary_v1.csv</code> — <strong>the submitted values</strong></td>
+<td>208</td>
+<td>8,785</td>
+<td><code>f9cc1057b8026b66ad0b90d64ab7545877e6e5b90b68096ea9e5c7101e4534a0</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="b" id="L682" data-from="682" data-to="686"><span class="n">682</span><p><strong>UPDATED 2026-08-31 for the uv-produced temperature-0.5 pair.</strong> The whole pipeline, including
+  the model run, now runs inside the repository's own <code>uv</code> environment (<code>pyproject.toml</code>,
+  <code>uv.lock</code>, extra <code>gpu</code>). The superseded runs stay on disk and no submitted value comes from any
+  of them: <code>forecast/runs/2026-08-30_*_v2/</code> (temperature 0.85) and
+  <code>forecast/runs/2026-08-31_*_t050/</code> (temperature 0.5, run before the uv environment existed).</p></div>
+<div class="b" id="L688" data-from="688" data-to="690"><span class="n">688</span><p>Every size and hash was read from the file, not copied from a record. The prediction file's hash
+  is also in <code>metadata.json</code>, field <code>prediction_files</code>, written by <code>make manifest</code> and checked by
+  <code>make check</code>.</p></div>
+<div class="b" id="L692" data-from="692" data-to="701"><span class="n">692</span><p><strong>CLOSED 2026-08-31 — <code>raw_data_deposit/</code> no longer holds the superseded first pass.</strong> Its six
+  stale files (<code>forecast_primary_B_pop_on.jsonl</code>, <code>forecast_variantA_pop_off.jsonl</code>,
+  <code>forecast.meta.json</code>, <code>AUDIT_primary_B_pop_on.txt</code>, <code>AUDIT_variantA_pop_off.txt</code> and
+  <code>COMPARE_A_vs_B.txt</code>) are <strong>removed</strong>. The folder now holds the pair that produced the submitted
+  values and nothing from an earlier pass: <code>forecast_B_pop_on_t050_uv.jsonl</code>,
+  <code>forecast_A_pop_off_t050_uv.jsonl</code>, their two <code>.meta.json</code> files,
+  <code>AUDIT_B_pop_on_t050_uv.txt</code>, <code>AUDIT_A_pop_off_t050_uv.txt</code>, <code>COMPARE_A_vs_B_t050_uv.txt</code>, and
+  <code>variantA_pop_off_t050_uv_T3_ate.csv</code> — the control's 208 rows, for comparison only and <strong>not</strong>
+  submitted. It also holds <code>method_search/</code>, the whole method search (item J.1). The table above
+  names every file with its size and sha256.</p></div>
+<div class="b" id="L703" data-from="703" data-to="704"><span class="n">703</span><p><strong>Why the control is deposited and not submitted.</strong> <code>scripts/lib/check_lib.R</code> lines 119-124: one
+  repository holds one entry. Variant A is the control condition of the population-block test.</p></div>
+<div class="b" id="L705" data-from="705" data-to="707"><span class="n">705</span><ul>
+<li><strong>K.3 Computational resources</strong> — API-call counts, total tokens, cost, compute time:
+  <strong>The submitted values cost $0.00 and made 0 API calls.</strong> The model runs on the team's own H100
+  80GB, on local weights, with <code>HF_HUB_OFFLINE=1</code>.</li>
+</ul></div>
+<div class="b" id="L709" data-from="709" data-to="710"><span class="n">709</span><p><strong>UPDATED 2026-08-31.</strong> The submitted run is now the temperature-0.5 pair. The superseded
+  temperature-0.85 pair is in the second table below, kept as a record.</p></div>
+<div class="b" id="L712" data-from="712" data-to="724"><span class="n">712</span><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th><strong>Submitted run <code>2026-08-31_B_pop_on_t050_uv</code></strong></th>
+<th>Control variant <code>2026-08-31_A_pop_off_t050_uv</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>temperature</td>
+<td><strong>0.5</strong></td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>API calls</td>
+<td><strong>0</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>monetary cost</td>
+<td><strong>$0.00</strong></td>
+<td>$0.00</td>
+</tr>
+<tr>
+<td>model calls (13 outcomes x 8 draws)</td>
+<td><strong>104</strong></td>
+<td>104</td>
+</tr>
+<tr>
+<td>arms asked / arms parsed</td>
+<td><strong>1,664 / 1,664</strong> (100.0 per cent)</td>
+<td>1,664 / 1,664 (100.0 per cent)</td>
+</tr>
+<tr>
+<td>draws behind each of the 208 cells</td>
+<td><strong>min 8, max 8, mean 8.00</strong></td>
+<td>min 8, max 8, mean 8.00</td>
+</tr>
+<tr>
+<td>mean prompt size</td>
+<td><strong>43,292.3 characters</strong></td>
+<td>42,628.3 characters</td>
+</tr>
+<tr>
+<td>longest prompt</td>
+<td><strong>44,401 characters</strong></td>
+<td>43,737 characters</td>
+</tr>
+<tr>
+<td><code>max_model_len</code></td>
+<td><strong>16,080</strong></td>
+<td>15,859</td>
+</tr>
+<tr>
+<td>wall clock, generation</td>
+<td><strong>110.9 s</strong> (1.8 minutes)</td>
+<td>106.7 s (1.8 minutes)</td>
+</tr>
+<tr>
+<td>call-date window</td>
+<td><strong>2026-08-31T13:41:39Z to 13:43:30Z</strong></td>
+<td>2026-08-31T13:44:21Z to 13:46:08Z</td>
+</tr>
+</tbody>
+</table></div>
+<div class="b" id="L726" data-from="726" data-to="732"><span class="n">726</span><p>The prompt sizes and <code>max_model_len</code> are unchanged from the superseded pair, because only the
+  temperature changed. <strong>The two temperatures agree at Pearson r = +0.9803 over the 208 submitted
+  cells</strong>, mean absolute difference 0.2371, and the same sign in 207 of 208. The control agrees with
+  the submitted run at <strong>Pearson r = +0.9941</strong> (<code>raw_data_deposit/COMPARE_A_vs_B_t050_uv.txt</code>), against
+  +0.9873 for the superseded pair. <strong>The token counts of the new pair were not recounted</strong>; the
+  prompts are byte for byte the prompts of the superseded pair, so the input-token figures below
+  carry over unchanged.</p></div>
+<div class="b" id="L734" data-from="734" data-to="734"><span class="n">734</span><p><strong>SUPERSEDED — the temperature-0.85 pair.</strong> No submitted value comes from it.</p></div>
+<div class="b" id="L736" data-from="736" data-to="751"><span class="n">736</span><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Superseded run <code>2026-08-30_B_pop_on_v2</code></th>
+<th>Its control <code>2026-08-30_A_pop_off_v2</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>temperature</td>
+<td>0.85</td>
+<td>0.85</td>
+</tr>
+<tr>
+<td>API calls</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>monetary cost</td>
+<td>$0.00</td>
+<td>$0.00</td>
+</tr>
+<tr>
+<td>model calls (13 outcomes x 8 draws)</td>
+<td>104</td>
+<td>104</td>
+</tr>
+<tr>
+<td>arms asked / arms parsed</td>
+<td>1,664 / 1,648 (99.0 per cent)</td>
+<td>1,664 / 1,632 (98.1 per cent)</td>
+</tr>
+<tr>
+<td>draws behind each of the 208 cells</td>
+<td>min 7, max 8, mean 7.92</td>
+<td>min 7, max 8, mean 7.85</td>
+</tr>
+<tr>
+<td>mean prompt size</td>
+<td>43,292.3 characters</td>
+<td>42,628.3 characters</td>
+</tr>
+<tr>
+<td>longest prompt</td>
+<td>44,401 characters</td>
+<td>43,737 characters</td>
+</tr>
+<tr>
+<td><code>max_model_len</code></td>
+<td>16,080</td>
+<td>15,859</td>
+</tr>
+<tr>
+<td><strong>input tokens, total</strong></td>
+<td><strong>1,026,832</strong></td>
+<td>999,168</td>
+</tr>
+<tr>
+<td>input tokens, mean for each call</td>
+<td><strong>9,873.4</strong> (min 9,737, max 10,154)</td>
+<td>9,607.4 (min 9,471, max 9,888)</td>
+</tr>
+<tr>
+<td>output tokens, total</td>
+<td>about 12,300 (an estimate)</td>
+<td>about 12,300 (an estimate)</td>
+</tr>
+<tr>
+<td>wall clock, generation</td>
+<td>122.4 s (2.0 minutes)</td>
+<td>119.1 s (2.0 minutes)</td>
+</tr>
+<tr>
+<td>call-date window</td>
+<td>2026-08-30T16:48:09Z to 16:50:11Z</td>
+<td>2026-08-30T16:51:13Z to 16:53:12Z</td>
+</tr>
+</tbody>
+</table></div>
+<div class="b" id="L753" data-from="753" data-to="756"><span class="n">753</span><p>The call counts, prompt sizes, wall clock and windows are copied from
+  <code>forecast/runs/2026-08-30_B_pop_on_v2/forecast.meta.json</code>,
+  <code>forecast/runs/2026-08-30_A_pop_off_v2/forecast.meta.json</code> and the <code>AUDIT.txt</code> in each of those
+  two directories.</p></div>
+<div class="b" id="L758" data-from="758" data-to="770"><span class="n">758</span><p><strong>How the token counts were made.</strong> <code>forecast.meta.json</code> records characters, not tokens. The 104
+  prompts were rebuilt from the deposited materials with <code>forecast/core.py::render</code> under the same
+  seed, wrapped in the model's own chat template with <code>enable_thinking=False</code>, and counted with the
+  <code>Qwen/Qwen3.8-27B</code> tokenizer. The rebuild reproduces the recorded <code>mean_prompt_chars</code> of 43,292.3
+  and <code>longest_prompt_chars</code> of 44,401 exactly, which is the check that the counted prompts are the
+  prompts that ran. The measured rate is <strong>4.39 characters for each token</strong>, not the 3.79 that
+  <code>forecast/run_vllm.py</code> uses for its pre-run estimate; the estimate is therefore conservative.
+  <strong>The output tokens are an estimate, not a record.</strong> The raw replies are not kept for a call that
+  parsed completely, so they cannot be counted. The reply format did not change between the first
+  pass and the rerun: 16 lines of <code>&lt;position&gt;: &lt;number&gt;</code>. On the first pass, vLLM's own throughput
+  line at the end of <code>forecast/runs_B.log</code> reported 9,596.16 input tokens/s and 93.09 output
+  tokens/s, which gives about 118 output tokens for each call and about <strong>12,300</strong> in total. The
+  hard ceiling set by <code>max_tokens</code> is 40 x 16 + 128 = 768 for each call, so 79,872 in total.</p></div>
+<div class="b" id="L772" data-from="772" data-to="785"><span class="n">772</span><p>Estimated before the run, by <code>structured_forecast.py --print-prompts</code> on the 16 real intervention
+  texts: one listwise prompt is about 51,210 characters, about 10,451 tokens; 104 calls; the same
+  work on the hosted flash route would have cost about $0.174.
+  <strong>Cost of the method search, outside the submission.</strong> Measured by summing <code>spend_usd</code> over every
+  <code>*.meta.json</code> under <code>raw_data_deposit/method_search/</code>: <strong>$4.0108</strong> in OpenRouter charges. 57 files hold a
+  <code>spend_usd</code> field and <strong>46 of them are non-zero</strong>: 24 paid runs of the 32-run Tier 3 grid, 14
+  probe runs, and 8 runs of the earlier forecaster. The 8 local runs of the grid cost $0.00. Of the
+  total, <strong>$0.6139</strong> is the 32-run Tier 3 grid (<code>raw_data_deposit/method_search/INDEX.csv</code>, column <code>spend</code>,
+  which sums to the same figure) and <strong>$2.2821</strong> is the 2026-08-29 flash probe series
+  (the flash probe series). No value from any paid call reaches
+  the deposited answers.
+  <strong>This figure supersedes the $0.203, $2.40 and $3.45 recorded earlier in the project.</strong> Those are
+  stale: the grid grew after each was written. $4.0108 is the sum over the files as they now stand.
+  Do not carry the older numbers forward.</p></div>
+<div class="b" id="L787" data-from="787" data-to="797"><span class="n">787</span><p><strong>UPDATE 2026-08-31 — the extended model comparison adds $1.6644.</strong> The runs of
+  <code>deepseek/deepseek-v4-flash</code>, <code>z-ai/glm-5.3-flash</code> and the hosted <code>qwen/qwen3.8-27b</code> reasoning arm
+  cost <strong>$1.6644</strong> through OpenRouter, read by summing <code>spend_usd</code> over the 16 <code>forecast.meta.json</code>
+  files of <code>raw_data_deposit/method_search/runs/openrouter_glm_deepseek/</code>. Of that, the two new
+  models cost <strong>$0.2507</strong> together (all their runs, reasoning and smoke tests included) and the
+  hosted <code>qwen/qwen3.8-27b</code> reasoning runs cost <strong>$1.4137</strong> — a reasoning run is expensive because
+  the model writes its scratch work before its answer.
+  <strong>Cumulative paid spend is therefore $5.6752.</strong> The 30 local runs added on the same date cost
+  <strong>$0.00</strong>: they ran on the team's own H100 on local weights, made 0 API calls, and generated
+  6,801,093 output tokens in 2.23 hours of engine time. <strong>The declaration below applies to the
+  new spend in the same way.</strong> No value from any paid call reaches the deposited answers.</p></div>
+<div class="b" id="L799" data-from="799" data-to="805"><span class="n">799</span><p><strong>Compute of the extended comparison, for the record.</strong> 30 local runs, 3 models, 3 archives, 2
+  seeds, plus a 12-run reasoning arm. Reasoning is the whole cost: <code>Qwen/Qwen3.8-27B</code> at
+  <code>reasoning_effort = xhigh</code> wrote 3,900,296 output tokens for 336 Broockman calls in 80.8 minutes,
+  against 9,567 tokens in 0.64 minutes for the same calls with reasoning off — <strong>408 times the
+  output for a LOWER score</strong> (<code>docs/EVIDENCE.md</code> section 14.3). Every run's token counts, wall clock
+  and call window are in its own <code>forecast.meta.json</code> under
+  <code>raw_data_deposit/method_search/</code>.</p></div>
+<div class="b" id="L807" data-from="807" data-to="817"><span class="n">807</span><p><strong>DECLARATION: the spend approval gap.</strong> The project's own working rule is: <em>"No
+  paid LLM API calls without explicit approval from David"</em> ([email removed]).
+  <strong>Cumulative paid spend is $5.6752 ($4.0108 to 2026-08-30, plus $1.6644 on 2026-08-31), and no
+  approval from David is recorded anywhere on disk.</strong>
+  The runs were directed by the corresponding author in session. We do not claim that an approval
+  exists, because we cannot point to one. <strong>The members named in 0.1 must reconcile this before the
+  prediction lock.</strong> It affects no submitted value: the submitted values cost $0.00 and made 0 API
+  calls, and no output of any paid call reaches <code>predictions/team_X_T3_primary_v1.csv</code>.
+  <strong>Local compute for the method search:</strong> the 8 local vLLM runs in the Tier 3 grid took 29.7 to
+  34.4 seconds of generation each on one H100, plus model load. The 27b local grid is therefore
+  about 5 minutes of GPU time in total.</p></div>
+<div class="b" id="L819" data-from="819" data-to="824"><span class="n">819</span><h2>L · Disclosure class</h2>
+<p>Each item above is deposited as <strong>public</strong>, <strong>escrowed</strong> (sealed from the public but available to the
+core team and auditors under confidentiality, with a public SHA-256 hash + timestamp so the lock is
+still verifiable — an embargo with a sunset date is encouraged), or <strong>withheld</strong> (permitted only for
+items marked neither ★ nor †). Your entry's class is set by its <strong>most restricted item</strong> and recorded
+in <code>metadata.json</code> → <code>disclosure_class</code> (and <code>escrow_doi</code> if anything is escrowed):</p></div>
+<div class="b" id="L825" data-from="825" data-to="825"><span class="n">825</span><ul>
+<li><strong>A · Open</strong> — all items public. Full results-table standing; all features enter the design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L826" data-from="826" data-to="826"><span class="n">826</span><ul>
+<li><strong>B · Escrowed</strong> — some items sealed but every item is available to the core team/auditors under confidentiality. Full standing with an <em>escrowed</em> badge; only publicly disclosed features enter the design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L827" data-from="827" data-to="827"><span class="n">827</span><ul>
+<li><strong>C · Sealed</strong> — one or more permitted items withheld even from escrow. Scored and reported with a <em>not independently verifiable</em> flag; excluded from the approach catalogue and design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L829" data-from="829" data-to="832"><span class="n">829</span><p><strong>This entry is class A · Open.</strong> Every item above is public, including the † items: the prompt
+skeleton, the sign rule, the full 32-run design-space search with its losers, the raw generations,
+and the external human data used for selection. Nothing is escrowed and nothing is withheld, so
+<code>escrow_doi</code> in <code>metadata.json</code> is <code>null</code>. No part of the pipeline is proprietary.</p></div>
+<div class="b" id="L834" data-from="834" data-to="835"><span class="n">834</span><p>★ items must always be public (never escrowed or withheld); † items must be at minimum escrowed. Full
+policy: &lt;https://janpfander.github.io/llm_predictions_megastudy/#disclosure&gt;</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

@@ -1,0 +1,573 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 20b</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 20b</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22220661" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1></div>
+<div class="b" id="L3" data-from="3" data-to="3"><span class="n">3</span><p><strong>team_X · Tier 1 · entry <code>secondary-1</code> · survey-agent per-respondent simulation</strong></p></div>
+<div class="b" id="L5" data-from="5" data-to="6"><span class="n">5</span><p>Blank template preserved alongside as <code>registration.template.md</code>. Items marked <strong>★</strong> are public;
+<strong>†</strong> are at minimum escrowed. This entry is <strong>disclosure class A — every item public.</strong></p></div>
+<div class="b" id="L8" data-from="8" data-to="9"><span class="n">8</span><p>Every item is complete. Two operational checks remain before release, marked <code>TODO</code>: confirm the
+code repository is pushed (K.1) and relocate the raw logs (K.2).</p></div>
+<div class="b" id="L11" data-from="11" data-to="11"><span class="n">11</span><hr /></div>
+<div class="b" id="L13" data-from="13" data-to="13"><span class="n">13</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L15" data-from="15" data-to="19"><span class="n">15</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L21" data-from="21" data-to="22"><span class="n">21</span></div>
+<div class="b" id="L24" data-from="24" data-to="36"><span class="n">24</span><ul>
+<li><strong>0.2 Plain-language summary ★</strong> — We simulate the megastudy's respondents with "survey
+  agents" built from people who really answered a <em>different</em> climate survey. For each of 1,000
+  U.S. adults drawn from the Voelkel et al. (2026) climate megastudy — a published, public study
+  of 13,821 Americans — we write a short first-person description containing their demographics
+  and <strong>the integer answers they actually gave to 26 climate questions in that study, all of them
+  measured before that study administered any intervention</strong>. We place that description in front
+  of a language model, tell it the person then took part in a different online survey, show it
+  exactly the screens a participant saw in one of the 17 conditions (one of the 16 intervention
+  texts, or one of the three off-topic control texts, bracketed by this survey's own transition
+  screens and its definition of "climate scientists"), and ask it to predict the number that
+  person would give on each of the 44 post-treatment items, four items at a time (11 calls per
+  person and condition). The model returns only numbers. Every persona is simulated in all 17
+  conditions, so the synthetic sample is 17,000 respondent × condition rows, 1,000 per condition.</li>
+</ul></div>
+<div class="b" id="L38" data-from="38" data-to="47"><span class="n">38</span><p><strong>Stated plainly because it is the most consequential feature of this design: 7 of the 44 items
+  we predict are word-for-word the same questions as 7 of the 26 questions in the persona</strong> — this
+  benchmark's questionnaire cites that same megastudy as the source of its concern, behaviour and
+  policy-general items. The persona therefore tells the model what this person answered to some of
+  these very questions on an earlier occasion, before either study's intervention. That is
+  conditioning, not the answer: the quantity to be predicted is the response <em>after</em> reading a
+  trust-in-climate-scientists message that the source study never tested, and the entire 12-item
+  primary outcome has no counterpart in the persona at all, because the source study contains no
+  measure of trust in climate scientists. The prompt states explicitly that the earlier answers
+  came from a separate, earlier survey and that the questionnaire is a new occasion. See I.2.</p></div>
+<div class="b" id="L49" data-from="49" data-to="52"><span class="n">49</span><p>No demographic template alone, no persona summary written by a model, no expert reflection, no
+  fine-tuning, no retrieval, and no written chain of thought is used; everything the model knows
+  about the person is what that person answered. Nothing was tuned against outcome data, because
+  none exists outside the sealed human study.</p></div>
+<div class="b" id="L54" data-from="54" data-to="61"><span class="n">54</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★</strong> — <strong>Tier 1</strong> (individual-level synthetic data).
+  Per-respondent simulation; personas conditioned on the real pre-treatment survey responses of
+  identifiable-by-row-index but deidentified participants in a published study; single model,
+  single provider; zero-shot with respect to this study (no in-context examples, no retrieval, no
+  fine-tuning); numbers-only structured output; <strong>four items per call, 11 calls per respondent ×
+  condition</strong> (matching the chunk size used by this team's interview-agent entry, so the two
+  Tier-1 entries differ in persona source rather than elicitation); within-subjects design (each
+  persona in all 17 conditions); census-raked persona selection.</li>
+</ul></div>
+<div class="b" id="L63" data-from="63" data-to="78"><span class="n">63</span><ul>
+<li><strong>0.4 Pipeline diagram</strong> —
+  1. <code>extract_profiles.py</code> — read the CCC megastudy export; strict-parse 11 demographics and 26
+     pre-treatment climate items; crosswalk demographics to the exact level strings in
+     <code>scripts/lib/submission_spec.R</code>; assign a US state population-weighted within Census region.
+     13,821 respondents → <strong>13,299</strong> usable (<code>profiles.csv</code>).
+  2. <code>rake.py</code> — select <strong>1,000</strong> by sequential proportional fitting to the benchmark's 2024
+     Census PEP targets on gender × age_band and the race marginal (<code>profiles_raked.csv</code>).
+  3. <code>render.py</code> / <code>build_agents.py</code> — render each profile to a ~877-token first-person narrative
+     (<code>agents_1000.csv</code>, <code>agents_1000.jsonl</code>).
+  4. <code>stimuli.py</code> / <code>elicit_items.py</code> — parse the 17 condition texts and the 44 items from this
+     repo's own shipped <code>survey/questionnaire.txt</code>; cross-check the authored item table against it.
+  5. <code>run_agents.py</code> — for each of 1,000 personas × 17 conditions, 11 calls of 4 items = <strong>187,000
+     calls</strong>; every reply appended to <code>output/main/raw/responses.jsonl</code>.
+  6. <code>assemble.py</code> — merge each session's 11 batches into 44 items, build the 13 outcomes per
+     <code>codebook.csv</code>, write the 33-column respondent-per-row CSV.
+  7. <code>make manifest &amp;&amp; make check</code>.</li>
+</ul></div>
+<div class="b" id="L80" data-from="80" data-to="82"><span class="n">80</span><ul>
+<li><strong>0.5 Coverage ★</strong> — 1,000 personas × 17 conditions = <strong>17,000 synthetic respondents</strong>
+  (1,000 per intervention, 1,000 in control). All <strong>16 interventions</strong> and all <strong>13 outcomes</strong>
+  predicted; coverage is complete. Precision floor (500/intervention, 1,000 control) met.</li>
+</ul></div>
+<div class="b" id="L84" data-from="84" data-to="84"><span class="n">84</span><h2>A · Scope of LLM use</h2></div>
+<div class="b" id="L86" data-from="86" data-to="88"><span class="n">86</span><ul>
+<li><strong>A.1 Purpose</strong> — One stage only: generating the 44 post-treatment item responses. Persona
+  construction, raking, item parsing, composite building and validation are deterministic code
+  with no LLM involvement. No LLM was used to write or optimize prompts.</li>
+</ul></div>
+<div class="b" id="L89" data-from="89" data-to="90"><span class="n">89</span><ul>
+<li><strong>A.2 Degree of automation ★</strong> — Fully automated at prediction time; no human in the loop. No
+  exceptions.</li>
+</ul></div>
+<div class="b" id="L92" data-from="92" data-to="92"><span class="n">92</span><h2>B · Model / system details</h2></div>
+<div class="b" id="L94" data-from="94" data-to="95"><span class="n">94</span><ul>
+<li><strong>B.1 Model name(s)</strong> — <strong><code>gpt-5.4-mini-2026-03-17</code></strong> (OpenAI).
+  Documentation: &lt;https://developers.openai.com/api/docs/models/gpt-5.4-mini&gt;.</li>
+</ul></div>
+<div class="b" id="L97" data-from="97" data-to="102"><span class="n">97</span><p>Stated precisely, because the distinction matters for replication: <strong>the API requests carried the
+  floating alias <code>gpt-5.4-mini</code></strong>, not the dated string. We verified on the call date that the alias
+  resolves to this snapshot — a probe request returned <code>model: "gpt-5.4-mini-2026-03-17"</code> in the
+  response body. Anyone replaying this pipeline should pass the <strong>dated snapshot explicitly</strong>, since
+  the alias will move. The provider returns no <code>system_fingerprint</code> for this model, so the response
+  body's <code>model</code> field is the only resolution evidence available.</p></div>
+<div class="b" id="L104" data-from="104" data-to="104"><span class="n">104</span><p>Single model, no ensemble, no other model at any pipeline stage.</p></div>
+<div class="b" id="L105" data-from="105" data-to="109"><span class="n">105</span><ul>
+<li><strong>B.2 Access &amp; context mode</strong> — OpenAI Chat Completions API via the <code>openai</code> Python SDK
+  (v3.6.0), <strong>stateless</strong> — each of the 187,000 calls is independent with no conversation history.
+  Call dates: the production run executed <strong>2026-08-31, 01:53–03:38 local (America/Los_Angeles)</strong>,
+  105 minutes end to end; probing and smoke tests ran earlier the same day. All 181,731 billed calls
+  fall inside 2026-08-31.</li>
+</ul></div>
+<div class="b" id="L110" data-from="110" data-to="113"><span class="n">110</span><ul>
+<li><strong>B.3 Configuration</strong> — <code>temperature = 1.0</code>; <code>reasoning_effort = "none"</code> (verified:
+  <code>reasoning_tokens = 0</code> on every call); <code>max_completion_tokens = 1200</code>;
+  <code>response_format = {"type": "json_object"}</code>; top-p / top-k / penalties / stop sequences left at
+  provider defaults; <strong>no seed</strong>; <strong>one completion per item</strong> (see F.1).</li>
+</ul></div>
+<div class="b" id="L114" data-from="114" data-to="115"><span class="n">114</span><ul>
+<li><strong>B.4 Customization</strong> — None. No fine-tuning, no RAG, no retrieval index, no automated prompt
+  optimization, no tool use, no web search, no agentic scaffold.</li>
+</ul></div>
+<div class="b" id="L116" data-from="116" data-to="117"><span class="n">116</span><ul>
+<li><strong>B.5 Persistent memory</strong> — No. Nothing carries across calls, across the 11 batches of a
+  session, or across a persona's 17 conditions. Every call is a cold, self-contained request.</li>
+</ul></div>
+<div class="b" id="L118" data-from="118" data-to="118"><span class="n">118</span><ul>
+<li><strong>B.6 Inference stack</strong> — N/A (hosted API).</li>
+</ul></div>
+<div class="b" id="L119" data-from="119" data-to="119"><span class="n">119</span><ul>
+<li><strong>B.7 Ensembles</strong> — N/A (single model, single draw).</li>
+</ul></div>
+<div class="b" id="L121" data-from="121" data-to="121"><span class="n">121</span><h2>C · Prompts</h2></div>
+<div class="b" id="L123" data-from="123" data-to="132"><span class="n">123</span><ul>
+<li><strong>C.1 Exact prompts</strong> — Built by <code>code/render.py</code>. <strong>All 11 calls of one complete session are
+  materialised verbatim in <code>code/prompt_examples/</code></strong> (<code>batch01</code>…<code>batch11_peer_review.txt</code>, plus
+  <code>batch01_control.txt</code> for the control arm and <code>00_system_message.txt</code>), so the exact bytes sent
+  can be read without running anything. Every other prompt is reconstructible from
+  <code>profiles_raked.csv</code> + <code>render.py</code>; the 11 files differ only in their final question block. Structure (single user message, natural session order):
+  persona → the screens the participant saw → task → that batch's four questions → JSON output
+  spec. Prompts were <strong>not</strong> iteratively refined against outputs; the structure was fixed before
+  the run, with two pre-specified borrowings from this team's interview-agent entry (a fence and
+  disclaimer around the stimulus, and self-contained restated questions with explicit
+  orientation warnings on the four trap items).</li>
+</ul></div>
+<div class="b" id="L134" data-from="134" data-to="137"><span class="n">134</span><p><strong>One prompt-level prior is disclosed here:</strong> the <code>newsletter_signup</code> item carries the note
+  <em>"Optional newsletter sign-up in online panels is uncommon."</em> This is a researcher-supplied
+  base rate, not something derived from the persona. It is not fitted to any data and no other
+  item carries such a hint. See also G.3.</p></div>
+<div class="b" id="L139" data-from="139" data-to="141"><span class="n">139</span><ul>
+<li><strong>C.2 System-wide instructions</strong> — One line, taken verbatim from the WorldAgents reference
+  implementation (see the note under D.2 for what WorldAgents is): <em>"You are a helpful assistant that accurately role-plays as the person described
+  and answers survey questions from their perspective."</em> Nothing else is in the system message.</li>
+</ul></div>
+<div class="b" id="L143" data-from="143" data-to="151"><span class="n">143</span><ul>
+<li><strong>C.3 Prompt-design rationale</strong> — Three choices worth stating. (a) The persona's earlier answers
+  are framed explicitly as <em>an earlier, separate survey</em>, and the questionnaire as a <em>new
+  occasion</em>, because several target items are verbatim matches to persona items and a model told
+  nothing about timing may echo the stated value and return a zero treatment effect. (b) The
+  stimulus is fenced with an explicit disclaimer that instructions inside it were addressed to the
+  participant, not to the model — several condition texts address the reader directly. (c) The
+  prompt asks for fast intuitive judgement and warns against averaging toward the middle, because
+  over-deliberation compresses response spread and under-dispersion is the documented failure mode
+  of synthetic samples.</li>
+</ul></div>
+<div class="b" id="L153" data-from="153" data-to="153"><span class="n">153</span><h2>D · Persona / profile construction</h2></div>
+<div class="b" id="L155" data-from="155" data-to="158"><span class="n">155</span><ul>
+<li><strong>D.1 Profile source</strong> — <strong>Another survey</strong>: Voelkel, J. G., Ashokkumar, A., Abeles, A. T., et
+  al. (2026). <em>A registered report megastudy on the persuasiveness of the most-cited climate
+  messages.</em> Nature Climate Change 16, 214–225. doi:10.1038/s41558-025-02536-2. Data:
+  OSF 10.17605/OSF.IO/2MCF8. See I.2 — this is external human data and is declared there.</li>
+</ul></div>
+<div class="b" id="L160" data-from="160" data-to="164"><span class="n">160</span><p>From its 13,821 US respondents we use <strong>demographics and the 30 pre-treatment items only</strong>.
+  Verified from the export's page-timing column order that demographics, issue positions and all
+  30 pre-treatment items precede random assignment, so they are uncontaminated by that study's own
+  interventions for every respondent. Post-treatment items, the donation measure and the nine
+  manipulation checks are <strong>excluded</strong> as contaminated.</p></div>
+<div class="b" id="L166" data-from="166" data-to="173"><span class="n">166</span><p>Six moderators are crosswalked to the exact strings in <code>submission_spec.R</code>. Two mappings are
+  declared assumptions: <code>Income_B</code> is an 11-level panel variable shipped <strong>without a label
+  dictionary</strong>, mapped ordinally onto the benchmark's five dollar brackets; and CCC's education
+  item lumps Master's/Ph.D./Professional, resolved using the 9-level panel variable
+  <code>Education_B</code> (the cleaning script pins <code>== 6</code> → Bachelor's, <code>&gt; 6</code> → postgraduate), so codes
+  7/8 → Master's/Professional and 9 → Doctorate. 9 respondents whose postgraduate tier could not
+  be resolved were kept as Master's/Professional. Respondents refusing income (430) were <strong>dropped,
+  not imputed</strong>. 13,821 → 13,299 usable.</p></div>
+<div class="b" id="L175" data-from="175" data-to="179"><span class="n">175</span><p><strong>Privacy.</strong> The source data is already public and deidentified — its own deidentification script
+  strips <code>RESPONDENT_ID</code>, and no free-text field is used. Our personas carry demographics and 26
+  integer answers, plus <code>ccc_row</code>, the row index into that public file, kept so every persona is
+  auditable back to its source record. No re-identification risk is introduced beyond what the
+  published dataset already carries, and no interview text, name or free response appears anywhere.</p></div>
+<div class="b" id="L181" data-from="181" data-to="187"><span class="n">181</span><p>Selection to 1,000 is <strong>raking</strong>, not random sampling: CCC is not census-matched (White +10.9pp,
+  Hispanic −9.1pp, 18-29 −5.1pp against the benchmark's targets), and the Section 3 metrics grade
+  control-condition subgroup means directly. Realised composition is within ±0.7pp of every target.
+  <strong>All 27 moderator levels are populated</strong> — deliberately, since a level with no respondents is
+  silently dropped by the scoring pipeline's <code>align_submission_levels()</code> and then fails
+  <code>build_subgroup_pairs()</code>'s row-count assertion. A floor of 12 respondents per level is enforced.
+  No persona is fabricated; every one is a real CCC respondent.</p></div>
+<div class="b" id="L189" data-from="189" data-to="190"><span class="n">189</span><ul>
+<li><strong>D.2 Profile verbalization</strong> — Fixed template, no LLM. First-person declarative, in the style
+  of <strong>WorldAgents</strong>.</li>
+</ul></div>
+<div class="b" id="L192" data-from="192" data-to="202"><span class="n">192</span><blockquote>
+<p><em>WorldAgents</em> is an unpublished project by one of this entry's authors ([team member],
+Stanford University; master's thesis work, manuscript in preparation for submission to PNAS).
+It builds "survey agents": it takes a real respondent's answers to a large attitudinal survey
+— in that work, the World Values Survey — and renders them into a first-person prose narrative
+that a language model is then asked to answer further survey questions as. This entry applies
+the same construction, substituting a climate-specific survey (Voelkel et al. 2026) for the
+WVS, because the target here is climate attitudes and trust in climate scientists. Two
+conventions are carried over verbatim: the one-line system primer quoted in C.2, and the
+practice of stating a response's full answer scale alongside the response itself so the
+ordinal position survives verbalization. No code, data, or result from that project is used
+here, and it is not a source of human data for this entry (see I.2).</p>
+</blockquote></div>
+<div class="b" id="L204" data-from="204" data-to="209"><span class="n">204</span><p>Style: One paragraph of demographics (age, gender, state, Census region, race, education,
+  household income, partisanship, three 1–7 ideology scales), then the 26 climate items grouped
+  into seven sentences, one per battery, stating the 0–100 scale and both endpoint anchors once
+  and then each item with its integer. Integers are never paraphrased. Median ~3,511 characters
+  (~877 tokens). All 1,000 rendered personas ship as <code>code/agents_1000.csv</code> and
+  <code>code/agents_1000.jsonl</code>.</p></div>
+<div class="b" id="L211" data-from="211" data-to="214"><span class="n">211</span><p>The verbalizer is <strong>strict</strong>: any source value not covered by a crosswalk raises rather than
+  falling back to a default. This caught a real defect — <code>Recoded.csv</code>'s <code>Education</code> column is a
+  collapsed 3-level <em>string</em> while the 5-level numeric exists only in <code>Deidentified.csv</code>, and a
+  permissive lookup emitted "some college" for every persona in the pool.</p></div>
+<div class="b" id="L216" data-from="216" data-to="223"><span class="n">216</span><ul>
+<li><strong>D.3 Assignment &amp; weighting</strong> — 1,000 personas, each run through <strong>all 17 conditions</strong>
+  (<strong>within-subjects</strong> across conditions; between-subjects is the estimand, and this is the
+  common-random-numbers design the form's own wording anticipates). <code>profile_id</code> is unique per
+  row (<code>p00001_control</code>). Control respondents are each assigned one of the three filler texts at
+  random, mirroring the instrument. No post-hoc weighting; representativeness comes from the
+  raking in D.1. Consequence declared: rows are not independent across conditions, so the
+  organizers' HC2 standard errors are the conservative unpaired ones — this affects only
+  <code>beta_adj</code>; the ATE ladder reads point estimates.</li>
+</ul></div>
+<div class="b" id="L225" data-from="225" data-to="225"><span class="n">225</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L227" data-from="227" data-to="231"><span class="n">227</span><ul>
+<li><strong>E.1 Stimulus presentation</strong> — <strong>Verbatim</strong>, parsed at runtime from this repo's own shipped
+  <code>survey/questionnaire.txt</code> (never pasted). All 17 conditions: 3 control fillers + 16
+  interventions. Each stimulus is wrapped in the two real transition screens (questionnaire lines
+  170 and 733), and the session context includes the study's own definition of "climate
+  scientists" (line 130), on which all 12 primary-outcome items depend.</li>
+</ul></div>
+<div class="b" id="L233" data-from="233" data-to="238"><span class="n">233</span><p><strong>State-contingent arm:</strong> <code>Extreme weather predictions</code> is state-adaptive. Each persona is
+  assigned a US state population-weighted within their CCC Census region, mapped to one of the
+  three hazard cases via the stimulus block's own state lists, and shown that case's intro (with
+  <code>[STATE]</code> and <code>[CASE]</code> filled) plus that case text only. Case 4 (the "prefer not to say"
+  fallback) is <strong>not used</strong> — every persona is assigned a state. Realised split across the 1,000:
+  case 1 (flood) 782, case 2 (wildfire) 280, case 3 (winter) 268 approximately.</p></div>
+<div class="b" id="L240" data-from="240" data-to="250"><span class="n">240</span><ul>
+<li><strong>E.2 Survey walk-through</strong> — <strong>11 calls per session, 4 items per call</strong>, in the canonical item
+  order, no context carry-over between calls. The chunk size of 4 is not tuned: it matches the
+  architecture of this team's interview-agent entry (itself following GABM's <code>chunk_size=4</code>), so
+  that the two Tier-1 entries hold elicitation fixed and differ in persona source. A single-call
+  44-item variant was measured during the design search and cost ~3.4x less while moving answers
+  by only 3.8-6.5 points out of 100 (J.1); 4 was kept for cross-entry comparability. Items are presented with their verbatim wording
+  restated self-containedly (rather than as bare stems under a block introduction), each with its
+  range and both endpoint labels; the four items where a mis-scaled answer would corrupt an
+  outcome carry explicit orientation warnings (<code>distrust_post</code> runs opposite; <code>funding_5</code> is asked
+  in the raw direction; <code>donation_ams</code> is dollars not a slider; <code>newsletter_signup</code> is binary).
+  The offer page preceding the newsletter item is folded into that item's wording.</li>
+</ul></div>
+<div class="b" id="L252" data-from="252" data-to="253"><span class="n">252</span><p><strong>Item order is fixed, not randomized</strong> — a deviation from the instrument, which randomized the
+  secondary and tertiary blocks. Declared as a limitation.</p></div>
+<div class="b" id="L255" data-from="255" data-to="261"><span class="n">255</span><p><strong>Construct/call boundaries.</strong> The mechanical 4-item split means 7 of the 9 multi-item
+  constructs straddle a call boundary (only <code>trust_competence</code> and <code>trust_openness</code> sit inside one
+  call): <code>trust_integrity</code> [1,2], <code>trust_benevolence</code> [2,3], <code>policy_role_mean</code> [5,6],
+  <code>inst_trust_mean</code> [6,7], <code>concern_mean</code> [7,8], <code>policy_specific_mean</code> [8,9], <code>behavior_mean</code>
+  [10,11]. Since calls are stateless, this removes any call-level shared draw across those
+  boundaries. Declared because it plausibly reduces composite variance relative to a single-call
+  design; the direction and size were not measured.</p></div>
+<div class="b" id="L263" data-from="263" data-to="265"><span class="n">263</span><ul>
+<li><strong>E.3 Response elicitation</strong> — Structured output: JSON object keyed by item label, bare integers,
+  enforced with <code>response_format={"type":"json_object"}</code>. No free text, no constrained-choice
+  enumeration, <strong>no token log-probabilities</strong>.</li>
+</ul></div>
+<div class="b" id="L267" data-from="267" data-to="267"><span class="n">267</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L269" data-from="269" data-to="271"><span class="n">269</span><ul>
+<li><strong>F.1 Runs &amp; seeds</strong> — <strong>One draw per item per respondent per condition.</strong> Temperature 1.0, no
+  seed, no repeated generations. Outputs are therefore <strong>not</strong> reproducible under identical
+  settings; the raw replies in K.2 are the record.</li>
+</ul></div>
+<div class="b" id="L272" data-from="272" data-to="276"><span class="n">272</span><ul>
+<li><strong>F.2 Aggregation rule</strong> — <strong>None — no aggregation of any kind.</strong> The single generated integer is
+  the submitted value. Deliberate: averaging multiple generations per respondent shrinks
+  within-person variance, which the variance-ratio / OVL / KS / W1 metrics penalise directly. The
+  variance in the submission is the model's own sampling variance at temperature 1.0 plus the
+  between-person variance inherited from the CCC persona pool.</li>
+</ul></div>
+<div class="b" id="L278" data-from="278" data-to="278"><span class="n">278</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L280" data-from="280" data-to="281"><span class="n">280</span><ul>
+<li><strong>G.1 Human validation</strong> — N/A. No human reviewed or edited any model output. Sample prompts and
+  personas were read before the run to check rendering, not to select outputs.</li>
+</ul></div>
+<div class="b" id="L282" data-from="282" data-to="287"><span class="n">282</span><ul>
+<li><strong>G.2 Post-processing</strong> — Replies are parsed as JSON; a <code>responses</code> wrapper or a per-item
+  <code>{"reasoning","response"}</code> object is unwrapped if present; values are coerced to integers and
+  <strong>clipped</strong> to each item's declared range. A call is retried up to 5 times with exponential
+  backoff on any API error. A <strong>session is written only if all 44 items are present</strong> — the schema
+  forbids NA, and a partially answered respondent would bias whichever outcomes returned.
+  Incomplete sessions are counted and re-run rather than patched.</li>
+</ul></div>
+<div class="b" id="L289" data-from="289" data-to="292"><span class="n">289</span><p><strong>Final run:</strong> 181,731 billed calls, <strong>0 parse failures, 0 out-of-range values requiring
+  clipping, 0 refusals, 0 missing or null item values</strong> across 748,000 elicited answers.
+  All 17,000 sessions returned all 11 batches. <strong>Effective N = 1,000 in every one of the 17
+  conditions</strong> (1,000 per intervention, 1,000 control); no session was dropped.</p></div>
+<div class="b" id="L294" data-from="294" data-to="297"><span class="n">294</span><ul>
+<li><strong>G.3 Calibration corrections</strong> — <strong>None.</strong> No post-hoc scaling, shifting, debiasing or
+  calibration was applied to any prediction, and nothing was fitted to any data. The one
+  qualitative prior in the prompt (the newsletter base-rate note) is disclosed under C.1 rather
+  than here, since it is a prompt instruction and not a transformation of outputs.</li>
+</ul></div>
+<div class="b" id="L299" data-from="299" data-to="299"><span class="n">299</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L301" data-from="301" data-to="301"><span class="n">301</span><ul>
+<li><strong>H.1 Fine-tuning data</strong> — N/A. No component is fine-tuned.</li>
+</ul></div>
+<div class="b" id="L302" data-from="302" data-to="305"><span class="n">302</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora</strong> — No retrieval index and no document corpus. The only
+  external content placed in context is the individual persona described in D.1/D.2 — one CCC
+  respondent's demographics and 26 pre-treatment answers per call. The full set of what was placed
+  in context ships as <code>code/agents_1000.jsonl</code>, and the dataset itself is declared in I.2.</li>
+</ul></div>
+<div class="b" id="L307" data-from="307" data-to="307"><span class="n">307</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L309" data-from="309" data-to="312"><span class="n">309</span><ul>
+<li><strong>I.1 Competing interests ★</strong> — <strong>None.</strong> No external funding was received for this entry, no
+  in-kind compute or privileged model access was provided — the $284.86 of API usage (K.3) was paid
+  at standard published rates — and no team member has a professional or financial relationship with
+  any entity having an interest in the large language models evaluated here.</li>
+</ul></div>
+<div class="b" id="L314" data-from="314" data-to="319"><span class="n">314</span><ul>
+<li><strong>I.2 External human data †</strong> — <strong>One dataset</strong>, used as in-context individual profiles:
+  Voelkel et al. (2026), <em>A registered report megastudy on the persuasiveness of the most-cited
+  climate messages</em>, Nature Climate Change 16, 214–225, doi:10.1038/s41558-025-02536-2; data
+  OSF 10.17605/OSF.IO/2MCF8; Stage 1 protocol doi:10.6084/m9.figshare.25807429. Published,
+  publicly available, and a <strong>climate-communication experiment</strong> — the category this item names
+  explicitly.</li>
+</ul></div>
+<div class="b" id="L321" data-from="321" data-to="324"><span class="n">321</span><p>Used: demographics and the 30 pre-treatment items (26 verbalized into personas). Not used: all
+  post-treatment items, the donation measure, the manipulation checks. No aggregate statistic,
+  effect size or treatment effect from that study informs any prediction — only individual
+  pre-treatment profiles.</p></div>
+<div class="b" id="L326" data-from="326" data-to="334"><span class="n">326</span><p><strong>Relevant overlap, disclosed:</strong> this benchmark's questionnaire cites that megastudy as the
+  source of its concern, behaviour, policy-general and education items, so <strong>7 of the 44 target
+  items are verbatim matches</strong> to items in our personas (<code>concern_1/2/3</code>, <code>behavior_meat</code>,
+  <code>behavior_transport</code>, <code>behavior_fly</code>, <code>policy_general</code>), with a near-match on <code>belief_post</code>.
+  Those items are included in the personas: the value being predicted is the response after
+  reading a novel trust-in-climate-scientists message that the source study never tested, so no
+  persona value is the answer to any target quantity. The remaining ~37 items, including the entire
+  12-item primary outcome, have no counterpart in the personas — the source study contains no
+  measure of trust in climate scientists.</p></div>
+<div class="b" id="L336" data-from="336" data-to="336"><span class="n">336</span><p>No other external human data was used anywhere in the pipeline.</p></div>
+<div class="b" id="L338" data-from="338" data-to="338"><span class="n">338</span><ul>
+<li><strong>I.3 Blinding attestation ★</strong> — <strong>MANDATORY.</strong></li>
+</ul></div>
+<div class="b" id="L340" data-from="340" data-to="350"><span class="n">340</span><blockquote>
+<p>I attest, on behalf of team <strong>the team</strong> (<code>team_X</code>) and all four of its members,
+that <strong>no member of this team accessed, solicited, or was shown any human outcome data from
+this study — including pilot data — at any point before the prediction lock.</strong> Every
+prediction in this deposit was produced from the publicly shipped benchmark materials (the
+survey instrument, the intervention texts, the codebook), the published Voelkel et al. (2026)
+climate megastudy declared in I.2, and the model's own parametric knowledge. No output of this
+pipeline was compared against, or tuned toward, any quantity derived from this study's human
+data — no such quantity was available at any point, and J.1 records that no configuration was
+selected on accuracy for exactly that reason. No new human data were collected for this entry.</p>
+<p>Signed: <strong>[team member]</strong>, on behalf of team_X — 2026-08-31</p>
+</blockquote></div>
+<div class="b" id="L352" data-from="352" data-to="355"><span class="n">352</span><p><code>metadata.json</code> → <code>blinding_attestation</code> is <code>true</code>, consistent with the above. The team's separate
+  <strong>signed exposure declaration</strong> — stating whether any member attended the disclosed talks (MPI
+  Berlin, May 2026; University of Hohenheim, June 2026) — is submitted with the deposit email, one
+  per team, and covers this entry.</p></div>
+<div class="b" id="L357" data-from="357" data-to="358"><span class="n">357</span><ul>
+<li><strong>I.4 Contamination note †</strong> — <strong>Knowledge cutoff of <code>gpt-5.4-mini-2026-03-17</code>: 31 August 2025</strong>,
+  per the provider's model documentation.</li>
+</ul></div>
+<div class="b" id="L360" data-from="360" data-to="361"><span class="n">360</span><p><strong>The cutoff predates every material item in this project's timeline</strong>, so the exposure surface is
+  close to empty:</p></div>
+<div class="b" id="L363" data-from="363" data-to="372"><span class="n">363</span><table>
+<thead>
+<tr>
+<th>item</th>
+<th>date</th>
+<th style="text-align: center;">pre-cutoff?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>model knowledge cutoff</td>
+<td>31 Aug 2025</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td>this study's megastudy preregistration (doi:10.5281/zenodo.20160212)</td>
+<td>2026</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr>
+<td>benchmark preregistration and survey instrument, incl. the 16 intervention texts</td>
+<td>2026</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr>
+<td>this study's human data collection</td>
+<td>May–Jul 2026</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr>
+<td>this study's outcome data</td>
+<td>never published</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr>
+<td>persona source: Voelkel et al., <em>Nature Climate Change</em> (results)</td>
+<td>5 Jan 2026</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr>
+<td>persona source: CCC public OSF data (10.17605/OSF.IO/2MCF8)</td>
+<td>Jan 2026</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr>
+<td>persona source: CCC Stage 1 protocol (doi:10.6084/m9.figshare.25807429)</td>
+<td>2024</td>
+<td style="text-align: center;"><strong>yes</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="b" id="L374" data-from="374" data-to="375"><span class="n">374</span><p><strong>Outcome contamination is impossible by construction</strong> regardless of cutoff: this study's outcome
+  data has never been published, shared, or made accessible to anyone outside the research lead.</p></div>
+<div class="b" id="L377" data-from="377" data-to="379"><span class="n">377</span><p><strong>This study's own materials post-date the cutoff</strong>, so unlike a late-cutoff model, this one cannot
+  have seen the preregistrations, the benchmark instrument, or the 16 intervention texts. The
+  intervention texts were supplied to it only in our prompts.</p></div>
+<div class="b" id="L381" data-from="381" data-to="387"><span class="n">381</span><p><strong>The persona source is also almost entirely post-cutoff.</strong> We flagged in an earlier draft that
+  Voelkel et al. (2026) shares 7 verbatim items with this study's outcomes (I.2) and that a model
+  which had read it might carry informed priors about those items' levels. The 31 Aug 2025 cutoff
+  makes that unlikely: the paper, its reported effects and its public dataset all appeared in
+  January 2026. The one plausible pre-cutoff exposure is the <strong>2024 Stage 1 protocol</strong>, which
+  contains that study's design and item wording but <strong>no results</strong> — so it could at most have
+  familiarised the model with question phrasing it was shown verbatim anyway.</p></div>
+<div class="b" id="L389" data-from="389" data-to="389"><span class="n">389</span><p>We are aware of no specific evidence of exposure to any of the above.</p></div>
+<div class="b" id="L391" data-from="391" data-to="391"><span class="n">391</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L393" data-from="393" data-to="397"><span class="n">393</span><ul>
+<li><strong>J.1 Design-space search †</strong> — <strong>There is no ground truth, so no configuration was selected on
+  accuracy.</strong> The only available criterion was <em>non-degeneracy</em> — that the pipeline returns
+  parseable, in-range, non-constant answers — plus measured cost. Configurations were <strong>not</strong> tuned
+  toward larger effects: true effects in this literature run 1–4 percentage points, and tuning
+  toward magnitude risks over-shooting the calibration slope with no way to detect it.</li>
+</ul></div>
+<div class="b" id="L399" data-from="399" data-to="407"><span class="n">399</span><p><strong>The persona source was the one choice made on prior empirical grounds rather than cost.</strong> The
+  natural starting point for this method is a large general-purpose attitudinal survey — the World
+  Values Survey or the GSS — which is what the WorldAgents work described in D.2 used. That work's
+  finding was that conditioning helps when the persona carries <strong>in-domain</strong> information, and that
+  general attitudinal batteries contribute little once demographics are present. Since the target
+  here is climate attitudes and trust in climate scientists, we therefore went looking for a
+  climate-specific survey with individual-level pre-treatment responses, and used Voelkel et al.
+  (2026) instead of the WVS. That decision was made before any prediction was generated and was not
+  revisited; no WVS-based variant was run against this benchmark.</p></div>
+<div class="b" id="L409" data-from="409" data-to="409"><span class="n">409</span><p><strong>Configurations tried (123 probe calls, ~$0.43 total):</strong></p></div>
+<div class="b" id="L411" data-from="411" data-to="419"><span class="n">411</span><table>
+<thead>
+<tr>
+<th>factor</th>
+<th>tried</th>
+<th>chosen</th>
+<th>basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>persona source</td>
+<td>general attitudinal survey (WVS/GSS), climate-specific survey</td>
+<td><strong>climate-specific</strong></td>
+<td>prior finding that only in-domain conditioning helps (above)</td>
+</tr>
+<tr>
+<td>model</td>
+<td><code>gpt-5.6-sol</code>, <code>gpt-5.4-mini</code></td>
+<td><code>gpt-5.4-mini</code></td>
+<td>~$285 vs ~$450+ for the full run; nothing in the scoring reads reasoning; no accuracy evidence either way</td>
+</tr>
+<tr>
+<td>batching</td>
+<td>1 call × 44 items, 11 calls × 4 items</td>
+<td><strong>11 × 4</strong></td>
+<td>consistency with this team's interview-agent entry, so the two Tier-1 entries differ in persona source rather than elicitation</td>
+</tr>
+<tr>
+<td>reasoning field in the reply</td>
+<td>none / one global / per item</td>
+<td>none</td>
+<td>never scored</td>
+</tr>
+<tr>
+<td><code>reasoning_effort</code></td>
+<td><code>"none"</code>, provider default</td>
+<td><code>"none"</code></td>
+<td>verified 0 reasoning tokens returned on every call</td>
+</tr>
+<tr>
+<td>work ordering</td>
+<td>persona-major, condition-major</td>
+<td>persona-major</td>
+<td>measured cheaper per session on matched cold runs</td>
+</tr>
+<tr>
+<td>pause after the first call of a session</td>
+<td>0 s, 3 s</td>
+<td>0 s</td>
+<td>measured: the pause did not improve prompt-cache reuse</td>
+</tr>
+</tbody>
+</table></div>
+<div class="b" id="L421" data-from="421" data-to="423"><span class="n">421</span><p>Nothing else was varied. No prompt was rewritten in response to model output: the prompt
+  structure was fixed before the production run and the run was executed once, in full, without
+  restarts for quality reasons.</p></div>
+<div class="b" id="L425" data-from="425" data-to="425"><span class="n">425</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L427" data-from="427" data-to="436"><span class="n">427</span><ul>
+<li><strong>K.1 Code &amp; materials</strong> — All pipeline code is in <code>code/</code> in this repository and reads the
+  repo's own shipped <code>survey/</code> and <code>codebook.csv</code>, so a cloner regenerates the personas, prompts
+  and composites without external files — except the CCC export (I.2), which is obtained from its
+  OSF DOI. Repository: &lt;https://github.com/Applejuize/silicon-benchmark-survey-agent&gt;, recorded in
+  <code>metadata.json</code> → <code>code_repository</code>. <strong><code>TODO</code>: confirm that repository exists and is pushed before
+  the release</strong> — the URL mirrors the naming of our Tier-3 entry but is not yet verified.
+  No secrets in the repo; the API key is read from a
+  gitignored <code>.env</code> outside every entry repository. <strong>Determinism: none</strong> — temperature 1.0 with
+  no seed (F.1). The personas, prompts and composite arithmetic are fully deterministic; only the
+  model responses are not.</li>
+</ul></div>
+<div class="b" id="L437" data-from="437" data-to="441"><span class="n">437</span><ul>
+<li><strong>K.2 Raw output logs †</strong> — <strong>Complete and unprocessed</strong>, deposited in this record as
+  <code>code/raw_responses/responses.jsonl.gz</code> (3.3 MB gzipped; 74 MB raw; <strong>SHA-256
+  <code>17a89c2c13c5a3e8ed4e6045581af05c9cc0eba5902d3e5f42e02830a8be33cb</code></strong>). The organizers permit an archive in place of
+  the plain file ("put them, or their archive + SHA-256 hash, in the repo"), so this is in the
+  deposit rather than a separate Zenodo upload.</li>
+</ul></div>
+<div class="b" id="L443" data-from="443" data-to="448"><span class="n">443</span><p>One JSON record per API call — <strong>181,731 records</strong> — each carrying the persona id, condition,
+  batch index, the item keys requested, the parsed answers, any parse problems, and the full token
+  usage for that call. Every submitted value therefore traces back to the individual call that
+  produced it and to the prompt that call was built from (prompts are regenerable from
+  <code>profiles_raked.csv</code> + <code>render.py</code>, and eleven are materialised verbatim in
+  <code>code/prompt_examples/</code>).</p></div>
+<div class="b" id="L450" data-from="450" data-to="455"><span class="n">450</span><p><strong>Scope limit, stated explicitly.</strong> What is archived is the provider's <em>returned output</em>. Calls
+  were made with <code>reasoning_effort="none"</code> and the provider reported <strong>0 reasoning tokens</strong> on every
+  call, so there is no hidden chain of thought to be missing here. The provider returns no
+  <code>system_fingerprint</code> for this model. Nothing returned by the API has been withheld, filtered or
+  edited in this archive; <code>answers</code> is the parsed form and the raw reply text is retained for any
+  call that failed to parse (there were none).</p></div>
+<div class="b" id="L457" data-from="457" data-to="458"><span class="n">457</span><p>Alongside it: <code>run_summary.json</code> (final token and cost totals), <code>run_final.log</code> (the run's
+  progress log), and <code>probe/</code> (the 2×2 model × batching probe from J.1, with its own raw replies).</p></div>
+<div class="b" id="L460" data-from="460" data-to="468"><span class="n">460</span><ul>
+<li><strong>K.3 Computational resources</strong> — Completed run, from <code>code/output/main/raw/run_summary.json</code>:
+  <strong>181,731 billed API calls</strong> for 17,000 sessions × 11 batches, model <code>gpt-5.4-mini</code>.
+  Tokens: <strong>367,513,832 input</strong> (of which <strong>44,388,864 served from cache,
+  12%</strong>), <strong>8,708,066 output</strong>,
+  <strong>0 reasoning tokens</strong>. At $0.75 / $0.075 / $4.50 per 1M input / cached-input / output:
+  <strong>$284.86</strong> total, i.e. $0.001567 per call and
+  $0.01676 per 11-call session. Wall clock <strong>105
+  minutes</strong> at 28 concurrent workers on one machine. Probing and smoke tests before the run added
+  ~$0.43 across 123 calls.</li>
+</ul></div>
+<div class="b" id="L470" data-from="470" data-to="470"><span class="n">470</span><h2>L · Disclosure class</h2></div>
+<div class="b" id="L472" data-from="472" data-to="474"><span class="n">472</span><p><strong>Class A — every item above is public.</strong> Nothing is escrowed and nothing is withheld, including
+the †-marked items (I.2 external human data, I.4 contamination, J.1 design-space search, K.2 raw
+logs). <code>metadata.json</code> → <code>disclosure_class</code> is <code>"A"</code> and <code>escrow_doi</code> is null, consistent with this.</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

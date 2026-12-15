@@ -1,0 +1,194 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 12</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 12</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22208840" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1></div>
+<div class="b" id="L3" data-from="3" data-to="10"><span class="n">3</span><p>Fill in every item before the prediction lock; this file ships inside your repo's Zenodo release
+(see the README's <strong>Deposit</strong> step). This form covers <strong>one entry</strong> (one repo / one Zenodo release,
+<code>primary</code> or <code>secondary-k</code> — see the README's <strong>What counts as a submission</strong>); if you submit several
+entries, fill one form per entry. Items marked <strong>★</strong>
+must be disclosed <strong>fully publicly</strong> (never escrowed or withheld). Items marked <strong>†</strong> must be at
+minimum escrowed — they may be sealed from the public, but never withheld from the core team. Items
+not applicable to your approach: write <code>N/A</code>. When several models serve different pipeline stages, complete the model
+sections (B) once per model. See the call's <strong>Disclosure policy</strong> for escrow rules.</p></div>
+<div class="b" id="L12" data-from="12" data-to="12"><span class="n">12</span><hr /></div>
+<div class="b" id="L14" data-from="14" data-to="14"><span class="n">14</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L16" data-from="16" data-to="16"><span class="n">16</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L18" data-from="18" data-to="18"><span class="n">18</span><ul>
+<li><strong>0.2 Plain-language summary ★</strong> — Our approach uses Gemma 4 31B (<code>google/gemma-4-31B-it</code>) to simulate 1,000 U.S. respondent profiles under the control condition and each of the 16 interventions, producing 17,000 individual survey responses and 208 treatment effects. We calibrate the overall treatment effect level using 136 human treatment effects from 31 completed randomized experiments, giving each study equal weight. The calibration shifts the overall mean of the range-normalized simulated effects to the external estimate while preserving their relative pattern. Final responses are then mapped to the survey response scales.</li>
+</ul></div>
+<div class="b" id="L20" data-from="20" data-to="20"><span class="n">20</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★</strong> — Tier 1; population-grounded respondent-level survey simulation with external overall-mean calibration.</li>
+</ul></div>
+<div class="b" id="L22" data-from="22" data-to="22"><span class="n">22</span><ul>
+<li><strong>0.4 Pipeline diagram</strong> — CES 2024 microdata → 1,000 respondent profiles → condition-specific Gemma survey simulation → 208 range-normalized treatment effects → external overall-mean calibration → native-scale response projection and composite reconstruction → 17,000-row Tier-1 file.</li>
+</ul></div>
+<div class="b" id="L24" data-from="24" data-to="24"><span class="n">24</span><ul>
+<li><strong>0.5 Coverage ★</strong> — Full coverage: 1,000 submitted respondents in control and in each of 16 interventions, yielding 17,000 rows and all 16 × 13 = 208 intervention–outcome ATE values, with the required demographic moderators and respondent-level outcomes.</li>
+</ul></div>
+<div class="b" id="L26" data-from="26" data-to="26"><span class="n">26</span><h2>A · Scope of LLM use</h2></div>
+<div class="b" id="L28" data-from="28" data-to="28"><span class="n">28</span><ul>
+<li><strong>A.1 Purpose</strong> — Gemma generates joint respondent-level survey responses under each experimental condition. The simulations provide baseline response distributions, cross-outcome dependence, subgroup heterogeneity, and intervention–outcome treatment effects. Completed human experiments provide an external reference for the overall treatment effect level; deterministic calibration and native-support projection produce the final benchmark responses.</li>
+</ul></div>
+<div class="b" id="L30" data-from="30" data-to="30"><span class="n">30</span><ul>
+<li><strong>A.2 Degree of automation ★</strong> — Fully automated at prediction time. Post-processing is deterministic and reproducible from the frozen provider outputs. </li>
+</ul></div>
+<div class="b" id="L32" data-from="32" data-to="32"><span class="n">32</span><h2>B · Model / system details (once per model)</h2></div>
+<div class="b" id="L34" data-from="34" data-to="34"><span class="n">34</span><ul>
+<li><strong>B.1 Model name(s)</strong> — <code>google/gemma-4-31B-it</code> (Gemma 4 31B instruction-tuned; Google DeepMind), served by Together AI. Model card: https://ai.google.dev/gemma/docs/core/model_card_4</li>
+</ul></div>
+<div class="b" id="L36" data-from="36" data-to="36"><span class="n">36</span><ul>
+<li><strong>B.2 Access &amp; context mode</strong> — Together AI API v1 / Batch API using chat-completions requests. Each simulated respondent is generated in a fresh condition-specific interaction; the sequential Consensus intervention carries only the state required by its within-condition sequence.</li>
+</ul></div>
+<div class="b" id="L38" data-from="38" data-to="38"><span class="n">38</span><ul>
+<li><strong>B.3 Configuration</strong> — temperature 1.0; top-p 0.95; <code>top_k</code> omitted from the provider request, with the effective provider-side default not independently established; max tokens 1,024; presence/frequency penalties 0; stop unset; one completion per production attempt; request-specific seeds recorded in manifests; <code>chat_template_kwargs={"enable_thinking": false}</code>; structured responses without chain-of-thought output.</li>
+</ul></div>
+<div class="b" id="L40" data-from="40" data-to="40"><span class="n">40</span><ul>
+<li><strong>B.4 Customization</strong> — The released model is used without fine-tuning. Each request contains the respondent profile, relevant experimental material, questionnaire, and a structured response format. No retrieval, browsing, or external tools are used.</li>
+</ul></div>
+<div class="b" id="L42" data-from="42" data-to="42"><span class="n">42</span><ul>
+<li><strong>B.5 Persistent memory</strong> — Interactions are condition-based. Respondents and experimental conditions do not share conversational state; the sequential Consensus condition retains only its own condition-specific state.</li>
+</ul></div>
+<div class="b" id="L44" data-from="44" data-to="44"><span class="n">44</span><ul>
+<li><strong>B.6 Inference stack</strong> — N/A. Provider-hosted Together AI inference. Provider request metadata and serving fingerprints are retained with the raw logs.</li>
+</ul></div>
+<div class="b" id="L46" data-from="46" data-to="46"><span class="n">46</span><ul>
+<li><strong>B.7 Ensembles</strong> — N/A. The final approach uses a single LLM model (<code>google/gemma-4-31B-it</code>).</li>
+</ul></div>
+<div class="b" id="L48" data-from="48" data-to="48"><span class="n">48</span><h2>C · Prompts</h2></div>
+<div class="b" id="L50" data-from="50" data-to="50"><span class="n">50</span><ul>
+<li><strong>C.1 Exact prompts</strong> — Exact compiler code, rendered prompts, request manifests, and hashes are deposited. The final prompts reproduce the participant-visible benchmark materials and questionnaire. Consensus is implemented sequentially as described in E.2.</li>
+</ul></div>
+<div class="b" id="L52" data-from="52" data-to="52"><span class="n">52</span><ul>
+<li><strong>C.2 System-wide instructions</strong> — Adopt the supplied demographic profile; answer the survey as that respondent; use the stated response scales exactly; do not explain or discuss the study design; return the requested structured responses.</li>
+</ul></div>
+<div class="b" id="L54" data-from="54" data-to="54"><span class="n">54</span><ul>
+<li><strong>C.3 Prompt-design rationale</strong> — Prompts use observed pretreatment demographics, benchmark-native survey wording, and constrained response supports. This design follows evidence that demographic conditioning can recover meaningful subgroup structure while persona formulation and response-generation format can affect synthetic survey fidelity (Argyle et al., <em>Political Analysis</em>, 2023, doi:10.1017/pan.2023.2; Lutz et al., <em>Findings of EMNLP</em>, 2025, doi:10.18653/v1/2025.findings-emnlp.1261; Ahnert et al., ACL 2026, doi:10.18653/v1/2026.acl-long.1927).</li>
+</ul></div>
+<div class="b" id="L56" data-from="56" data-to="56"><span class="n">56</span><h2>D · Persona / profile construction (Tiers 1–2)</h2></div>
+<div class="b" id="L58" data-from="58" data-to="58"><span class="n">58</span><ul>
+<li><strong>D.1 Profile source</strong> — 2024 Cooperative Election Study (CES) Common Content, Harvard Dataverse, doi:10.7910/DVN/X11EP6. The target population consists of 1,000 complete respondent rows selected to preserve observed joint demographic relationships while matching the benchmark population constraints.</li>
+</ul></div>
+<div class="b" id="L60" data-from="60" data-to="60"><span class="n">60</span><ul>
+<li><strong>D.2 Profile verbalization</strong> — Deterministic template over observed pretreatment characteristics: age, gender, race/ethnicity, education, household income, party identification, state, and—when observed—political ideology and religion. Climate attitudes, trust outcomes, policy attitudes, and other target-adjacent variables are excluded.</li>
+</ul></div>
+<div class="b" id="L62" data-from="62" data-to="62"><span class="n">62</span><ul>
+<li><strong>D.3 Assignment &amp; weighting</strong> — The same 1,000 respondent profiles are used across all 17 conditions, eliminating arm-to-arm differences in respondent composition. Profiles are quota-aligned to the published gender × age and gender × race targets where defined. Submitted condition means are unweighted.</li>
+</ul></div>
+<div class="b" id="L64" data-from="64" data-to="64"><span class="n">64</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L66" data-from="66" data-to="66"><span class="n">66</span><ul>
+<li><strong>E.1 Stimulus presentation</strong> — Participant-visible benchmark materials are reproduced verbatim. For the extreme-weather intervention, respondents receive the stimulus corresponding to their state. In the control condition, respondents are assigned one of the three neutral filler texts (neckties / baseball / dances) using a frozen reproducible balanced randomization matching the survey's <code>EvenPresentation</code> design. Condition names, study hypotheses, and intended treatment directions are excluded from participant-facing prompts.</li>
+</ul></div>
+<div class="b" id="L68" data-from="68" data-to="68"><span class="n">68</span><ul>
+<li><strong>E.2 Survey walk-through</strong> — Control and the 15 non-Consensus interventions are administered in one fresh condition-specific interaction per respondent. Consensus is administered through four sequential requests: STEP_1, STEP_2, STEP_3, and OUTCOMES. Item 3 is always presented second, items 1 and 2 occupy the first and third positions according to the benchmark randomization, feedback follows each response, and the final Consensus summary is shown before the outcome questionnaire. Only the OUTCOMES response enters the submitted Consensus row.</li>
+</ul></div>
+<div class="b" id="L70" data-from="70" data-to="70"><span class="n">70</span><ul>
+<li><strong>E.3 Response elicitation</strong> — Provider-supported structured generation on benchmark-native response supports. Raw sliders are generated as 0–100 integers, donation as a 0–10 integer, and newsletter signup as binary; multi-item outcomes are derived from their constituent responses.</li>
+</ul></div>
+<div class="b" id="L72" data-from="72" data-to="72"><span class="n">72</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L74" data-from="74" data-to="74"><span class="n">74</span><ul>
+<li><strong>F.1 Runs &amp; seeds</strong> — One stochastic response is retained for each respondent profile and condition. We use a single draw rather than averaging multiple generations because the target is a respondent-level synthetic population; averaging repeated draws for the same profile would mechanically reduce stochastic response variation and compress the resulting response distributions. Request-specific seeds and inference parameters are logged. If a request fails delivery or schema validation, it may be retried up to the prespecified maximum of three attempts; the first technically valid response is retained.</li>
+</ul></div>
+<div class="b" id="L76" data-from="76" data-to="76"><span class="n">76</span><ul>
+<li><strong>F.2 Aggregation rule</strong> — Population means and treatment effects are computed from the resulting 1,000 responses per condition.</li>
+</ul></div>
+<div class="b" id="L78" data-from="78" data-to="78"><span class="n">78</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L80" data-from="80" data-to="80"><span class="n">80</span><ul>
+<li><strong>G.1 Human validation</strong> — N/A. Model responses are not manually reviewed, edited, or filtered for plausibility.</li>
+</ul></div>
+<div class="b" id="L82" data-from="82" data-to="82"><span class="n">82</span><ul>
+<li><strong>G.2 Post-processing</strong> — Responses must satisfy their request-specific JSON schema and native response support. Technical delivery or schema failures may be retried as described in F.1; substantive response values never determine retry eligibility.</li>
+</ul></div>
+<div class="b" id="L84" data-from="84" data-to="84"><span class="n">84</span><p>After calibration, control responses remain unchanged, and treatment responses receive the outcome-specific correction defined in G.3. For ordinary items and mean composites, the correction is applied to the constituent raw items. For the reverse-scored outcome <code>funding_perceptions = 100 - funding_5</code>, the corresponding raw item is shifted in the opposite direction.</p></div>
+<div class="b" id="L86" data-from="86" data-to="86"><span class="n">86</span><p>Raw-item ideals are then projected to their valid integer supports while minimizing squared deviation and matching the nearest attainable target total. Equal-cost ties are resolved reproducibly using a frozen SHA-256 priority based on a fixed seed, intervention, raw item, and respondent identifier. Demographics and target human outcomes do not enter the tie-break. Multi-item outcomes are reconstructed from the projected constituent items using the benchmark definitions. Because response supports are discrete, final ATEs may differ slightly from their pre-projection targets.</p></div>
+<div class="b" id="L88" data-from="88" data-to="88"><span class="n">88</span><ul>
+<li><strong>G.3 Calibration corrections</strong> — The final estimator calibrates the overall mean of the simulated range-normalized treatment effects using an external archive of completed human experiments while retaining the relative pattern of the simulated effects.</li>
+</ul></div>
+<div class="b" id="L90" data-from="90" data-to="90"><span class="n">90</span><p>Let $<code>N=1000</code>$, let $<code>a\in\{1,\ldots,16\}</code>$ index interventions, and let $<code>j\in\{1,\ldots,13\}</code>$ index outcomes. Let $<code>\widetilde{Y}^{\mathrm{sim}}_{iaj}</code>$ and $<code>\widetilde{Y}^{\mathrm{sim}}_{i0j}</code>$ denote the simulated scored outcome values for respondent $<code>i</code>$ under intervention $<code>a</code>$ and control, respectively, and let $<code>R_j&gt;0</code>$ denote the attainable range width of outcome $<code>j</code>$.</p></div>
+<div class="b" id="L92" data-from="92" data-to="92"><span class="n">92</span><p>The simulated ATE and its range-normalized form are</p></div>
+<div class="b" id="L94" data-from="94" data-to="94"><span class="n">94</span><p>$$\widetilde{\tau}^{\mathrm{sim}}<em>{aj} = \frac{1}{N} \sum</em>{i=1}^{N} \left( \widetilde{Y}^{\mathrm{sim}}<em>{iaj} - \widetilde{Y}^{\mathrm{sim}}</em>{i0j} \right), \qquad g_{aj} = 100 \frac{\widetilde{\tau}^{\mathrm{sim}}_{aj}}{R_j}.$$</p></div>
+<div class="b" id="L97" data-from="97" data-to="97"><span class="n">97</span><p>The overall mean across the $<code>16\times13=208</code>$ values is</p></div>
+<div class="b" id="L99" data-from="99" data-to="99"><span class="n">99</span><p>$$\bar g = \frac{1}{208} \sum_{a=1}^{16} \sum_{j=1}^{13} g_{aj}.$$</p></div>
+<div class="b" id="L102" data-from="102" data-to="102"><span class="n">102</span><p>Target and external effects are computed on their scored outcome representations using the same frozen orientation convention. <code>funding_perceptions</code> is reverse-scored as <code>100 - funding_5</code> before effects are computed; no additional sign multiplier is applied during calibration.</p></div>
+<div class="b" id="L104" data-from="104" data-to="104"><span class="n">104</span><p>The external calibration archive contains 136 eligible treatment effects from 31 completed randomized experiments. Each external effect is normalized by its native outcome range, effects are averaged within study, and the 31 study means receive equal weight. The resulting external mean is</p></div>
+<div class="b" id="L106" data-from="106" data-to="106"><span class="n">106</span><p>$$\widehat{\mu}_{\mathrm{ext}} = 1.9558595458395387 \approx 1.96$$</p></div>
+<div class="b" id="L109" data-from="109" data-to="109"><span class="n">109</span><p>percentage points of native outcome range.</p></div>
+<div class="b" id="L111" data-from="111" data-to="111"><span class="n">111</span><p>The calibrated pre-projection normalized ATE is</p></div>
+<div class="b" id="L113" data-from="113" data-to="113"><span class="n">113</span><p>$$\widehat{\theta}<em>{aj} = \widehat{\mu}</em>{\mathrm{ext}} + \left( g_{aj}-\bar g \right).$$</p></div>
+<div class="b" id="L116" data-from="116" data-to="116"><span class="n">116</span><p>This is an additive overall-mean calibration: every normalized ATE receives the same shift $<code>\widehat{\mu}_{\mathrm{ext}}-\bar g</code>$. It therefore preserves all pairwise differences among the 208 normalized simulated effects before support projection.</p></div>
+<div class="b" id="L118" data-from="118" data-to="118"><span class="n">118</span><p>The corresponding native-scale target is</p></div>
+<div class="b" id="L120" data-from="120" data-to="120"><span class="n">120</span><p>$$\widehat{\tau}<em>{aj} = \frac{R_j}{100} \widehat{\theta}</em>{aj},$$</p></div>
+<div class="b" id="L123" data-from="123" data-to="123"><span class="n">123</span><p>and the treatment-arm correction simplifies to</p></div>
+<div class="b" id="L125" data-from="125" data-to="125"><span class="n">125</span><p>$$c_j = \widehat{\tau}<em>{aj} - \widetilde{\tau}^{\mathrm{sim}}</em>{aj} = \frac{R_j}{100} \left( \widehat{\mu}_{\mathrm{ext}}-\bar g \right).$$</p></div>
+<div class="b" id="L128" data-from="128" data-to="128"><span class="n">128</span><p>Thus the same native-scale correction $<code>c_j</code>$ is applied across interventions for a given outcome. Control responses are not shifted. Native-support projection may introduce small deviations between the calibrated pre-projection target and the final submitted ATE.</p></div>
+<div class="b" id="L130" data-from="130" data-to="130"><span class="n">130</span><p>The calibration is motivated by evidence that LLM simulations can recover experimental signal while misestimating treatment effect levels (Ashokkumar et al., <em>Nature</em>, 2026, doi:10.1038/s41586-026-10742-x) and by evidence of residual bias in unrectified synthetic survey responses (Krsteski et al., ACL 2026, doi:10.18653/v1/2026.acl-long.498). Target human outcomes do not enter calibration.</p></div>
+<div class="b" id="L132" data-from="132" data-to="132"><span class="n">132</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L134" data-from="134" data-to="134"><span class="n">134</span><ul>
+<li><strong>H.1 Fine-tuning data</strong> — N/A. Released Gemma weights are used directly.</li>
+</ul></div>
+<div class="b" id="L136" data-from="136" data-to="136"><span class="n">136</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora</strong> — N/A. Inference context is constructed directly from the respondent profile, participant-visible condition material, and benchmark questionnaire rather than an auxiliary retrieval corpus.</li>
+</ul></div>
+<div class="b" id="L138" data-from="138" data-to="138"><span class="n">138</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L140" data-from="140" data-to="140"><span class="n">140</span><ul>
+<li><strong>I.1 Competing interests ★</strong> — The authors declare no competing interests.</li>
+</ul></div>
+<div class="b" id="L142" data-from="142" data-to="142"><span class="n">142</span><ul>
+<li><strong>I.2 External human data †</strong> — External human data comprise: (i) CES 2024 Common Content (doi:10.7910/DVN/X11EP6) for respondent-profile construction; (ii) two American Trends Panel W149 items distributed with Krsteski et al. (ACL 2026), <code>LIVSTAN_W149</code> and <code>SCOTUS_JOB_W149</code>, used for respondent-simulator model selection; (iii) Orchinik et al. (2024), <em>PNAS Nexus</em>, doi:10.1093/pnasnexus/pgae485, used only for a post-freeze diagnostic; and (iv) 136 eligible treatment effects from 31 randomized experiments in the Ashokkumar et al. (2026) 70-study archive, used to estimate the external calibration mean. The deposited calibration table records the included studies, treatment/control definitions, outcome ranges, and effect definitions.</li>
+</ul></div>
+<div class="b" id="L144" data-from="144" data-to="144"><span class="n">144</span><ul>
+<li><strong>I.3 Blinding attestation ★</strong> — <strong>mandatory.</strong> We attest that no team member accessed, solicited, inferred, or was shown human outcome data from the target megastudy, including pilots, before the prediction lock. Target human outcomes do not enter model selection, external calibration, retry eligibility, post-processing, or method choice. [team member], [team member], 31.08.2026.</li>
+</ul></div>
+<div class="b" id="L146" data-from="146" data-to="146"><span class="n">146</span><ul>
+<li><strong>I.4 Contamination note †</strong> — The official Gemma 4 model card reports a January 2025 pretraining-data cutoff. This does not establish that individual pre-2025 external studies were absent from training, and we therefore do not characterize the external validation sets as contamination-free holdouts. The target human outcomes remained unreleased and inaccessible to the team throughout method development.</li>
+</ul></div>
+<div class="b" id="L148" data-from="148" data-to="148"><span class="n">148</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L150" data-from="150" data-to="150"><span class="n">150</span><ul>
+<li><strong>J.1 Design-space search †</strong> — Gemma-4-31B-it and DeepSeek-V4-Pro-0813 were compared on two American Trends Panel W149 items using the equal-weight mean normalized Wasserstein-1 distance between simulated and human response distributions. Gemma scored 7.5048 percentage points versus 14.2626 for DeepSeek and was selected as the respondent simulator. Gemma is an open-weight model, which supports transparency and reproducibility.</li>
+</ul></div>
+<div class="b" id="L153" data-from="153" data-to="153"><span class="n">153</span><p>Treatment effect calibration was selected using whole-study validation on the frozen 31-study external archive. The final estimator uses the equal-weighted external study mean as an overall-mean calibration target while retaining the relative pattern of the 208 simulated treatment effects. After the estimator and target prediction values were frozen, the method was evaluated on Orchinik et al. (2024). This post-freeze diagnostic did not influence the submitted method.</p></div>
+<div class="b" id="L155" data-from="155" data-to="155"><span class="n">155</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L157" data-from="157" data-to="157"><span class="n">157</span><ul>
+<li><strong>K.1 Code &amp; materials</strong> — The complete code and frozen materials are deposited in the repository: https://github.com/forsterkerstin/silicon-sample-submission. The Zenodo DOI will be added after release archiving.</li>
+</ul></div>
+<div class="b" id="L159" data-from="159" data-to="159"><span class="n">159</span><ul>
+<li><strong>K.2 Raw output logs †</strong> — Complete provider outputs, request manifests, serving metadata, and technical-failure logs are deposited under <code>pipeline/outputs/target_production/</code>. <code>pipeline/outputs/target_production/final_submission_row_provenance.csv</code> maps every submitted row to the provider response retained for that row.</li>
+</ul></div>
+<div class="b" id="L161" data-from="161" data-to="161"><span class="n">161</span><ul>
+<li><strong>K.3 Computational resources</strong> — Final target generation comprises 20,000 logical requests: 16,000 standard requests for control and the 15 non-Consensus interventions, plus 4,000 sequential Consensus requests. Only the OUTCOMES response is submitted for each Consensus profile. Additional physical calls arose from bounded technical retries, serving-format remediation, and the final control-filler correction; exact request counts, submission timestamps, token counts, and provider provenance are retained in the deposited production ledgers.</li>
+</ul></div>
+<div class="b" id="L163" data-from="163" data-to="163"><span class="n">163</span><h2>L · Disclosure class</h2></div>
+<div class="b" id="L165" data-from="165" data-to="169"><span class="n">165</span><p>Each item above is deposited as <strong>public</strong>, <strong>escrowed</strong> (sealed from the public but available to the
+core team and auditors under confidentiality, with a public SHA-256 hash + timestamp so the lock is
+still verifiable — an embargo with a sunset date is encouraged), or <strong>withheld</strong> (permitted only for
+items marked neither ★ nor †). Your entry's class is set by its <strong>most restricted item</strong> and recorded
+in <code>metadata.json</code> → <code>disclosure_class</code> (and <code>escrow_doi</code> if anything is escrowed):</p></div>
+<div class="b" id="L171" data-from="171" data-to="171"><span class="n">171</span><ul>
+<li><strong>A · Open</strong> — all items public. Full results-table standing; all features enter the design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L172" data-from="172" data-to="172"><span class="n">172</span><ul>
+<li><strong>B · Escrowed</strong> — some items sealed but every item is available to the core team/auditors under confidentiality. Full standing with an <em>escrowed</em> badge; only publicly disclosed features enter the design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L173" data-from="173" data-to="173"><span class="n">173</span><ul>
+<li><strong>C · Sealed</strong> — one or more permitted items withheld even from escrow. Scored and reported with a <em>not independently verifiable</em> flag; excluded from the approach catalogue and design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L175" data-from="175" data-to="176"><span class="n">175</span><p>★ items must always be public (never escrowed or withheld). † items must be at minimum escrowed. Full
+policy: &lt;https://janpfander.github.io/llm_predictions_megastudy/#disclosure&gt;</p></div>
+<div class="b" id="L178" data-from="178" data-to="178"><span class="n">178</span><p>Entry class: <strong>A · Open</strong>. Every ★ and † item above is deposited fully publicly in this repository; nothing is escrowed or withheld, so no <code>escrow_doi</code> applies.</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

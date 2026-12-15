@@ -8,6 +8,13 @@ project:
     - "!slides/05_26_mpg_berlin.qmd"
   resources:
     - amendment_preregistration.html
+    # the public copy of the submission explorer, written by NOTES/sync_explorer.py. Folders are named one by one:
+    # never explorer/**, which would publish internal build files once the branch manuscript is merged.
+    - explorer/index.html
+    - explorer/css/**
+    - explorer/js/**
+    - explorer/data/**
+    - explorer/forms/**
 
 freeze: auto 
 

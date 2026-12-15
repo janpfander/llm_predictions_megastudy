@@ -1,0 +1,377 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 18c</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 18c</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22214894" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1></div>
+<div class="b" id="L3" data-from="3" data-to="3"><span class="n">3</span><p>Entry: <strong><code>secondary-2</code></strong> · Team <strong><code>team_X</code></strong> · Tier <strong>2</strong> · Disclosure class <strong>A (open)</strong></p></div>
+<div class="b" id="L5" data-from="5" data-to="8"><span class="n">5</span><p>This form covers one entry. Our team deposits three Tier-2 entries that differ in <strong>exactly one
+factor — the shrinkage strength applied to predicted effect magnitudes</strong>. Everything else
+(models, prompts, personas, replicates, aggregation, moderator treatment) is identical across
+all three. The others are <code>primary</code> (lambda 0.446) and <code>secondary-1</code> (lambda 0.62).</p></div>
+<div class="b" id="L10" data-from="10" data-to="10"><span class="n">10</span><hr /></div>
+<div class="b" id="L12" data-from="12" data-to="12"><span class="n">12</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L14" data-from="14" data-to="16"><span class="n">14</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L18" data-from="18" data-to="29"><span class="n">18</span><ul>
+<li><strong>0.2 Plain-language summary ★</strong> — We ask large language models to act as expert forecasters
+  rather than as survey respondents. For each of the 16 interventions and each of the 13
+  outcomes, an LLM adopting one of ten expert personas reads the full study context (sample
+  description, the control filler texts, the intervention text verbatim, the exact item wording
+  and scales) and predicts what the control group's mean and the treated group's mean will be.
+  Because both numbers come from the same call, the difference between them is protected from
+  the model's general uncertainty about where Americans sit on any given scale. We repeat this
+  across ten personas, four replicates and two models — 80 forecasts per cell — and take the
+  median treatment effect. Finally, because language models reliably overstate how large
+  experimental effects are, we shrink all predicted effects by a single multiplicative factor
+  estimated by running the very same pipeline on an already-published megastudy whose true
+  answers are known.</li>
+</ul></div>
+<div class="b" id="L31" data-from="31" data-to="33"><span class="n">31</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★</strong> — Tier 2 (cell-level means). Family: direct
+  expert forecast (not per-respondent simulation); two-model equal-weight ensemble;
+  literature-conditioned; zero-shot (no fine-tuning, no retrieval at inference).</li>
+</ul></div>
+<div class="b" id="L35" data-from="35" data-to="48"><span class="n">35</span><ul>
+<li><strong>0.4 Pipeline diagram</strong> —
+  1. Parse benchmark materials → <code>build/interventions.json</code>, <code>build/outcomes.json</code>
+     (16 intervention texts + 3 control fillers verbatim; 13 outcomes with item wording,
+     scales, composites).
+  2. Realize the state-adaptive <code>Extreme weather predictions</code> arm as 4 case stimuli with US
+     population weights → <code>build/extreme_weather_cases.json</code>.
+  3. For each (condition × outcome × persona × replicate): one LLM call returning strict JSON
+     with <code>control_mean</code>, <code>treatment_mean</code>, <code>sd</code> → <code>runs/&lt;id&gt;/raw.jsonl</code>. 8,320 calls per model.
+  4. Aggregate: median ATE per cell across the 80 forecasts; population-weighted combination
+     for the state-adaptive arm; recode <code>funding_perceptions</code> → <code>runs/&lt;id&gt;/ate_diagnostics.json</code>.
+  5. Ensemble the two models (equal weight), apply shrinkage lambda, rebuild cells as
+     <code>control + ATE</code>, clip to native scale → <code>predictions/*_cells_main.csv</code>.
+  6. Expand to the moderator grid under a no-moderation assumption →
+     <code>predictions/*_cells_moderator.csv</code>.</li>
+</ul></div>
+<div class="b" id="L50" data-from="50" data-to="53"><span class="n">50</span><ul>
+<li><strong>0.5 Coverage ★</strong> — Full coverage confirmed. <code>cells_main</code>: 221 rows = all 17 conditions
+  × 13 outcomes. <code>cells_moderator</code>: 5,967 rows = 17 conditions × 27 moderator levels
+  × 13 outcomes. All 16 interventions and all 13 outcomes present; no missing cells, no <code>NA</code>,
+  no duplicates. 208 scored treatment effects, each backed by 80 model forecasts.</li>
+</ul></div>
+<div class="b" id="L55" data-from="55" data-to="55"><span class="n">55</span><h2>A · Scope of LLM use</h2></div>
+<div class="b" id="L57" data-from="57" data-to="59"><span class="n">57</span><ul>
+<li><strong>A.1 Purpose</strong> — LLMs are used at exactly one stage: forecasting the control-group and
+  treatment-group mean for each condition × outcome cell. All other stages (material parsing,
+  aggregation, calibration, file assembly) are deterministic Python with no LLM involvement.</li>
+</ul></div>
+<div class="b" id="L61" data-from="61" data-to="64"><span class="n">61</span><ul>
+<li><strong>A.2 Degree of automation ★</strong> — Fully automated at prediction time; no human in the loop.
+  No forecast was inspected, edited, re-run or filtered on the basis of its value. Humans chose
+  the pipeline configuration and the calibration rule <em>before</em> the target-study forecasts were
+  aggregated, and wrote the code; they did not touch individual outputs.</li>
+</ul></div>
+<div class="b" id="L66" data-from="66" data-to="66"><span class="n">66</span><h2>B · Model / system details</h2></div>
+<div class="b" id="L68" data-from="68" data-to="68"><span class="n">68</span><p>Two models, equal weight, used identically.</p></div>
+<div class="b" id="L70" data-from="70" data-to="74"><span class="n">70</span><ul>
+<li><strong>B.1 Model name(s)</strong> —
+  (i) <code>z-ai/glm-5.3-flash</code> served via OpenRouter (&lt;https://openrouter.ai&gt;).
+  (ii) <code>deepseek/deepseek-v4-flash-0731</code> served via OpenRouter.
+  A third model (<code>zai-org/GLM-5.2-FP8</code>, self-hosted vLLM at MPCDF) and a fourth
+  (<code>qwen/qwen3.8-flash</code>) were run but did not complete; both are excluded — see J.1.</li>
+</ul></div>
+<div class="b" id="L76" data-from="76" data-to="80"><span class="n">76</span><ul>
+<li><strong>B.2 Access &amp; context mode</strong> — OpenAI-compatible <code>/v1/chat/completions</code> HTTP API via
+  OpenRouter. <strong>Stateless</strong>: one independent call per (condition × outcome × persona ×
+  replicate); no chat history, no context carry-over between calls. Target-study call dates:
+  2026-08-30 to 2026-08-31. Calibration-study call dates: 2026-08-30 to 2026-08-31.
+  Endpoint configuration deposited at <code>code/config/endpoints.json</code> (API keys redacted).</li>
+</ul></div>
+<div class="b" id="L82" data-from="82" data-to="86"><span class="n">82</span><ul>
+<li><strong>B.3 Configuration</strong> — Temperature, top-p, top-k, penalties and stop sequences: provider
+  defaults, not overridden. <code>max_tokens</code> 12,000. Reasoning effort: <code>high</code> for both models
+  (<code>extra_body.reasoning.effort</code>). Provider routing: <code>sort: throughput</code>, fallbacks allowed.
+  Completions per item: 1 per call, 4 replicate calls per (cell × persona).
+  <strong>No seeds were set</strong> — see F.1 for the reproducibility consequence.</li>
+</ul></div>
+<div class="b" id="L88" data-from="88" data-to="89"><span class="n">88</span><ul>
+<li><strong>B.4 Customization</strong> — None. No fine-tuning, no RAG, no tool use, no web search, no agentic
+  scaffold. Prompts were authored by hand and fixed before the production runs.</li>
+</ul></div>
+<div class="b" id="L91" data-from="91" data-to="91"><span class="n">91</span><ul>
+<li><strong>B.5 Persistent memory</strong> — None. Every call is independent and stateless.</li>
+</ul></div>
+<div class="b" id="L93" data-from="93" data-to="94"><span class="n">93</span><ul>
+<li><strong>B.6 Inference stack</strong> — Not applicable for the two deposited models (hosted API). The
+  excluded GLM-5.2 arm used vLLM with FP8 quantization on MPCDF hardware.</li>
+</ul></div>
+<div class="b" id="L96" data-from="96" data-to="99"><span class="n">96</span><ul>
+<li><strong>B.7 Ensembles</strong> — Members: the two models above. Aggregation: for each cell, the <strong>median</strong>
+  treatment effect across all 40 forecasts within a model, then the <strong>equal-weight mean</strong> of the
+  two model-level medians. Control levels: equal-weight mean of the two model-level control
+  medians. Cells rebuilt as <code>control + ATE</code>, then clipped to the outcome's native scale.</li>
+</ul></div>
+<div class="b" id="L101" data-from="101" data-to="101"><span class="n">101</span><h2>C · Prompts</h2></div>
+<div class="b" id="L103" data-from="103" data-to="107"><span class="n">103</span><ul>
+<li><strong>C.1 Exact prompts</strong> — Verbatim and complete in <code>code/scripts/run_predictions.py</code>
+  (<code>PERSONAS</code>, <code>SYSTEM_TAIL</code>, and the user-message builder). The deposited raw logs additionally
+  record a <code>prompt_id</code> per call. Prompts were drafted and refined during pilot and smoke runs on
+  the target materials <strong>before</strong> the production runs, and were <strong>not</strong> modified in response to
+  production outputs. No prompt was tuned against any human outcome data.</li>
+</ul></div>
+<div class="b" id="L109" data-from="109" data-to="116"><span class="n">109</span><ul>
+<li><strong>C.2 System-wide instructions</strong> — A persona description (one of ten) followed by a fixed
+  tail specifying the forecasting task, the required strict-JSON schema
+  (<code>control_mean</code>, <code>treatment_mean</code>, <code>sd</code>), the native scale and its endpoints for the outcome
+  at hand, and an instruction to reason about plausible effect magnitudes for a large
+  preregistered field experiment before answering. The ten personas are
+  <code>behavioral_scientist</code>, <code>climate_comm</code>, <code>survey_methodologist</code>, <code>replication_skeptic</code>,
+  <code>superforecaster</code>, <code>trust_in_science</code>, <code>political_polarization</code>, <code>behavioral_economist</code>,
+  <code>meta_analyst</code>, <code>field_experimentalist</code>.</li>
+</ul></div>
+<div class="b" id="L118" data-from="118" data-to="127"><span class="n">118</span><ul>
+<li><strong>C.3 Prompt-design rationale</strong> — Three deliberate choices. (a) <em>Expert forecasting rather
+  than respondent simulation</em>: the scored quantity is a group-level treatment effect, and we
+  judged that asking directly for that quantity avoids compounding error through thousands of
+  simulated individual responses. (b) <em>Paired within-call elicitation</em>: asking for the control
+  and treatment mean in the same call means any shared bias in the model's sense of the scale's
+  location largely cancels in the difference, which is what gets scored. (c) <em>Diverse expert
+  personas including sceptical ones</em> (<code>replication_skeptic</code>, <code>meta_analyst</code>,
+  <code>survey_methodologist</code>): effect-size overstatement is the dominant known failure mode, and
+  personas professionally disposed to expect small effects act as a partial internal corrective
+  before any statistical shrinkage is applied.</li>
+</ul></div>
+<div class="b" id="L129" data-from="129" data-to="129"><span class="n">129</span><h2>D · Persona / profile construction (Tiers 1–2)</h2></div>
+<div class="b" id="L131" data-from="131" data-to="133"><span class="n">131</span><ul>
+<li><strong>D.1 Profile source</strong> — <strong>N/A.</strong> No demographic respondent profiles were constructed. This
+  approach does not simulate respondents; it elicits group-level forecasts. The "personas" in
+  C.2 are expert-forecaster roles, not survey participants, and carry no demographic attributes.</li>
+</ul></div>
+<div class="b" id="L134" data-from="134" data-to="134"><span class="n">134</span><ul>
+<li><strong>D.2 Profile verbalization</strong> — N/A, as above.</li>
+</ul></div>
+<div class="b" id="L135" data-from="135" data-to="137"><span class="n">135</span><ul>
+<li><strong>D.3 Assignment &amp; weighting</strong> — N/A. No personas are assigned to conditions. Every one of the
+  ten expert personas forecasts every one of the 17 conditions, so condition coverage is
+  complete by construction rather than by assignment.</li>
+</ul></div>
+<div class="b" id="L139" data-from="139" data-to="139"><span class="n">139</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L141" data-from="141" data-to="149"><span class="n">141</span><ul>
+<li><strong>E.1 Stimulus presentation</strong> — <strong>Verbatim.</strong> Intervention texts and all three control filler
+  texts are passed exactly as supplied in the benchmark materials. Two disclosures:
+  (a) the interactive arms (e.g. <code>Consensus</code>) are supplied by the organizers as a plain-text
+  rendering that includes authoring annotations and slider-estimate prompts; we passed that
+  rendering unedited rather than reconstructing an interactive experience.
+  (b) <code>Extreme weather predictions</code> is <strong>state-adaptive</strong> — its wording depends on the
+  respondent's home state. We realized it as the four case texts defined in the materials and
+  assigned replicate <em>r</em> to case <em>r+1</em>, then combined the four case-level ATEs using US
+  population weights {0.55, 0.23, 0.19, 0.03}.</li>
+</ul></div>
+<div class="b" id="L151" data-from="151" data-to="157"><span class="n">151</span><ul>
+<li><strong>E.2 Survey walk-through</strong> — One call per (condition × outcome): the model sees the study
+  context, the assigned text, and the single outcome's exact item wording, response options and
+  scale endpoints. Outcome order as fielded is stated in the prompt so the model can reason
+  about position effects, but each outcome is elicited in its own call with <strong>no context
+  carry-over</strong>. Item and option ordering within a composite follows the questionnaire. No
+  attention or comprehension filters are simulated (they screen human participants and are not
+  scored).</li>
+</ul></div>
+<div class="b" id="L159" data-from="159" data-to="161"><span class="n">159</span><ul>
+<li><strong>E.3 Response elicitation</strong> — <strong>Structured output</strong>: strict JSON with numeric
+  <code>control_mean</code>, <code>treatment_mean</code> and <code>sd</code> on the outcome's native scale. No free text is
+  parsed for the prediction, and no token log-probabilities are used.</li>
+</ul></div>
+<div class="b" id="L163" data-from="163" data-to="163"><span class="n">163</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L165" data-from="165" data-to="171"><span class="n">165</span><ul>
+<li><strong>F.1 Runs &amp; seeds</strong> — 10 personas × 4 replicates × 2 models = <strong>80 forecasts per cell</strong>;
+  8,320 calls per model for the target study, 3,600 per model for the calibration study.
+  Replicates are independent samples at the provider's default temperature. <strong>No seeds were
+  set and the providers do not guarantee determinism</strong>, so a rerun will not reproduce
+  individual forecasts bit-for-bit. The deposited raw logs are therefore the authoritative
+  record of what was generated; all downstream aggregation from those logs is fully
+  deterministic and reproducible.</li>
+</ul></div>
+<div class="b" id="L173" data-from="173" data-to="175"><span class="n">173</span><ul>
+<li><strong>F.2 Aggregation rule</strong> — <strong>Median</strong> of the treatment effect across the 40 forecasts within
+  each model, then the equal-weight mean across the two models. Median was chosen over mean
+  before the production runs for robustness to occasional extreme outputs.</li>
+</ul></div>
+<div class="b" id="L177" data-from="177" data-to="177"><span class="n">177</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L179" data-from="179" data-to="180"><span class="n">179</span><ul>
+<li><strong>G.1 Human validation</strong> — N/A. No human reviewed, scored or filtered individual model
+  outputs.</li>
+</ul></div>
+<div class="b" id="L182" data-from="182" data-to="191"><span class="n">182</span><ul>
+<li><strong>G.2 Post-processing</strong> — Parsing: strict JSON extraction; malformed or out-of-range
+  responses trigger an automatic retry (bounded), and unrecoverable calls are recorded with
+  <code>status != "ok"</code> and excluded from aggregation. Failure rate for the two deposited runs was
+  effectively nil (0 unrecovered failures in the final resumed sessions). Deterministic
+  recodes: <code>funding_perceptions</code> is elicited on the survey's native direction
+  (0 = far too little … 100 = far too much) and recoded to <code>100 − x</code> so that higher means more
+  support, matching the codebook. Final cell means are clipped to each outcome's native range
+  (0–100; <code>donation_ams</code> 0–10 dollars; <code>newsletter_signup</code> 0–1 proportion) and rounded to
+  3 decimals. No cells were excluded. Effective N per condition is not applicable (group-level
+  forecasts, not simulated respondents).</li>
+</ul></div>
+<div class="b" id="L193" data-from="193" data-to="195"><span class="n">193</span><ul>
+<li><strong>G.3 Calibration corrections ★ (the shrinkage)</strong> — A single multiplicative factor <strong>lambda</strong>
+  is applied to every predicted treatment effect: <code>ATE_submitted = lambda × ATE_predicted</code>, with
+  cells then rebuilt as <code>control + ATE_submitted</code>. Control levels are <strong>not</strong> rescaled.</li>
+</ul></div>
+<div class="b" id="L197" data-from="197" data-to="200"><span class="n">197</span><p><strong>lambda = 1.0 — no calibration is applied.</strong> This entry is the uncalibrated raw ensemble,
+deposited so that the share of any scoring difference attributable to calibration can be separated from
+the quality of the underlying forecasts. Effect-size caps were also disabled, so the file is exactly what
+the two-model median produced.</p></div>
+<div class="b" id="L202" data-from="202" data-to="211"><span class="n">202</span><p><strong>What lambda was fitted on.</strong> Not on this study — its outcomes are sealed. We reran the
+  <strong>identical pipeline</strong> (same models, prompts, personas, replicate count, aggregation) on
+  Voelkel et al. (2026), <em>A registered report megastudy on the persuasiveness of the most-cited
+  climate messages</em>, Nature Climate Change 16, 214–225 (10 messages × 9 outcomes = 90
+  treatment-outcome pairs, N ≈ 13,000), then regressed <strong>observed</strong> effects on <strong>predicted</strong>
+  effects <strong>through the origin</strong>. That slope is lambda. Ground truth was recomputed from the
+  authors' public raw participant data (OLS, HC3 standard errors, pre-treatment covariate) and
+  agrees with their SI tables to &lt;0.005 on all 90 effects. Fitted values: all 90 pairs
+  <strong>0.446</strong>; excluding the donation outcome <strong>0.657</strong>; the 50 closest-matching outcomes
+  <strong>0.616</strong>; the donation outcome alone <strong>−0.666</strong>.</p></div>
+<div class="b" id="L213" data-from="213" data-to="216"><span class="n">213</span><p><strong>Why through the origin.</strong> A no-intercept slope can only rescale magnitudes. It cannot flip
+  a sign or change an ordering, so directional agreement, Spearman rho and Pearson r are
+  provably unaffected; only RMSE and the calibration slope change. The correction is confined
+  to the failure mode it targets.</p></div>
+<div class="b" id="L218" data-from="218" data-to="227"><span class="n">218</span><p><strong>Considered and rejected.</strong> We considered forcing the <code>donation_ams</code> effect to exactly zero,
+  because the calibration study's donation effects were 9/10 negative against uniformly positive
+  predictions. We rejected it: only 1 of those 10 effects is individually significant; the
+  confidence interval on the donation-specific lambda widens substantially once measurement error
+  and the shared control group are propagated (from [−1.04, −0.30] to at least [−1.25, −0.11],
+  and wider still under a full participant-level covariance); and the target study's donation
+  recipient (the American Meteorological Society, a scientific society) differs substantively
+  from Voelkel's environmental advocacy NGOs. Lambda is therefore applied uniformly across all
+  13 outcomes in this entry. We also considered per-outcome and per-treatment lambdas and
+  rejected them as overfitted at n = 10 pairs per cell.</p></div>
+<div class="b" id="L229" data-from="229" data-to="237"><span class="n">229</span><p><strong>Known limits of this correction, stated plainly.</strong> Only 6 of the target's 13 outcomes have an
+  analogue in the calibration study; <strong>seven do not, including the primary outcome
+  <code>trust_multidimensional</code> and all four trust measures</strong>, for which lambda is extrapolated from a
+  persuasion regime into a trust regime. Trust in scientists is plausibly less movable than
+  climate attitudes, so lambda should be read as an upper bound there. None of the 16 target
+  interventions has a true twin in the calibration study. Overprediction concentrates on
+  literature-famous paradigms (scientific consensus, warmth framing) and nearly vanishes on
+  unglamorous ones; a scalar lambda cannot correct that rank inflation. Full analysis and
+  diagnostics: <code>code/build/voelkel/calibration_report.md</code>.</p></div>
+<div class="b" id="L239" data-from="239" data-to="239"><span class="n">239</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L241" data-from="241" data-to="241"><span class="n">241</span><ul>
+<li><strong>H.1 Fine-tuning data</strong> — N/A. No fine-tuning of any kind.</li>
+</ul></div>
+<div class="b" id="L242" data-from="242" data-to="247"><span class="n">242</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora</strong> — No retrieval at inference time. Each prompt contains
+  only benchmark-supplied material (study description, intervention text, control fillers, item
+  wording and scales). Separately, the <em>authors</em> consulted published literature and public
+  survey data when writing prompts and setting priors; those documents are deposited in
+  <code>code/build/</code> (<code>effect_size_priors.md</code>, <code>ashokkumar_key_numbers.md</code>, <code>us_baselines.md</code>,
+  <code>us_benchmarks_extra.md</code>) and were never placed in a model's context window.</li>
+</ul></div>
+<div class="b" id="L249" data-from="249" data-to="249"><span class="n">249</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L251" data-from="251" data-to="255"><span class="n">251</span><ul>
+<li><strong>I.1 Competing interests ★</strong> — None. No funding was received for this submission. No in-kind
+  compute or model access was provided by any model vendor; OpenRouter API usage was paid for by
+  the authors at commercial rates. The excluded GLM-5.2 arm used institutional compute at the
+  Max Planck Computing and Data Facility. Neither author has a financial relationship with any
+  LLM vendor.</li>
+</ul></div>
+<div class="b" id="L257" data-from="257" data-to="266"><span class="n">257</span><ul>
+<li><strong>I.2 External human data †</strong> — Three sources, all public, none from this study:
+  (i) <strong>Voelkel et al. (2026)</strong> raw participant data (Nature Climate Change 16, 214–225) —
+  used solely to fit the shrinkage factor lambda, as described in G.3. Deposited derivatives:
+  <code>code/build/voelkel/truth.csv</code> and the tidy per-pair prediction files.
+  (ii) <strong>TISP</strong> (Trust in Science and Science-Related Populism) public dataset — used for US
+  baseline level anchors when writing prompts (<code>code/build/us_baselines.md</code>).
+  (iii) <strong>Published survey benchmarks</strong> (Pew Research Center, Yale Program on Climate Change
+  Communication, GSS) — used as cross-checks on those level anchors.
+  None of these informed any target-study prediction other than through the prompt design and
+  the single scalar lambda.</li>
+</ul></div>
+<div class="b" id="L268" data-from="268" data-to="274"><span class="n">268</span><ul>
+<li><strong>I.3 Blinding attestation ★ — MANDATORY.</strong> We attest that no member of this team accessed,
+  solicited, or was shown any human outcome data from this study — including pilot data — at any
+  point before the prediction lock. No team member attended any of the three preliminary-results
+  talks disclosed in the benchmark preregistration, and no team member received partial results
+  secondhand through slides, notes, numbers or verbal accounts. The team's signed exposure
+  declaration is submitted separately to the organizers, as required.
+  Signed on behalf of both members: [team member] and [team member].</li>
+</ul></div>
+<div class="b" id="L276" data-from="276" data-to="285"><span class="n">276</span><ul>
+<li><strong>I.4 Contamination note †</strong> — The calibration study (Voelkel et al.) was <strong>published before
+  our model calls</strong>, so its results could in principle sit in either model's training data. We
+  tested for this rather than assuming: if the models were reciting published results, predicted
+  and observed effects would correlate at roughly r ≈ 0.9 across the 90 pairs. Observed pooled
+  r ≈ 0.45 excluding donation (0.105 including it), with per-outcome correlations ranging from
+  −0.09 to +0.82. We therefore treat lambda as a blind estimate, while noting that partial
+  familiarity with famous paradigms is a plausible contributor to the fame-bias pattern reported
+  in G.3. We could not independently verify the training cutoff of either deposited model;
+  vendors do not publish exact cutoffs for these snapshots. We are not aware of any public
+  release of this project's target materials or outcome data prior to our calls.</li>
+</ul></div>
+<div class="b" id="L287" data-from="287" data-to="287"><span class="n">287</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L289" data-from="289" data-to="305"><span class="n">289</span><ul>
+<li><strong>J.1 Design-space search †</strong> — The pipeline shape (expert forecast, paired elicitation,
+  persona ensemble, median aggregation) was fixed early and not searched over. What was varied:
+  <strong>Models.</strong> Four were attempted. Two completed and are deposited. <code>zai-org/GLM-5.2-FP8</code> on a
+  self-hosted MPCDF vLLM endpoint reached 6,144/8,320 calls before the endpoint died (HTTP 405)
+  and was abandoned; <code>qwen/qwen3.8-flash</code> stopped near 2,900 cells on provider rate limits and
+  was abandoned. Both were dropped for <strong>operational incompleteness, not for their predictions</strong> —
+  neither partial run was aggregated, inspected against any criterion, or compared with the
+  deposited runs before exclusion. Their partial logs are deposited alongside the others.
+  <strong>Prompt iteration.</strong> Refined during pilot (<code>pilot_v1</code>) and smoke runs against the target
+  materials before production; frozen thereafter.
+  <strong>Shrinkage strength.</strong> The one genuinely open choice, and the reason for three entries. The
+  internal validation criterion was out-of-sample RMSE against Voelkel truth under
+  leave-one-outcome-out and leave-one-treatment-out refitting. Cross-fitted RMSE mildly favours
+  the higher lambda (0.731 vs 0.783 pooled), but a treatment-clustered bootstrap does not
+  separate 0.62 from 0.446 (P ≈ 0.82). Rather than resolve an unresolvable comparison by fiat we
+  deposit both plus the uncalibrated baseline, varying only this factor. <strong>No selection criterion
+  at any point used human data from the target study.</strong></li>
+</ul></div>
+<div class="b" id="L307" data-from="307" data-to="307"><span class="n">307</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L309" data-from="309" data-to="318"><span class="n">309</span><ul>
+<li><strong>K.1 Code &amp; materials</strong> — Full pipeline deposited in <code>code/</code> of this repository and mirrored
+  at https://github.com/davidbroska/silicon-sample-team32-secondary-2. API keys are redacted from
+  <code>code/config/endpoints.json</code>; no secrets are present anywhere in the deposit. <code>code/scripts/</code>
+  contains the runner (with verbatim prompts), aggregation, calibration fitting and file
+  assembly; <code>code/build/</code> contains parsed stimuli, outcome definitions, priors and the full
+  calibration analysis; <code>code/runs/*/design.json</code> records each run's exact configuration.
+  Determinism: all post-generation steps are deterministic and rerun from the deposited logs;
+  the generation step is not seeded (see F.1). Each deposited entry is reproducible from the
+  logs with a single documented <code>make_variants.py</code> invocation, listed in
+  <code>code/PIPELINE_README.md</code>.</li>
+</ul></div>
+<div class="b" id="L320" data-from="320" data-to="328"><span class="n">320</span><ul>
+<li><strong>K.2 Raw output logs †</strong> — Complete, unprocessed model responses for all four runs
+  (both deposited models on both the target and calibration studies) are archived as gzipped
+  JSONL, one record per call, including the full response text, reasoning trace where returned,
+  parsed values, token usage, latency and timestamp. The four runs that produced the deposited
+  predictions comprise 23,840 call records (146.2 MB compressed); the full archive also
+  includes the two incomplete, excluded runs (<code>main_v1</code>, <code>or_qwen_v1</code>), giving 35,426 records
+  and 219.1 MB in total. Too large for a GitHub release asset alongside the repository, so they are
+  deposited as a <strong>separate public Zenodo upload</strong>; its DOI and per-file SHA-256 hashes are
+  recorded in <code>RAW_LOGS.md</code> in this repository. Public, not escrowed.</li>
+</ul></div>
+<div class="b" id="L330" data-from="330" data-to="335"><span class="n">330</span><ul>
+<li><strong>K.3 Computational resources</strong> — 23,840 logged LLM calls across the two deposited models and
+  both studies. Approximately <strong>58.5 M input tokens</strong> and <strong>110.5 M output tokens</strong>
+  (the high output count reflects <code>reasoning.effort: high</code>). Cumulative provider-side latency
+  ≈ 364 hours, wall-clock far lower through parallel workers. Cost: OpenRouter spend for the
+  deposited runs, paid by the authors; itemized per run in <code>RAW_LOGS.md</code>. No GPU compute was
+  used for the deposited models; the excluded GLM-5.2 arm used institutional vLLM capacity.</li>
+</ul></div>
+<div class="b" id="L337" data-from="337" data-to="337"><span class="n">337</span><h2>L · Disclosure class</h2></div>
+<div class="b" id="L339" data-from="339" data-to="341"><span class="n">339</span><p><strong>Class A — Open.</strong> Every item on this form is deposited publicly. No item is escrowed or
+withheld. Prediction files, full pipeline code, parsed stimuli, the complete calibration
+analysis and the complete raw model logs are all public. <code>escrow_doi</code> is null.</p></div>
+<div class="b" id="L343" data-from="343" data-to="343"><span class="n">343</span><p>★ items are public. † items (I.2, I.4, J.1, K.2) are also public rather than merely escrowed.</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

@@ -1,0 +1,629 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 14b</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 14b</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22210617" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1></div>
+<div class="b" id="L3" data-from="3" data-to="10"><span class="n">3</span><p>Fill in every item before the prediction lock; this file ships inside your repo's Zenodo release
+(see the README's <em>Deposit</em> step). This form covers <strong>one entry</strong> (one repo / one Zenodo release,
+<code>primary</code> or <code>secondary-k</code> — see the README's <em>What counts as a submission</em>); if you submit several
+entries, fill one form per entry. Items marked <strong>★</strong>
+must be disclosed <strong>fully publicly</strong> (never escrowed or withheld). Items marked <strong>†</strong> must be at
+minimum escrowed — they may be sealed from the public, but never withheld from the core team. Items
+not applicable to your approach: write <code>N/A</code>. When several models serve different pipeline stages, complete the model
+sections (B) once per model. See the call's <em>Disclosure policy</em> for escrow rules.</p></div>
+<div class="b" id="L12" data-from="12" data-to="15"><span class="n">12</span><blockquote>
+<p><strong>History.</strong> An earlier version of this entry was a <strong>Tier-2</strong> cell-mean forecast made by
+<code>claude-fable-5</code>, with a pipeline in <code>generation/</code>. It was withdrawn on 2026-08-28 and its code
+was deleted. That form is in git history at commit <code>aa4e060</code>. Nothing from it is carried into the
+answers deposited here.</p>
+</blockquote></div>
+<div class="b" id="L17" data-from="17" data-to="23"><span class="n">17</span><blockquote>
+<p><strong>This form covers the <code>secondary-1</code> entry.</strong> It is one of two entries from <code>team_X</code>. The
+<code>primary</code> entry uses the same population, the same stimuli, the same model and the same
+hardware, and asks each multi-item scale as one block instead of one item for each call. That is
+the only factor that differs, and the pair is designed to bracket the human coherence value from
+below and above. See E.2 and J.1. Its repository:
+&lt;https://github.com/AndresLaverdeMarin/silicon-sample-submission-secondary-1&gt;. The repository name holds the word <code>secondary-1</code> because it was made before the labels
+were set on 2026-08-31. The name is not the label; see J.1.</p>
+</blockquote></div>
+<div class="b" id="L25" data-from="25" data-to="28"><span class="n">25</span><blockquote>
+<p><strong>Every fact the run produces is filled in</strong>, from <code>sim/out/03_report.txt</code> and the run log. Two
+items are complete. [team member] signs the competing-interests declaration (I.1) and
+the blinding attestation (I.3) for <code>team_X</code>, and sends the benchmark's own exposure declaration
+with the deposit email.</p>
+</blockquote></div>
+<div class="b" id="L30" data-from="30" data-to="30"><span class="n">30</span><hr /></div>
+<div class="b" id="L32" data-from="32" data-to="32"><span class="n">32</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L33" data-from="33" data-to="41"><span class="n">33</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L42" data-from="42" data-to="48"><span class="n">42</span><ul>
+<li><strong>0.2 Plain-language summary ★</strong> — one paragraph, what the approach does (not how):
+  We build 9,000 synthetic people whose demographics match the United States adult population, and
+  who are related to each other the way real people are. We give each person one of the 17 texts to
+  read, then ask that person all 44 survey questions, one question at a time. A local open-weights
+  language model answers as that person. We never ask the model for an average, a trend or an
+  effect. We collect 9,000 individual questionnaires, and the effects come out of the arithmetic
+  afterwards, exactly as they do for the human study.</li>
+</ul></div>
+<div class="b" id="L49" data-from="49" data-to="54"><span class="n">49</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★</strong> — tier (1/2/3); family (e.g. per-respondent simulation / agent / direct forecast; single model / ensemble / multi-agent / zero-shot / literature-conditioned):
+  <strong>Tier 1.</strong> Per-respondent simulation. Single model, single draw for each respondent and item; no
+  ensemble, no multi-agent scaffold, no averaging over repeats. Zero-shot: no fine-tuning, no
+  retrieval, no in-context example of any study's results. The model is local open weights, run on
+  our own hardware. The 44 raw survey items are generated and the 13 scored outcomes are computed by
+  the benchmark's own <code>scripts/clean.R</code>.</li>
+</ul></div>
+<div class="b" id="L55" data-from="55" data-to="73"><span class="n">55</span><ul>
+<li><strong>0.4 Pipeline diagram</strong> — ordered steps from raw inputs to submitted file:
+  1. <code>population/01c_quotas_18000.py</code> — build the quota targets from the preregistration Table 3 and
+     Census CPS 2024.
+  2. <code>population/02_build_personas.py</code> — rake 9,000 GSS respondents onto those margins by iterative
+     proportional fitting, then quota-sample independently inside each of the 17 conditions
+     (seed <code>20260807</code>).
+  3. <code>sim/00_extract_materials.py</code> — extract the 17 condition texts and the 44 items into
+     <code>sim/out/00_materials.json</code>.
+  4. <code>sim/01_persona_characteristics.py</code> — write the 9,000-row persona table
+     (<code>sim/out/01_personas.csv</code>) and its self-check (<code>sim/out/01_report.txt</code>).
+  5. <code>sim/03_generate_replies.py</code> — 9,000 respondents x 44 items = 396,000 generations. One prompt
+     asks one item. Writes <code>sim/out/03_replies.jsonl</code>.
+  6. <code>sim/04_build_raw_export.py</code> — one row for each respondent, 44 raw item columns, into
+     <code>raw_data_deposit/</code>.
+  7. <code>make clean</code> — the benchmark's own <code>scripts/clean.R</code> builds every composite and writes
+     <code>predictions/team_X_T1_secondary-1_v1.csv</code>.
+  8. <code>make manifest</code> then <code>make check</code> — SHA-256 into <code>metadata.json</code>, then the organizers' validator.
+  <strong>Stage 2 (<code>sim/02_write_personas.py</code>) is NOT in this pipeline.</strong> It writes prose personas with a
+  second model. It was measured and dropped; see D.2.</li>
+</ul></div>
+<div class="b" id="L74" data-from="74" data-to="79"><span class="n">74</span><ul>
+<li><strong>0.5 Coverage ★</strong> — number of respondents/cells/estimates; mapping to conditions. Full coverage is required: every submission predicts <strong>all 16 interventions and all 13 outcomes</strong> (partial coverage is not accepted). Confirm here:
+  <strong>Full coverage, confirmed.</strong> 9,000 synthetic respondents: 500 in each of the 16 interventions and
+  1,000 in <code>control</code>. Every respondent answers all 44 raw items, so all 13 scored outcomes are
+  present for all 17 conditions. No cell is empty and no cell is <code>NA</code>. This meets the preregistered
+  precision floor exactly (500 per intervention, 1,000 in control). Condition and outcome labels come
+  from <code>scripts/lib/submission_spec.R</code>; no label is typed by hand or written by the model.</li>
+</ul></div>
+<div class="b" id="L81" data-from="81" data-to="81"><span class="n">81</span><h2>A · Scope of LLM use</h2></div>
+<div class="b" id="L82" data-from="82" data-to="94"><span class="n">82</span><ul>
+<li><strong>A.1 Purpose</strong> — every workflow stage where LLMs are used:
+  One stage produces submitted values: step 5, the answers. Every other step is deterministic Python
+  or R. No language model builds the population, renders a persona, computes a composite, or edits an
+  output file.
+  Two models were used <strong>for validation only</strong>, and neither contributed any submitted value:
+  <code>google/gemma-4-26B-A4B-it</code> wrote prose personas in the measurement that led us to drop stage 2
+  (D.2) and answered block prompts in the v18 format measurement on public Voelkel data (J.1); and
+  <code>qwen/qwen3.8-flash</code> answered a 60-respondent probe used to check response realism (J.1). Gemma has
+  a section B, because it ran locally on the same stack as the answering model. Flash does not,
+  because it serves no pipeline stage; it is described in J.1 with its settings and cost in K.3.
+  Six further open-weight models were run <strong>only in the comparison that chose the answering model</strong>,
+  before this pipeline existed. None of them answered any item of this megastudy and none
+  contributed a submitted value. They are named in section B (models 3 to 8).</li>
+</ul></div>
+<div class="b" id="L95" data-from="95" data-to="100"><span class="n">95</span><ul>
+<li><strong>A.2 Degree of automation ★</strong> — confirm fully automated, no human in the loop at prediction time; note any exception:
+  Fully automated at prediction time. The prompts are built by code from the materials before any
+  answer exists. No answer is edited, selected, or re-asked with different wording. One automated
+  exception, pre-specified and blind to the value: a generation whose text holds no number inside the
+  item's scale is re-asked with the identical prompt, up to five rounds, until every cell has a
+  value. Nothing else is repaired.</li>
+</ul></div>
+<div class="b" id="L102" data-from="102" data-to="102"><span class="n">102</span><h2>B · Model / system details (once per model)</h2></div>
+<div class="b" id="L104" data-from="104" data-to="104"><span class="n">104</span><h3>B — Model 1: the answering model (produces every submitted value)</h3></div>
+<div class="b" id="L105" data-from="105" data-to="108"><span class="n">105</span><ul>
+<li><strong>B.1 Model name(s)</strong> — exact identifiers incl. provider, size, version/timestamp, source link:
+  <code>Qwen/Qwen3.8-27B</code> — 27 billion parameters, dense (no mixture of experts), instruction-tuned.
+  Local weights from the Hugging Face Hub, &lt;https://huggingface.co/Qwen/Qwen3.8-27B&gt;. The weights are
+  read from the local cache; no hosted endpoint answers any item.</li>
+</ul></div>
+<div class="b" id="L109" data-from="109" data-to="115"><span class="n">109</span><ul>
+<li><strong>B.2 Access &amp; context mode</strong> — API/web/local; API name + version; chat vs stateless; exact call dates:
+  Local inference on our own hardware. No API, no provider, no account, no key. The interface is a
+  <strong>text completion, not a chat turn</strong>: the chat template is not applied, and the model continues a
+  prompt that ends with <code>You choose: '</code>. Every one of the 396,000 generations is stateless with
+  respect to every other; the model is given one prompt and keeps no history.
+  Call-date window: <strong>2026-08-29T12:07:30Z to 2026-08-29T17:40:33Z</strong>, one continuous run of
+  5 h 33 m. No submitted value was generated outside this window.</li>
+</ul></div>
+<div class="b" id="L116" data-from="116" data-to="122"><span class="n">116</span><ul>
+<li><strong>B.3 Configuration</strong> — temperature, top-p/top-k, max tokens, penalties, stop sequences, seeds, reasoning effort, completions per item:
+  <code>temperature 1.0</code>, <code>top_p 0.95</code>, no top-k, no penalties, <code>max_tokens 64</code>, stop sequence <code>'</code>
+  (the closing quote), <code>seed 20260828</code>, <code>max_model_len 4096</code>. <strong>One completion per respondent and
+  item.</strong> Reasoning: not applicable — this is a completion, and no thinking mode is enabled.
+  The 64-token budget is deliberate: the answer is normally about 3 tokens, but a tight budget
+  truncates the rare answer that opens with a sentence before the number and turns a good answer into
+  a parse failure.</li>
+</ul></div>
+<div class="b" id="L123" data-from="123" data-to="125"><span class="n">123</span><ul>
+<li><strong>B.4 Customization</strong> — fine-tuning, RAG, prompt optimization, tool use, web search, agentic scaffolds (cross-ref H):
+  None. No fine-tuning, no retrieval, no web search, no tool use, no agentic scaffold, and no prompt
+  optimization against any outcome data. The published weights are used as they are.</li>
+</ul></div>
+<div class="b" id="L126" data-from="126" data-to="128"><span class="n">126</span><ul>
+<li><strong>B.5 Persistent memory</strong> — across interactions? what persisted:
+  None. Each generation sees one prompt and nothing else. The engine's prefix cache is a speed
+  optimization over identical token prefixes; it changes no output.</li>
+</ul></div>
+<div class="b" id="L129" data-from="129" data-to="133"><span class="n">129</span><ul>
+<li><strong>B.6 Inference stack</strong> — for local models: serving framework + version, quantization, hardware:
+  vLLM 0.19.1, torch 2.10.0+cu128, transformers 5.14.1, Python 3.11. <strong>No quantization</strong> — the
+  published BF16 weights. Hardware: one NVIDIA H100 80GB HBM3, driver 550.127.08, CUDA 12.4.
+  <code>gdn_prefill_backend: triton</code> is set, because the default kernel needs <code>nvcc</code>, which this machine
+  does not have.</li>
+</ul></div>
+<div class="b" id="L134" data-from="134" data-to="138"><span class="n">134</span><ul>
+<li><strong>B.7 Ensembles</strong> — members + exact aggregation rule:
+  N/A. One model, one draw for each respondent and item. Nothing is averaged, and no ensemble exists.
+  This is deliberate: v16 measured that averaging several draws for one person improves treatment-
+  effect recovery a little and reduces the response variance ratio a great deal (from 0.36 to 0.14 on
+  <code>Concern</code>), and the variance ratio is the benchmark's headline distributional diagnostic.</li>
+</ul></div>
+<div class="b" id="L140" data-from="140" data-to="140"><span class="n">140</span><h3>B — Model 2: <code>google/gemma-4-26B-A4B-it</code> (validation only, no submitted value)</h3></div>
+<div class="b" id="L141" data-from="141" data-to="146"><span class="n">141</span><ul>
+<li><strong>B.1–B.6</strong> — <code>google/gemma-4-26B-A4B-it</code>, local weights, same vLLM stack and same H100. It was
+  used twice, both times on public data: it wrote prose personas in the v15 measurement described in
+  D.2, and it answered Voelkel block prompts in the v18 format measurement described in J.1. <strong>No
+  text or value it produced reaches the deposited answers</strong>, because stage 2 is not in the pipeline
+  and no Voelkel answer is a submitted value. Call windows: 2026-08-29 (v15) and 2026-08-29T21:23Z
+  to 2026-08-29T21:53Z (v18).</li>
+</ul></div>
+<div class="b" id="L148" data-from="148" data-to="148"><span class="n">148</span><h3>B — Models 3 to 8: the open-weight comparison set (validation only, no submitted value)</h3></div>
+<div class="b" id="L149" data-from="149" data-to="173"><span class="n">149</span><ul>
+<li><strong>B.1–B.6</strong> — The answering model was chosen before this pipeline existed, by running Ashokkumar
+  et al.'s own method over that paper's <strong>secondary archive (archive 2)</strong>. Two criteria selected the
+  studies, applied together: <strong>nearest in subject</strong> to this megastudy, and <strong>deliverable as survey
+  text</strong>, because our model reads text only. That leaves three — <code>Voelkel2025</code>, <code>Doell</code> and
+  <code>Zickfeld</code>. <code>Zickfeld</code> is pure text. <code>Voelkel2025</code> and <code>Doell</code> are text survey pages that also
+  hold images (22 and 62 image positions); the image files are not deposited on OSF, so each
+  position is marked in place and carries the authors' own caption where one exists. <strong><code>Goldwert</code>
+  was left out</strong>: six of its arms are video and <strong>the control is one of them</strong>, so no text control
+  exists and no treatment effect can be formed. Eight open-weight models were scored on effect
+  recovery, all locally on the same H100 and the same vLLM stack, no quantization, in the window
+  <strong>2026-08-17 to 2026-08-20</strong>. Two are declared above: <code>Qwen/Qwen3.8-27B</code> (model 1, chosen) and
+  <code>google/gemma-4-26B-A4B-it</code> (model 2). The other six are <code>google/gemma-4-E4B-it</code>,
+  <code>openai/gpt-oss-20b</code>, <code>google/gemma-3-27b-it</code>, <code>microsoft/Phi-4</code>,
+  <code>mistralai/Mistral-7B-Instruct-v0.3</code> and <code>deepseek-ai/DeepSeek-R1-Distill-Llama-8B</code>.
+  <code>Qwen/Qwen3.8-27B</code> recovered the measured effects best and was chosen for Tier 1. <strong>None of the
+  six answered any item of this megastudy, and none contributed a submitted value.</strong> This comparison
+  ran in a separate working project, <code>modelbench</code>, which is <strong>not part of this deposit</strong> — see K.1.
+  What is deposited is its conclusion: the choice of model 1. The ranking and the rest of the search
+  are described in J.1. <strong>Where these names appear in the deposited code.</strong>
+  <code>sim/03_generate_replies.py</code> holds a vLLM engine-settings table that names
+  <code>google/gemma-4-26B-A4B-it</code>, <code>google/gemma-4-E4B-it</code> and <code>google/gemma-3-27b-it</code>, and
+  <code>sim/02_write_personas.py</code> names <code>google/gemma-4-26B-A4B-it</code> as the stage-2 persona writer. Both
+  are configuration only. Stage 2 is not in the submitted pipeline (D.2), and <strong>only
+  <code>Qwen/Qwen3.8-27B</code> answered a submitted item</strong>. The files are kept as they ran, because K.1
+  claims the deposited code rebuilds every prompt byte for byte.</li>
+</ul></div>
+<div class="b" id="L175" data-from="175" data-to="175"><span class="n">175</span><h2>C · Prompts</h2></div>
+<div class="b" id="L176" data-from="176" data-to="184"><span class="n">176</span><ul>
+<li><strong>C.1 Exact prompts</strong> — verbatim text or link to deposited file; were they iteratively refined? pre-specified vs in response to outputs:
+  The prompt is built by <code>sim/lib/answer_prompt.py::build_prompt</code> from four parts: the persona
+  sentence, the condition text the respondent read, the item question, and the item's scale. The
+  builder and its inputs (<code>sim/out/00_materials.json</code>, <code>sim/out/01_personas.csv</code>) are deposited, so
+  every one of the 396,000 prompts rebuilds exactly. The prompts are also stored verbatim beside
+  every answer in the raw log (K.2).
+  <strong>Pre-specified</strong>, in the sense that matters: the structure follows Ashokkumar et al. (2026), whose
+  method this replicates, and it was fixed before any megastudy item was answered. It was not refined
+  in response to any answer to this study's items.</li>
+</ul></div>
+<div class="b" id="L185" data-from="185" data-to="188"><span class="n">185</span><ul>
+<li><strong>C.2 System-wide instructions</strong>:
+  <strong>None.</strong> There is no system prompt, and no chat template is applied. The whole context is the
+  completion text shown in C.1. The model is not told it is a language model, not told to be helpful,
+  and not given any instruction about how to answer.</li>
+</ul></div>
+<div class="b" id="L189" data-from="189" data-to="202"><span class="n">189</span><ul>
+<li><strong>C.3 Prompt-design rationale</strong> — brief rationale for the prompt design: why prompts were structured as they were, and the reasoning behind major design choices (recommended, not required):
+  <em>One item for each prompt.</em> This is Ashokkumar et al.'s own format, and it is what our replication
+  of that paper reproduces. The alternative — all 44 items in one JSON answer — was used earlier in
+  the sibling project and was reversed on 2026-08-19, because the paper, its Supplementary
+  Information and its Code Ocean capsule all show one question per prompt.
+  <em>A completion, not a chat turn.</em> The model continues a survey transcript instead of replying to a
+  request. The published evidence says the two regimes differ: base and completion-style interfaces
+  are better <strong>emulators</strong> — they give response distributions nearer to human data and preserve
+  demographic structure better — while post-trained chat interfaces are better <strong>estimators</strong>
+  (&lt;https://arxiv.org/abs/2608.03044&gt;). Tier 1 is an emulation task.
+  <em>The prompt ends at an open quote.</em> This makes the candidate answers prefix-free, so the model
+  writes a number and stops at the closing quote, and no instruction about formatting is needed.
+  <em>No numeric prior.</em> The prompt never states where an outcome level sits. The level is part of what
+  Tier 1 is scored on, so a stated prior would make our own base rate the prediction.</li>
+</ul></div>
+<div class="b" id="L204" data-from="204" data-to="204"><span class="n">204</span><h2>D · Persona / profile construction (Tiers 1–2)</h2></div>
+<div class="b" id="L205" data-from="205" data-to="219"><span class="n">205</span><ul>
+<li><strong>D.1 Profile source</strong> — source of demographic profiles you constructed: a public survey (e.g. GSS / ANES / Census), other survey, fully synthetic, or none. The benchmark ships no participant pool; report how you built yours, incl. condition assignments:
+  A public survey: 9,000 General Social Survey respondents from the 2018, 2021, 2022 and 2024 waves,
+  with their post-stratification weights. <strong>We did not draw this pool ourselves.</strong> The file is
+  <code>clone_profiles/profiles.csv</code> from the organizers' own research repository — the pool they built
+  for their own v1 simulation, not a resource given to teams, and not something the benchmark ships.
+  It is deposited here as <code>population/gss_profiles.csv</code>. Full provenance is in
+  <code>population/README.md</code>.
+  Construction: iterative proportional fitting of the GSS weights onto the preregistered quota
+  margins (gender, age band, race from Table 3 of the benchmark preregistration, N = 18,000;
+  education and income from Census CPS 2024), then quota sampling of the gender x age and
+  gender x race cross-quotas <strong>independently inside each of the 17 conditions</strong>, which is what
+  randomisation achieves in the real study and removes demographic composition as a confound of the
+  treatment effects. Real microdata gives the joint structure, because independent draws for each
+  variable produce people who do not exist and make the moderators artificially independent.
+  Deterministic: seed <code>20260807</code>. <code>population/quota_report.txt</code> is the realised-against-target check.</li>
+</ul></div>
+<div class="b" id="L220" data-from="220" data-to="234"><span class="n">220</span><ul>
+<li><strong>D.2 Profile verbalization</strong> — which variables, rendered how (template vs generated narrative; if generated: model + prompt):
+  <strong>A fixed template, built in code. No model writes any persona.</strong> The renderer is
+  <code>sim/lib/answer_prompt.py::template_persona</code>. It writes one paragraph in the second person, from
+  these attributes: age, race, gender, region, education, household income, household size, social
+  class, party (the detailed label where the pool has one), political ideology, religion,
+  religiosity, born-again status, and prior confidence in the scientific community. A respondent with
+  race <code>Other</code> has no race clause, and a respondent with no religion gets one sentence saying so.
+  Nothing else is stated, and no attribute is invented.
+  <strong>Why a template and not a generated narrative.</strong> We measured both. Run v15 answered 6,000
+  respondents on Voelkel et al. (2025) twice, changing only the rendering: the code template, and
+  prose written by <code>google/gemma-4-26B-A4B-it</code>. The template scored a mean treatment-effect
+  correlation of 0.334 against the prose arm's 0.304, and the two were equal on every distributional
+  metric (Concern variance ratio 0.41 against 0.40; Policies overlap 0.60 against 0.58). The prose
+  writer therefore bought nothing measurable, while adding a second model to declare and silently
+  dropping attributes it chose not to mention. It was removed.</li>
+</ul></div>
+<div class="b" id="L235" data-from="235" data-to="240"><span class="n">235</span><ul>
+<li><strong>D.3 Assignment &amp; weighting</strong> — number of personas, assignment to conditions (your responsibility, all 17 conditions), reuse, weighting/matching:
+  9,000 profiles: 500 in each of the 16 interventions and 1,000 in <code>control</code>, matching the per-cell
+  sizes of the human half that submissions are scored against. Each profile is assigned to exactly
+  one condition, by quota sampling inside that condition, so no profile is reused across arms and
+  the design is between-subjects, as the study is. Every profile is queried. <strong>No weighting of any
+  kind is applied to the submitted respondents</strong>: the file is the raw synthetic sample.</li>
+</ul></div>
+<div class="b" id="L242" data-from="242" data-to="242"><span class="n">242</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L243" data-from="243" data-to="251"><span class="n">243</span><ul>
+<li><strong>E.1 Stimulus presentation</strong> — verbatim vs paraphrase; how state-contingent content is handled:
+  Verbatim. Each respondent reads exactly one condition text, extracted unmodified from the study
+  materials. Control: each control respondent reads <strong>one</strong> of the three neutral filler texts, drawn
+  in the persona table, not all three. State-contingent content: the <code>Extreme weather predictions</code>
+  arm is state-adaptive in the real study. We reproduce it — a state is drawn for each respondent,
+  weighted by adult population inside that respondent's region, and the respondent then reads the
+  intro that names that state and its risk category, followed by the one case text that state maps
+  to. A respondent with no region gets the study's own fallback, the generic intro and case 4, which
+  is what a real participant who answers "prefer not to say" is shown.</li>
+</ul></div>
+<div class="b" id="L252" data-from="252" data-to="265"><span class="n">252</span><ul>
+<li><strong>E.2 Survey walk-through</strong> — one item/call vs blocks vs whole survey; context carry-over; item/option ordering &amp; randomization; scale display; attention/comprehension handling:
+  <strong>One item for each call.</strong> 44 calls for each respondent. <strong>No context carry-over</strong>: a respondent's
+  answer to item 12 is not visible when item 13 is asked. Every prompt restates the persona and the
+  condition text, so each item is answered by the same described person reading the same page, and
+  nothing else. Items are asked in codebook order; options are not randomised. The scale is shown
+  with the item, with its endpoint labels, and <code>funding_5</code> also keeps its labelled midpoint, because
+  the midpoint is part of the instrument. Attention and comprehension items are not generated — the
+  benchmark does not score them.
+  <strong>A consequence we state plainly.</strong> Because the items are independent calls, a respondent's answers
+  are not conditioned on one another. We measured the result on a 60-respondent probe of the
+  megastudy items: mean inter-item correlation 0.127 and Cronbach alpha 0.635 on the 12-item trust
+  scale, against a human anchor near 0.49 and 0.92. Our respondents are therefore internally noisier
+  than real respondents. This is a property of the paper-faithful item-mode format, it is disclosed
+  here, and it was not corrected after the fact.</li>
+</ul></div>
+<div class="b" id="L266" data-from="266" data-to="271"><span class="n">266</span><ul>
+<li><strong>E.3 Response elicitation</strong> — free text / constrained choice / structured output / token log-probabilities (if logprobs: normalization &amp; mapping):
+  Free text, then a strict parse. The model completes the open quote and stops at the closing quote.
+  <code>sim/lib/answer_prompt.py::parse</code> takes the first number in the completion and accepts it only if
+  it is inside that item's scale: 0 to 100 for the 42 sliders, 0 to 10 whole dollars for
+  <code>donation_ams</code>, 0 or 1 for <code>newsletter_signup</code>. <strong>No log-probabilities are used</strong>, and no answer is
+  interpreted or rewritten.</li>
+</ul></div>
+<div class="b" id="L273" data-from="273" data-to="273"><span class="n">273</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L274" data-from="274" data-to="279"><span class="n">274</span><ul>
+<li><strong>F.1 Runs &amp; seeds</strong> — runs per respondent/item/estimate; seeds; reproducibility under identical settings:
+  <strong>One run for each respondent and item.</strong> No repeats and no draws to average. Seed <code>20260828</code> for
+  the sampler, <code>20260807</code> for the population. Reproducibility: the population rebuilds byte for byte,
+  and every prompt rebuilds byte for byte. The generations themselves are sampled at temperature 1.0,
+  so an identical rerun on identical hardware reproduces them only up to the engine's own batching
+  non-determinism. All raw generations are deposited (K.2), so no result depends on a rerun.</li>
+</ul></div>
+<div class="b" id="L280" data-from="280" data-to="284"><span class="n">280</span><ul>
+<li><strong>F.2 Aggregation rule</strong> — how multiple generations become submitted values (mean/median/mode/first/sampled/…):
+  <strong>None, at the respondent level.</strong> There is exactly one generation for each respondent and item, and
+  it is submitted as it is. The only aggregation is the benchmark's own: <code>scripts/clean.R</code> builds the
+  six composite outcomes as row means of their items, and reverse-codes
+  <code>funding_perceptions = 100 - funding_5</code>. <strong>We compute no composite in our own code.</strong></li>
+</ul></div>
+<div class="b" id="L286" data-from="286" data-to="286"><span class="n">286</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L287" data-from="287" data-to="289"><span class="n">287</span><ul>
+<li><strong>G.1 Human validation</strong> — any human review of outputs (often N/A):
+  No human read, reviewed, edited or selected any generated value. Human review was limited to the
+  code and to the aggregate reports.</li>
+</ul></div>
+<div class="b" id="L290" data-from="290" data-to="301"><span class="n">290</span><ul>
+<li><strong>G.2 Post-processing</strong> — parsing rules; handling of refusals/malformed/missing/out-of-range; exclusions; for approaches that generate individual responses, the resulting effective N per condition (descriptive disclosure, not a scoring input):
+  Parsing: the first number in the completion, accepted only inside the item's scale (E.3). A
+  completion with no number, or with a number outside the scale, is <strong>re-asked with the identical
+  prompt</strong>, up to five rounds, until every cell has a value. Nothing is repaired, interpolated or
+  imputed, and no respondent is excluded — full coverage is mandatory.
+  Effective N per condition: 500 for each intervention and 1,000 for control, with no exclusions.
+  Measured over the 396,000 generations of the deposited run: <strong>95.9 per cent parsed on the first
+  pass</strong>, then four retry rounds recovered the rest — round 1 re-asked 16,263 cells and recovered
+  15,268; round 2 re-asked 995 and recovered 887; round 3 re-asked 108 and recovered 95; round 4
+  re-asked 13 and recovered 13. <strong>Final parse rate 100.0 per cent, and no cell was filled.</strong> Every
+  submitted value is a parsed model generation. A 60-respondent probe of the same materials on
+  2026-08-28 gave 95.6 per cent on the first pass, which the full run reproduced.</li>
+</ul></div>
+<div class="b" id="L302" data-from="302" data-to="308"><span class="n">302</span><ul>
+<li><strong>G.3 Calibration corrections</strong> — any post-hoc scaling/shifting/debiasing and exactly what data it was fit on (cross-ref H/I):
+  <strong>None.</strong> No scaling, no shifting, no debiasing, no clamping, no rounding, no reweighting. The
+  submitted values are the parsed generations, and the composites are the benchmark's own arithmetic
+  over them. No human outcome data, from this study or any other, was used to adjust any value.
+  This item is about the adjustment of values. Human data from the public Voelkel study did
+  select design settings, among them the persona rendering and the number of draws for each
+  answer. See D.2, B.7 and J.1.</li>
+</ul></div>
+<div class="b" id="L310" data-from="310" data-to="310"><span class="n">310</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L311" data-from="311" data-to="312"><span class="n">311</span><ul>
+<li><strong>H.1 Fine-tuning data</strong> — exact corpus (hashes/DOIs), hyperparameters, checkpoints:
+  N/A — no fine-tuning. The published weights are used as they are.</li>
+</ul></div>
+<div class="b" id="L313" data-from="313" data-to="316"><span class="n">313</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora</strong> — exact document set in context / indexed, archived in the deposit:
+  No retrieval and no index. The entire context of every generation is the prompt described in C.1,
+  built from <code>sim/out/00_materials.json</code> (from the benchmark's own <code>survey/</code> and <code>codebook.csv</code>) and
+  <code>sim/out/01_personas.csv</code>. Both are in this repository. Nothing else is ever placed in context.</li>
+</ul></div>
+<div class="b" id="L318" data-from="318" data-to="318"><span class="n">318</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L319" data-from="319" data-to="332"><span class="n">319</span><ul>
+<li><strong>I.1 Competing interests ★</strong> — funding, in-kind compute/model access, relationships with LLM-interested entities:
+  <strong>Declared by the team. There are no competing interests.</strong> No funding was received for this
+  entry. No compute, credits, model access or other in-kind support was given by any language-model
+  provider, or by any other entity with an interest in language-model performance. The answering
+  model, <code>Qwen/Qwen3.8-27B</code>, is open weights. The team downloaded it publicly and ran it on its own
+  hardware. The one hosted model used for validation, <code>qwen/qwen3.8-flash</code> through OpenRouter
+  (J.1, K.3), was paid for out of pocket at a cost below one United States dollar, and it
+  contributed no submitted value. The two members are employed by the Joint Research Centre of the
+  European Commission and by the University of Konstanz. Neither institution funded this entry, and
+  neither has a stake in the result. Neither member has a financial or advisory relationship with a
+  language-model provider. The benchmark's own exposure declaration carries the same statement. The
+  organizers ask for one such declaration for each team, signed by one member for everyone. [team member] signs it for <code>team_X</code> and sends it with the deposit email to
+  [email removed].</li>
+</ul></div>
+<div class="b" id="L333" data-from="333" data-to="357"><span class="n">333</span><ul>
+<li><strong>I.2 External human data †</strong> — all external human datasets that informed the approach anywhere (training/fine-tuning/retrieval/ICL/calibration):
+  Four, and none of them contains any outcome of this study.
+  1. <strong>General Social Survey</strong> (2018, 2021, 2022, 2024), used only to build the demographic profiles
+     (D.1), reused from the organizers' own v1 clone pool.
+  2. <strong>Census CPS 2024</strong> marginals, used only as raking targets for education and income.
+  3. <strong>Voelkel et al. (2025)</strong>, 13,821 public individual responses from OSF. Used <strong>only for
+     validation and for selecting the design</strong> (J.1), never placed in context and never used to fit,
+     scale or shift any submitted value. It is a different study, on climate attitudes, with no
+     measure of trust in climate scientists.
+  4. <strong>Ashokkumar et al. (2026)</strong>, <em>LLMs can predict the results of social science experiments</em>,
+     Code Ocean capsule 9843791. It is our method reference and our scoring reference, in three
+     distinct ways, none of which puts a number into a prediction:
+     a. <strong>Method.</strong> The prompt structure and the one-item-per-call format come from that paper. This
+        entry keeps that format; our <code>primary</code> entry departs from it for the 6 multi-item
+        outcomes.
+     b. <strong>Measured effects of other studies.</strong> The capsule's archive holds the published arm effects
+        and their standard errors for 4 megastudies (<code>voelkel2025</code>, <code>doell2024</code>, <code>zickfeld2025</code>,
+        <code>broockman2023</code>). These are the human targets our model choice and format search were scored
+        against (J.1, B models 3 to 8).
+     c. <strong>Scoring code.</strong> <code>r_raw</code> and <code>r_adj</code> in J.1 are computed by the capsule's own R functions
+        (<code>metafor::rma.mv</code>), not by a re-implementation, so our numbers and the paper's are the same
+        quantity. The published GPT-4 value we compare against, 0.745 / 0.803 on Voelkel, is that
+        paper's own result and is reproduced from the archive to four decimal places.
+     <strong>No value from the capsule enters any prediction</strong>, and it holds no outcome of this study.
+  No outcome data from this study, or from any pilot of it, informed any part of the pipeline.</li>
+</ul></div>
+<div class="b" id="L358" data-from="358" data-to="369"><span class="n">358</span><ul>
+<li><strong>I.3 Blinding attestation ★</strong> — <strong>mandatory.</strong> Signed attestation that no team member accessed, solicited, or was shown any human outcome data from this study, including pilots, before the prediction lock:
+  <strong>Attested.</strong> <em>"We attest that no member of team_X accessed, solicited, or was shown any human
+  outcome data from the target megastudy, including any pilot of it, at any time before the
+  prediction lock."</em>
+  Signed for <code>team_X</code> by <strong>[team member]</strong> ([email removed]),
+  <strong>2026-08-31</strong>. [team member] ([email removed]) is the second member and is
+  covered by this attestation. The benchmark's own exposure declaration carries the same statement.
+  The organizers ask for one such declaration for each team, signed by one member for everyone.
+  [team member] signs it and sends it with the deposit email to [email removed].
+  Supporting facts: the pipeline reads only the files listed in H.2, all of which
+  are benchmark materials that contain no outcome data; no network request of any kind is made during
+  generation, because the model is local; and <code>blinding_attestation</code> in <code>metadata.json</code> is <code>true</code>.</li>
+</ul></div>
+<div class="b" id="L370" data-from="370" data-to="377"><span class="n">370</span><ul>
+<li><strong>I.4 Contamination note †</strong> — training cutoff of every model vs public release dates of this project's materials; note any known exposure:
+  <code>Qwen/Qwen3.8-27B</code> publishes no exact training cutoff at the precision this item asks for. Relevant
+  exposure risk: the benchmark's own materials — the call for participation, the preregistration and
+  the survey instrument — are public web pages, so a model with a later cutoff may have seen the
+  <strong>design</strong>, including the intervention texts and the quota table. That is not an advantage on the
+  outcomes, which do not exist publicly: the parent megastudy's results are unpublished and the human
+  data is sealed. The stimulus texts adapt previously published material, so the model may have seen
+  the source articles. No team member has any knowledge of the study's human results.</li>
+</ul></div>
+<div class="b" id="L379" data-from="379" data-to="379"><span class="n">379</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L380" data-from="380" data-to="435"><span class="n">380</span><ul>
+<li><strong>J.1 Design-space search †</strong> — how the final pipeline was chosen: how many configurations tried, internal validation criterion, what data it ran against:
+  <strong>This entry's design was selected on distributional realism, not on effect recovery.</strong> We state the
+  reason, because it is unusual and it is measured.
+  <em>What was tried.</em> The sibling project <code>modelbench</code>, <strong>which is not part of this deposit (K.1)</strong>,
+  scored 8 open-weight models and 14 prompt versions on 4 megastudies from the Ashokkumar archive
+  (<code>voelkel2025</code>, <code>doell2024</code>, <code>zickfeld2025</code>, <code>broockman2023</code>), covering 255 arms over 49 cells,
+  against a permutation null. Model choice used the 3 climate studies (B, models 3 to 8);
+  <code>broockman2023</code> was added later, for the prompt-version work only.
+  Renderings tried and rejected: enriched personas, per-replicate donors, two-voice narratives, ten
+  bios for each person, ten different people for each demographic slot, and exact-distribution
+  reading by log-probabilities.
+  <em>Why we did not select on effect recovery.</em> Over the 11 prompt versions that ran on two of those
+  megastudies, the ranking they induce agrees at <strong>r = +0.16 (p = 0.63)</strong>, Spearman +0.20 (p = 0.56).
+  The spread across versions (sd 0.042 on <code>voelkel2025</code>) is <strong>smaller</strong> than the spread across single
+  persona draws of one version (sd 0.023 to 0.132). Choosing the best of 12 such versions would buy
+  about +0.07 in correlation from luck alone. A configuration selected that way would not generalise,
+  and we did not select one.
+  <em>What we did select on.</em> Properties of the generator that do not depend on which study is used to
+  test them: inter-item coherence, response-shape realism, and the absence of any outcome with zero
+  variance. These were measured against Voelkel et al. (2025), whose respondents are public.
+  <em>The decisions this produced.</em> Drop the prose persona writer (D.2, measured in v15). Do not average
+  several draws for each person (B.7, measured in v16). Keep one item for each call, the paper's own
+  format (C.3).
+  <em>A validation probe, disclosed for completeness.</em> <code>qwen/qwen3.8-flash</code> answered the same 60
+  respondents and 44 items through a hosted endpoint, to test whether a much larger model uses the
+  persona more. It produced higher inter-item coherence (0.581 against 0.120) and an equal
+  party gap (18.4 against 17.1 points), but piled 44 per cent of its answers on the scale endpoints
+  and returned a constant zero for <code>newsletter_signup</code>, which is a degenerate outcome. It was not
+  adopted, and it contributed no submitted value.
+  <em>Effect recovery was measured after the design was fixed, not used to choose it.</em> We ran this
+  entry's format and the <code>primary</code> entry's format on Voelkel's 11 arms and scored them with the
+  Ashokkumar capsule's own R code (<code>metafor::rma.mv</code>). Mean over the 4 outcomes: this entry r_raw
+  0.449 / r_adj 0.476; <code>primary</code> r_raw 0.504 / r_adj 0.537; GPT-4, as published by Ashokkumar et
+  al., 0.745 / 0.803. The two entries are the same within noise — with 10 arms a Pearson r has a 95
+  per cent interval of about [-0.46, +0.75]. <strong>The measurement selected no value in this file. It did select which entry the team
+  calls <code>primary</code>; see the next paragraph.</strong>
+  <em>The <code>primary</code> label was set on 2026-08-31, after these measurements. We declare it as a
+  post-hoc order.</em> The two entries were both complete before any of these numbers were read. The
+  numbers changed no value in either prediction file. They changed only which entry the team calls
+  its best. <code>modelbench/random_baseline_entryAB.py</code> adds a permutation test on the same Voelkel
+  arms: shuffle our 10 arm labels 20,000 times, the same shuffle in all four outcomes, and score
+  again. Against the archive's published effects, the <code>primary</code> entry gives mean r +0.505, against a null 95th
+  percentile of +0.411 (p = 0.018); this entry gives +0.450 against +0.418 (p = 0.038). Against effects
+  recomputed from Voelkel's raw OSF file, neither entry clears its null (p = 0.068 and p = 0.140),
+  and the two human estimates agree with each other at only r = 0.80 to 0.90. The <code>primary</code> entry is also
+  nearer to the human respondents on level error (mean absolute error 5.11 against 11.45 scale
+  points) and on distribution shape (density overlap 0.72 against 0.63, mean absolute correlation
+  between outcomes 0.605 against 0.238, where real people give 0.651). With 10 arms the gap between
+  the two entries is not significant, so the order is a judgement on consistent direction and not a
+  test result. No outcome data of the target study was used, because none exists.
+  <em>What we did not fix.</em> The item-mode format leaves our respondents internally noisier than real
+  ones (E.2). We disclose the measurement rather than tune it away after seeing it. Our <code>primary</code>
+  entry is the same pipeline with that one factor changed, so the pair brackets the human value
+  rather than guessing at it. <strong>The bracket applies to the 6 multi-item outcomes only.</strong> The 7
+  single-item outcomes are byte-identical in the two entries, because the <code>primary</code> entry reuses
+  them unchanged. On those 7 of the 13 scored outcomes the two entries submit the same values.</li>
+</ul></div>
+<div class="b" id="L436" data-from="436" data-to="440"><span class="n">436</span><ul>
+<li><strong>J.2 Selection blinding †</strong> — confirm no selection used outcome data from this study:
+  Confirmed. No configuration, model, prompt, rendering or sampling setting was chosen using any
+  outcome data from the target study, or from any pilot of it. Every selection above used either the
+  public Voelkel et al. (2025) respondents, the public Ashokkumar archive, or measurements that use
+  no human data at all.</li>
+</ul></div>
+<div class="b" id="L442" data-from="442" data-to="442"><span class="n">442</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L443" data-from="443" data-to="458"><span class="n">443</span><ul>
+<li><strong>K.1 Code &amp; materials</strong> — link/DOI, secrets removed, determinism/seeds documented (also record the link in <code>metadata.json</code> → <code>code_repository</code>):
+  <strong>Everything that produced a submitted value is in this repository, and this repository is the
+  deposit</strong>: <code>population/</code> (the profiles) and <code>sim/</code> (the Tier-1 pipeline), with <code>sim/README.md</code> as
+  the runbook. Running <code>population/</code> then <code>sim/</code> steps 00 to 04 rebuilds
+  <code>predictions/team_X_T1_secondary-1_v1.csv</code> from the deposited inputs, with no other repository
+  needed.
+  <strong>What is deliberately NOT in this deposit.</strong> The measurements that CHOSE the design — the model
+  comparison in B (models 3 to 8) and the v15 to v21 format search in J.1 — ran in a separate
+  working project, <code>modelbench</code>, against public archives. No code or output of theirs is used by any
+  step above, and no value they produced enters a prediction. They are reported here as results, and
+  the deposit stands on its own without them.
+  Link recorded in <code>metadata.json</code> → <code>code_repository</code>:
+  &lt;https://github.com/AndresLaverdeMarin/silicon-sample-submission&gt;. <strong>No secrets, no credentials and
+  no API keys</strong> are stored in the repository; the answering model is local and needs none.
+  Determinism: the population uses seed <code>20260807</code> and rebuilds byte for byte; every prompt rebuilds
+  byte for byte from deposited inputs; the sampler uses seed <code>20260828</code>.</li>
+</ul></div>
+<div class="b" id="L459" data-from="459" data-to="465"><span class="n">459</span><ul>
+<li><strong>K.2 Raw output logs †</strong> — complete unprocessed model responses archived, hashed, time-stamped (required for Tiers 1–2, public or escrowed; Tier 3 where intermediate generations exist; oversized logs may be a separate linked Zenodo upload):
+  <strong>Public, not escrowed.</strong> All 396,000 generations are deposited unprocessed in
+  <code>sim/out/03_replies.jsonl</code>, one record for each respondent and item, each holding the raw
+  completion text beside the parsed value. The file is too large for the git repository, so it is a
+  separate Zenodo upload linked from this deposit.
+  SHA-256 <code>b18b26a766933b8c1a1f46726b27e486eebe7252fbbafd2800df3e370904f75e</code>, 70,825,249 bytes
+  (67.5 MiB), 396,000 records.</li>
+</ul></div>
+<div class="b" id="L466" data-from="466" data-to="468"><span class="n">466</span><ul>
+<li><strong>K.3 Computational resources</strong> — API-call counts, total tokens, cost, compute time:
+  <strong>No API calls and no monetary cost for any submitted value</strong>: the answering model runs on the
+  team's own H100 80GB, on local weights, with <code>HF_HUB_OFFLINE=1</code>. Measured on the deposited run:</li>
+</ul></div>
+<div class="b" id="L470" data-from="470" data-to="481"><span class="n">470</span><table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API calls</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>monetary cost</td>
+<td><strong>0.00 USD</strong></td>
+</tr>
+<tr>
+<td>generations, first pass</td>
+<td>396,000</td>
+</tr>
+<tr>
+<td>generations, retries</td>
+<td>17,379 (16,263 + 995 + 108 + 13)</td>
+</tr>
+<tr>
+<td>input tokens, first pass</td>
+<td><strong>259,068,496</strong> (mean 654.2 for each prompt)</td>
+</tr>
+<tr>
+<td>output tokens, first pass</td>
+<td><strong>1,206,790</strong> (mean 3.0 for each completion)</td>
+</tr>
+<tr>
+<td>input tokens, retries</td>
+<td>about 11,370,000, at the same mean</td>
+</tr>
+<tr>
+<td>wall clock, generation</td>
+<td><strong>333.0 min</strong> (5 h 33 m), 2026-08-29T12:07:30Z to 17:40:33Z</td>
+</tr>
+<tr>
+<td>throughput</td>
+<td><strong>19.8 generations for each second</strong></td>
+</tr>
+<tr>
+<td>engine start-up and prompt building</td>
+<td><strong>61 s</strong>, before the call window opens (process start 12:06:29Z)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="b" id="L483" data-from="483" data-to="493"><span class="n">483</span><p>Token counts are exact, not estimated: the 396,000 prompts were rebuilt from the deposited inputs
+  and tokenized with the model's own tokenizer, and the completions were counted from the raw log
+  named in K.2. The retry figure is the one estimate here, because the retry prompts are identical
+  to the prompts they re-ask.
+  <em>Validation cost outside the submission.</em> One hosted model was used, <code>qwen/qwen3.8-flash</code> through
+  OpenRouter (provider: Alibaba Cloud Int.), <code>/api/v1/chat/completions</code>, thinking disabled,
+  <code>temperature</code> 1.0 / 0.7 / 0.3, <code>top_p</code> 0.95, <code>max_tokens</code> 16, call window 2026-08-29. It answered a
+  60-respondent, 44-item probe in the control condition. <strong>Total spend under one United States
+  dollar, and no value it produced reaches the deposited answers.</strong> Local compute: about 5 hours of
+  the same H100 for the v15 to v21 measurements, of which 38 minutes was the v21 effect-recovery run
+  on Voelkel reported in J.1.</p></div>
+<div class="b" id="L495" data-from="495" data-to="500"><span class="n">495</span><h2>L · Disclosure class</h2>
+<p>Each item above is deposited as <strong>public</strong>, <strong>escrowed</strong> (sealed from the public but available to the
+core team and auditors under confidentiality, with a public SHA-256 hash + timestamp so the lock is
+still verifiable — an embargo with a sunset date is encouraged), or <strong>withheld</strong> (permitted only for
+items marked neither ★ nor †). Your entry's class is set by its <strong>most restricted item</strong> and recorded
+in <code>metadata.json</code> → <code>disclosure_class</code> (and <code>escrow_doi</code> if anything is escrowed):</p></div>
+<div class="b" id="L501" data-from="501" data-to="501"><span class="n">501</span><ul>
+<li><strong>A · Open</strong> — all items public. Full results-table standing; all features enter the design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L502" data-from="502" data-to="502"><span class="n">502</span><ul>
+<li><strong>B · Escrowed</strong> — some items sealed but every item is available to the core team/auditors under confidentiality. Full standing with an <em>escrowed</em> badge; only publicly disclosed features enter the design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L503" data-from="503" data-to="503"><span class="n">503</span><ul>
+<li><strong>C · Sealed</strong> — one or more permitted items withheld even from escrow. Scored and reported with a <em>not independently verifiable</em> flag; excluded from the approach catalogue and design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L505" data-from="505" data-to="509"><span class="n">505</span><p><strong>This entry is class A · Open.</strong> Every item above is public, including the † items: the prompt
+builder, all 396,000 raw generations, the design-space search, the population code and the profile
+pool itself. Nothing is escrowed and nothing is withheld, so <code>escrow_doi</code> in <code>metadata.json</code> is
+<code>null</code>. No part of the pipeline is proprietary. The one artifact not inside the git repository is
+the raw generation log, which is too large for git and is deposited to Zenodo separately (K.2).</p></div>
+<div class="b" id="L511" data-from="511" data-to="512"><span class="n">511</span><p>★ items must always be public (never escrowed or withheld); † items must be at minimum escrowed. Full
+policy: &lt;https://janpfander.github.io/llm_predictions_megastudy/#disclosure&gt;</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

@@ -1,0 +1,206 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 24b</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 24b</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22246409" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1></div>
+<div class="b" id="L3" data-from="3" data-to="10"><span class="n">3</span><p>Fill in every item before the prediction lock; this file ships inside your repo's Zenodo release
+(see the README's <em>Deposit</em> step). This form covers <strong>one entry</strong> (one repo / one Zenodo release,
+<code>primary</code> or <code>secondary-k</code> — see the README's <em>What counts as a submission</em>); if you submit several
+entries, fill one form per entry. Items marked <strong>★</strong>
+must be disclosed <strong>fully publicly</strong> (never escrowed or withheld). Items marked <strong>†</strong> must be at
+minimum escrowed — they may be sealed from the public, but never withheld from the core team. Items
+not applicable to your approach: write <code>N/A</code>. When several models serve different pipeline stages, complete the model
+sections (B) once per model. See the call's <em>Disclosure policy</em> for escrow rules.</p></div>
+<div class="b" id="L12" data-from="12" data-to="12"><span class="n">12</span><hr /></div>
+<div class="b" id="L14" data-from="14" data-to="14"><span class="n">14</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L15" data-from="15" data-to="16"><span class="n">15</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L17" data-from="17" data-to="20"><span class="n">17</span><ul>
+<li><strong>0.2 Plain-language summary ★</strong> — We simulate each respondent by showing an LLM a short
+  demographic persona, the condition's stimulus text, and one survey question at a time. The model
+  answers each question with a single number. This is the method from our paper (Hewitt,
+  Ashokkumar, Ghezae &amp; Willer, Nature 2026), applied to this survey.</li>
+</ul></div>
+<div class="b" id="L21" data-from="21" data-to="22"><span class="n">21</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★</strong> — Tier 3 (secondary-1). Same simulation as our
+  Tier-1 primary; submitted at the effect level with an archive-fitted calibration multiplier.</li>
+</ul></div>
+<div class="b" id="L23" data-from="23" data-to="26"><span class="n">23</span><ul>
+<li><strong>0.4 Pipeline diagram</strong> — (1) sample profiles from the TESS respondent pool used in our paper;
+  (2) assign conditions; (3) for each respondent and each of the 44 scored items, build a prompt
+  (persona + stimulus + item) and collect one temperature-1 answer; (4) validate the answer is in
+  range, retry failures; (5) export the raw CSV; (6) <code>make clean</code>. Code in <code>simulation/</code>.</li>
+</ul></div>
+<div class="b" id="L27" data-from="27" data-to="28"><span class="n">27</span><ul>
+<li><strong>0.5 Coverage ★</strong> — all 16 x 13 = 208 intervention-by-outcome ATEs, from the 50,398
+  respondents of our Tier-1 primary deposit.</li>
+</ul></div>
+<div class="b" id="L30" data-from="30" data-to="30"><span class="n">30</span><h2>A · Scope of LLM use</h2></div>
+<div class="b" id="L31" data-from="31" data-to="31"><span class="n">31</span><ul>
+<li><strong>A.1 Purpose</strong> — generating the simulated survey responses.</li>
+</ul></div>
+<div class="b" id="L32" data-from="32" data-to="32"><span class="n">32</span><ul>
+<li><strong>A.2 Degree of automation ★</strong> — fully automated at prediction time, no human in the loop.</li>
+</ul></div>
+<div class="b" id="L34" data-from="34" data-to="37"><span class="n">34</span><h2>B · Model / system details (once per model)</h2>
+<p>All five: chat API (OpenAI and OpenRouter chat-completions), one item per call, no conversation
+state, temperature 1.0, one completion per call, all other sampling parameters at provider
+defaults. Calls made 2026-08-30 to 2026-09-02 (UTC).</p></div>
+<div class="b" id="L38" data-from="38" data-to="38"><span class="n">38</span><ul>
+<li><strong>gpt-5.6-luna</strong> — OpenAI API; reasoning_effort=none, verbosity=low, max_completion_tokens=16.</li>
+</ul></div>
+<div class="b" id="L39" data-from="39" data-to="39"><span class="n">39</span><ul>
+<li><strong>google/gemma-3-27b-it</strong> — OpenRouter; max_tokens=8.</li>
+</ul></div>
+<div class="b" id="L40" data-from="40" data-to="40"><span class="n">40</span><ul>
+<li><strong>deepseek/deepseek-chat-v3-0324</strong> — OpenRouter; max_tokens=8.</li>
+</ul></div>
+<div class="b" id="L41" data-from="41" data-to="41"><span class="n">41</span><ul>
+<li><strong>qwen/qwen3.5-27b</strong> — OpenRouter (providers Alibaba/Novita); reasoning disabled; max_tokens=8.</li>
+</ul></div>
+<div class="b" id="L42" data-from="42" data-to="42"><span class="n">42</span><ul>
+<li><strong>openai/gpt-oss-120b</strong> — OpenRouter; reasoning effort low, max_tokens=600.</li>
+</ul></div>
+<div class="b" id="L43" data-from="43" data-to="43"><span class="n">43</span><ul>
+<li><strong>B.4 Customization</strong> — none.</li>
+</ul></div>
+<div class="b" id="L44" data-from="44" data-to="44"><span class="n">44</span><ul>
+<li><strong>B.5 Persistent memory</strong> — none.</li>
+</ul></div>
+<div class="b" id="L45" data-from="45" data-to="45"><span class="n">45</span><ul>
+<li><strong>B.6 Inference stack</strong> — hosted APIs only.</li>
+</ul></div>
+<div class="b" id="L46" data-from="46" data-to="47"><span class="n">46</span><ul>
+<li><strong>B.7 Ensembles</strong> — respondents rotate round-robin across the five models, so each respondent is
+  answered entirely by one model and condition means mix the models in equal shares.</li>
+</ul></div>
+<div class="b" id="L49" data-from="49" data-to="49"><span class="n">49</span><h2>C · Prompts</h2></div>
+<div class="b" id="L50" data-from="50" data-to="52"><span class="n">50</span><ul>
+<li><strong>C.1 Exact prompts ★</strong> — identical to our Tier-1 primary deposit
+  (insperatum/silicon-sample-team11), which contains the prompt-construction code and template
+  bank. Prompts were frozen before the full run.</li>
+</ul></div>
+<div class="b" id="L53" data-from="53" data-to="53"><span class="n">53</span><ul>
+<li><strong>C.2 System-wide instructions</strong> — one system prompt for all models: <code>Reply with only a number.</code></li>
+</ul></div>
+<div class="b" id="L54" data-from="54" data-to="55"><span class="n">54</span><ul>
+<li><strong>C.3 Prompt-design rationale</strong> — same prompt-construction randomization as the paper, so
+  predictions average over prompt wording.</li>
+</ul></div>
+<div class="b" id="L57" data-from="57" data-to="57"><span class="n">57</span><h2>D · Persona / profile construction (Tiers 1–2)</h2></div>
+<div class="b" id="L58" data-from="58" data-to="59"><span class="n">58</span><ul>
+<li><strong>D.1 Profile source</strong> — the respondent pool from our paper: 7,560 demographic profiles of real
+  TESS respondents (five TESS studies, Coppock &amp; Mullinix coding), resampled with replacement.</li>
+</ul></div>
+<div class="b" id="L60" data-from="60" data-to="62"><span class="n">60</span><ul>
+<li><strong>D.2 Profile verbalization</strong> — gender, age, race, education, party, ideology, and income,
+  rendered by a port of the paper's profile-description code. Age is drawn within the respondent's
+  TESS age band; income is imputed conditional on education (<code>simulation/profiles.py</code>).</li>
+</ul></div>
+<div class="b" id="L63" data-from="63" data-to="68"><span class="n">63</span><ul>
+<li><strong>D.3 Assignment &amp; weighting</strong> — 50,400 personas planned and assigned (50,398 completed all 44
+  items and are submitted), resampled from the pool, weighted to the
+  benchmark preregistration's Table-3 age × race targets. The TESS pool has no separate Asian
+  category, so that race level does not occur in our rows. Conditions assigned by fixed-seed
+  shuffle toward 5,600 control (three filler texts rotated) and 2,800 per intervention. No respondent
+  appears in more than one condition.</li>
+</ul></div>
+<div class="b" id="L70" data-from="70" data-to="70"><span class="n">70</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L71" data-from="71" data-to="73"><span class="n">71</span><ul>
+<li><strong>E.1 Stimulus presentation</strong> — verbatim stimulus texts. The state-adaptive extreme-weather arm
+  follows the instrument's logic: each respondent gets a state (population-weighted, 2% decline to
+  answer), mapped to its case, with the intro placeholders filled.</li>
+</ul></div>
+<div class="b" id="L74" data-from="74" data-to="76"><span class="n">74</span><ul>
+<li><strong>E.2 Survey walk-through</strong> — one item per call, independently; the stimulus is shown in every
+  call. Only the 44 scored items are administered. Unscored flow items (attention checks, religion,
+  etc.) are not simulated.</li>
+</ul></div>
+<div class="b" id="L77" data-from="77" data-to="78"><span class="n">77</span><ul>
+<li><strong>E.3 Response elicitation</strong> — free-text completion; first integer parsed. No log-probabilities
+  (0-100 answers are multi-token).</li>
+</ul></div>
+<div class="b" id="L80" data-from="80" data-to="80"><span class="n">80</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L81" data-from="81" data-to="82"><span class="n">81</span><ul>
+<li><strong>F.1 Runs &amp; seeds</strong> — one temperature-1 draw per respondent-item. All sampling and assignment
+  is fixed-seed; model outputs are stochastic, so answers cannot be regenerated exactly.</li>
+</ul></div>
+<div class="b" id="L83" data-from="83" data-to="84"><span class="n">83</span><ul>
+<li><strong>F.2 Aggregation rule</strong> — ATE = treated mean minus control mean per (intervention, outcome),
+  from the primary's rows, times 0.671 (G.3).</li>
+</ul></div>
+<div class="b" id="L86" data-from="86" data-to="86"><span class="n">86</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L87" data-from="87" data-to="87"><span class="n">87</span><ul>
+<li><strong>G.1 Human validation</strong> — none. Pilot transcripts were read for format checks only.</li>
+</ul></div>
+<div class="b" id="L88" data-from="88" data-to="92"><span class="n">88</span><ul>
+<li><strong>G.2 Post-processing</strong> — first integer parsed and checked against the item's range (0-100
+  sliders, 0-10 donation, 1/2 newsletter). Out-of-range, unparseable, or failed calls are retried
+  until a valid answer lands; nothing is imputed. Two respondents whose model never returned a valid donation answer are excluded whole; every
+  submitted respondent has all 44 answers. Effective N per condition: control 5,600,
+  interventions 2,798-2,800.</li>
+</ul></div>
+<div class="b" id="L93" data-from="93" data-to="95"><span class="n">93</span><ul>
+<li><strong>G.3 Calibration corrections</strong> — every ATE is multiplied by 0.671, the ensemble's calibration
+  slope fitted on our paper's experiment archive (wide-scale outcomes). Archive data only.
+  This is the only difference from the primary.</li>
+</ul></div>
+<div class="b" id="L97" data-from="97" data-to="97"><span class="n">97</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L98" data-from="98" data-to="98"><span class="n">98</span><ul>
+<li><strong>H.1 Fine-tuning data</strong> — N/A.</li>
+</ul></div>
+<div class="b" id="L99" data-from="99" data-to="99"><span class="n">99</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora</strong> — N/A.</li>
+</ul></div>
+<div class="b" id="L101" data-from="101" data-to="101"><span class="n">101</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L102" data-from="102" data-to="102"><span class="n">102</span><ul>
+<li><strong>I.1 Competing interests ★</strong> — none.</li>
+</ul></div>
+<div class="b" id="L103" data-from="103" data-to="104"><span class="n">103</span><ul>
+<li><strong>I.2 External human data †</strong> — the TESS demographic profiles used as the persona pool, and
+  the experiment archives our paper was validated on.</li>
+</ul></div>
+<div class="b" id="L105" data-from="105" data-to="107"><span class="n">105</span><ul>
+<li><strong>I.3 Blinding attestation ★</strong> — no team member accessed, solicited, or was shown any human
+  outcome data from this study, including pilots, before the prediction lock. The signed exposure
+  declaration accompanies the deposit email.</li>
+</ul></div>
+<div class="b" id="L108" data-from="108" data-to="109"><span class="n">108</span><ul>
+<li><strong>I.4 Contamination note †</strong> — all five models' training cutoffs (mid-2025 or earlier)
+  predate the release of this project's materials. No known exposure.</li>
+</ul></div>
+<div class="b" id="L111" data-from="111" data-to="111"><span class="n">111</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L112" data-from="112" data-to="113"><span class="n">112</span><ul>
+<li><strong>J.1 Design-space search †</strong> — none on outcomes. Five small pilots (34-85 respondents)
+  checked answer parseability and toolchain compatibility.</li>
+</ul></div>
+<div class="b" id="L115" data-from="115" data-to="115"><span class="n">115</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L116" data-from="116" data-to="117"><span class="n">116</span><ul>
+<li><strong>K.1 Code &amp; materials</strong> — in the Tier-1 primary deposit (insperatum/silicon-sample-team11),
+  plus the one-line scaling step described in G.3.</li>
+</ul></div>
+<div class="b" id="L118" data-from="118" data-to="119"><span class="n">118</span><ul>
+<li><strong>K.2 Raw output logs †</strong> — this entry generates no new model calls; the underlying logs are
+  in the Tier-1 primary deposit.</li>
+</ul></div>
+<div class="b" id="L120" data-from="120" data-to="120"><span class="n">120</span><ul>
+<li><strong>K.3 Computational resources</strong> — ≈2.4M API calls; ≈1.2B input / 8M output tokens; ≈$370.</li>
+</ul></div>
+<div class="b" id="L122" data-from="122" data-to="123"><span class="n">122</span><h2>L · Disclosure class</h2>
+<p><strong>A · Open</strong> — all items public.</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

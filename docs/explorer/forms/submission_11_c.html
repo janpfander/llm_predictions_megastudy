@@ -1,0 +1,301 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 11c</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 11c</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22208814" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1></div>
+<div class="b" id="L3" data-from="3" data-to="3"><span class="n">3</span><p>Entry: <strong>team_X · Tier 3 · secondary-1</strong> — <em>Unscaled Ensemble Forecast</em></p></div>
+<div class="b" id="L5" data-from="5" data-to="7"><span class="n">5</span><blockquote>
+<p>This entry is a direct-forecasting ablation of the team's primary Tier-1 entry, <em>Anchored Decomposition</em>. Both entries use the <strong>same effect-elicitation calls</strong>. Each model response contains both a raw <code>ate</code> estimate and a forced <code>rank</code> for every intervention. This entry submits the raw ATE forecasts; the primary discards those magnitudes and reconstructs its effect surface from the forced rankings plus a separately elicited magnitude prior.</p>
+<p>The comparison therefore asks whether the additional decomposition and calibration improve prospective prediction relative to simply trusting the models' direct effect forecasts.</p>
+</blockquote></div>
+<div class="b" id="L9" data-from="9" data-to="9"><span class="n">9</span><hr /></div>
+<div class="b" id="L11" data-from="11" data-to="11"><span class="n">11</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L13" data-from="13" data-to="13"><span class="n">13</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L15" data-from="15" data-to="15"><span class="n">15</span><ul>
+<li><strong>0.2 Plain-language summary ★</strong> — Five frontier language models are shown the full text of all 16 interventions and the definition and scale of one outcome, and are asked directly to estimate the average treatment effect of every intervention relative to control.</li>
+</ul></div>
+<div class="b" id="L17" data-from="17" data-to="17"><span class="n">17</span><p>Each model answers three times. For each intervention × outcome cell, the three generations are first aggregated within model by their median; the submitted estimate is then the median across the five model-level values.</p></div>
+<div class="b" id="L19" data-from="19" data-to="19"><span class="n">19</span><p>Nothing else is done to the effect estimates. There is no synthetic population, no human survey anchor, no shrinkage, and no calibration. The resulting 208 direct forecasts are submitted as the simplest effect-forecasting baseline against which the team's primary entry can be compared.</p></div>
+<div class="b" id="L21" data-from="21" data-to="21"><span class="n">21</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★</strong> — Tier 3. Direct effect forecast; five-model ensemble with three replications per model; zero-shot with verbatim intervention texts; <strong>no persona simulation and no respondent-level generation</strong>.</li>
+</ul></div>
+<div class="b" id="L23" data-from="23" data-to="23"><span class="n">23</span><ul>
+<li><strong>0.4 Pipeline diagram</strong> —</li>
+</ul></div>
+<div class="b" id="L25" data-from="25" data-to="46"><span class="n">25</span><p><code>text
+  survey/questionnaire.txt
+          |
+          v
+  16 intervention texts, extracted verbatim
+          |
+          v
+  13 outcome prompts × 5 models × 3 replications = 195 elicitation calls
+          |
+          v
+  parse JSON; discard incomplete responses
+          |
+          v
+  median WITHIN each model across available replications
+          |
+          v
+  median ACROSS the five model-level estimates
+          |
+          v
+  predictions/team_X_T3_secondary-1_v1.csv
+  16 interventions × 13 outcomes = 208 rows</code></p></div>
+<div class="b" id="L48" data-from="48" data-to="48"><span class="n">48</span><ul>
+<li><strong>0.5 Coverage ★</strong> — 208 treatment-effect estimates: 16 interventions × 13 outcomes. Full coverage confirmed. No control row is included, as required for Tier 3.</li>
+</ul></div>
+<div class="b" id="L50" data-from="50" data-to="50"><span class="n">50</span><hr /></div>
+<div class="b" id="L52" data-from="52" data-to="52"><span class="n">52</span><h2>A · Scope of model use</h2></div>
+<div class="b" id="L54" data-from="54" data-to="54"><span class="n">54</span><ul>
+<li><strong>A.1 Purpose</strong> — A single model task: directly forecasting the average treatment effect of each intervention on each outcome.</li>
+</ul></div>
+<div class="b" id="L56" data-from="56" data-to="56"><span class="n">56</span><ul>
+<li><strong>A.2 Degree of automation ★</strong> — Fully automated. Every submitted estimate is produced by the deposited aggregation script from parsed model outputs. No prediction is manually edited, curated, sign-corrected, or overridden.</li>
+</ul></div>
+<div class="b" id="L58" data-from="58" data-to="58"><span class="n">58</span><hr /></div>
+<div class="b" id="L60" data-from="60" data-to="60"><span class="n">60</span><h2>B · Model / system details</h2></div>
+<div class="b" id="L62" data-from="62" data-to="62"><span class="n">62</span><ul>
+<li><strong>B.1 Model name(s)</strong> — Five models queried through the Requesty router (<code>https://router.requesty.ai/v1</code>) using the following routed identifiers:</li>
+</ul></div>
+<div class="b" id="L64" data-from="64" data-to="68"><span class="n">64</span><ul>
+<li><code>anthropic/claude-opus-5</code></li>
+<li><code>openai/gpt-5.4</code></li>
+<li><code>google/gemini-3.1-pro-preview</code></li>
+<li><code>xai/grok-4.6</code></li>
+<li><code>deepseek/deepseek-v4-pro-0813</code></li>
+</ul></div>
+<div class="b" id="L70" data-from="70" data-to="70"><span class="n">70</span><p>Requesty is an aggregator. The underlying provider checkpoints cannot be pinned more precisely than these routed identifier strings.</p></div>
+<div class="b" id="L72" data-from="72" data-to="72"><span class="n">72</span><ul>
+<li><strong>B.2 Access &amp; context mode</strong> — HTTPS API using an OpenAI-compatible <code>/chat/completions</code> endpoint. Calls are <strong>stateless and single-turn</strong>: no conversation history, memory, or context is carried between calls. <strong>All calls were made on 2026-08-31 (CEST).</strong></li>
+</ul></div>
+<div class="b" id="L74" data-from="74" data-to="74"><span class="n">74</span><ul>
+<li><strong>B.3 Configuration</strong> — <strong>Temperature 1.0</strong> for every call. Top-p, top-k, frequency/presence penalties, stop sequences, and reasoning effort were left at provider defaults and not explicitly set.</li>
+</ul></div>
+<div class="b" id="L76" data-from="76" data-to="76"><span class="n">76</span><p>Initial completion budget: <code>max_tokens = 6000</code>.</p></div>
+<div class="b" id="L78" data-from="78" data-to="78"><span class="n">78</span><p>Failed calls attributable to the completion limit were retried at <code>max_tokens = 32000</code> as described in G.2.</p></div>
+<div class="b" id="L80" data-from="80" data-to="80"><span class="n">80</span><p>The router exposes no seed parameter. Reproducibility is therefore provided by the deposited response cache rather than by deterministic regeneration from the live APIs.</p></div>
+<div class="b" id="L82" data-from="82" data-to="82"><span class="n">82</span><ul>
+<li><strong>B.4 Customization</strong> — None. No fine-tuning, retrieval-augmented generation, retrieval index, tools, web search, agentic scaffold, or provider-side structured-output mode.</li>
+</ul></div>
+<div class="b" id="L84" data-from="84" data-to="84"><span class="n">84</span><ul>
+<li><strong>B.5 Persistent memory</strong> — None. Responses are cached locally for deterministic reconstruction, but no model output is supplied as context to a later model call.</li>
+</ul></div>
+<div class="b" id="L86" data-from="86" data-to="86"><span class="n">86</span><ul>
+<li><strong>B.6 Inference stack</strong> — Hosted APIs only. Aggregation runs on a laptop CPU; no GPU is used.</li>
+</ul></div>
+<div class="b" id="L88" data-from="88" data-to="88"><span class="n">88</span><ul>
+<li><strong>B.7 Ensemble construction</strong> — Five models × three stochastic generations each.</li>
+</ul></div>
+<div class="b" id="L90" data-from="90" data-to="90"><span class="n">90</span><p>These are <strong>five model families, not 15 independent forecasters</strong>. Aggregation is therefore model-balanced:</p></div>
+<div class="b" id="L92" data-from="92" data-to="93"><span class="n">92</span><ol>
+<li>take the median across available generations within each model;</li>
+<li>take the median across the five resulting model-level values.</li>
+</ol></div>
+<div class="b" id="L95" data-from="95" data-to="95"><span class="n">95</span><p>This gives every model family equal weight. A model producing three nearly identical generations still contributes only one model-level estimate, and a model with one failed replication is not automatically down-weighted relative to the others.</p></div>
+<div class="b" id="L97" data-from="97" data-to="97"><span class="n">97</span><hr /></div>
+<div class="b" id="L99" data-from="99" data-to="99"><span class="n">99</span><h2>C · Prompts</h2></div>
+<div class="b" id="L101" data-from="101" data-to="101"><span class="n">101</span><ul>
+<li><strong>C.1 Exact prompt</strong> — Verbatim in <code>src/effects.py</code> (<code>build_prompt</code>, <code>SYSTEM</code>).</li>
+</ul></div>
+<div class="b" id="L103" data-from="103" data-to="103"><span class="n">103</span><p>The same effect-elicitation responses are used by this entry and the team's primary entry.</p></div>
+<div class="b" id="L105" data-from="105" data-to="105"><span class="n">105</span><p>Each outcome-specific prompt contains:</p></div>
+<div class="b" id="L107" data-from="107" data-to="111"><span class="n">107</span><ul>
+<li>all 16 intervention texts in full;</li>
+<li>an excerpt of a control filler text;</li>
+<li>the outcome definition;</li>
+<li>the outcome scale;</li>
+<li>a request for both an <code>ate</code> estimate and a forced <code>rank</code> for every intervention.</li>
+</ul></div>
+<div class="b" id="L113" data-from="113" data-to="113"><span class="n">113</span><p>This entry consumes the <code>ate</code> field. The primary entry consumes the <code>rank</code> field.</p></div>
+<div class="b" id="L115" data-from="115" data-to="115"><span class="n">115</span><ul>
+<li><strong>C.2 System instruction</strong> — One system prompt casts the model as a research scientist forecasting a preregistered experiment. It asks the model to reason from the intervention content, audience, ceiling and floor effects, and the track record of comparable interventions, and not to invent empirical results. The prompt is deposited verbatim in <code>src/effects.py</code>.</li>
+</ul></div>
+<div class="b" id="L117" data-from="117" data-to="117"><span class="n">117</span><ul>
+<li><strong>C.3 Prompt-design rationale</strong> — The prompt deliberately does <strong>not</strong> tell the models that megastudy treatment effects are generally small.</li>
+</ul></div>
+<div class="b" id="L119" data-from="119" data-to="119"><span class="n">119</span><p>The purpose of this entry is to record the models' direct effect forecasts without downstream magnitude calibration. Supplying an explicit small-effect prior in the intervention prompt would alter the quantity the ablation is intended to measure.</p></div>
+<div class="b" id="L121" data-from="121" data-to="121"><span class="n">121</span><p>Asking for both <code>ate</code> and <code>rank</code> in the same response also means that the primary and this entry draw on the same elicitation rather than on separate model calls.</p></div>
+<div class="b" id="L123" data-from="123" data-to="123"><span class="n">123</span><ul>
+<li><strong>C.4 Stimulus ordering</strong> — The 16 interventions appear in a <strong>fixed order</strong>, defined by <code>config.INTERVENTIONS</code>, identical across models and replications. The order was not randomised. Any primacy or recency effect is therefore shared across elicitation calls rather than averaged out.</li>
+</ul></div>
+<div class="b" id="L125" data-from="125" data-to="125"><span class="n">125</span><hr /></div>
+<div class="b" id="L127" data-from="127" data-to="127"><span class="n">127</span><h2>D · Persona / profile construction</h2></div>
+<div class="b" id="L129" data-from="129" data-to="129"><span class="n">129</span><ul>
+<li><strong>D.1–D.3</strong> — N/A. No profiles, personas, synthetic respondents, demographic sampling, or population model are used. Tier 3 submits treatment-effect forecasts directly.</li>
+</ul></div>
+<div class="b" id="L131" data-from="131" data-to="131"><span class="n">131</span><hr /></div>
+<div class="b" id="L133" data-from="133" data-to="133"><span class="n">133</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L135" data-from="135" data-to="135"><span class="n">135</span><ul>
+<li><strong>E.1 Stimulus presentation</strong> — All 16 intervention texts are passed <strong>verbatim</strong>, extracted programmatically from <code>survey/questionnaire.txt</code>. No intervention is paraphrased, truncated, or summarised. All 16 appear in the same context so that the model can compare them directly.</li>
+</ul></div>
+<div class="b" id="L137" data-from="137" data-to="137"><span class="n">137</span><ul>
+<li><strong>E.2 Survey walk-through</strong> — N/A. No simulated respondent completes the survey. Outcome definitions and scales are taken from <code>codebook.csv</code> and stated directly in the forecasting prompt.</li>
+</ul></div>
+<div class="b" id="L139" data-from="139" data-to="139"><span class="n">139</span><ul>
+<li><strong>E.3 Response elicitation</strong> — Responses are requested as structured JSON and parsed using the same bracket-matching extractor and intervention-name normalisation used by the primary pipeline. Token log-probabilities are not used.</li>
+</ul></div>
+<div class="b" id="L141" data-from="141" data-to="141"><span class="n">141</span><hr /></div>
+<div class="b" id="L143" data-from="143" data-to="143"><span class="n">143</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L145" data-from="145" data-to="145"><span class="n">145</span><ul>
+<li><strong>F.1 Runs &amp; seeds</strong> — Three completions per <code>(model, outcome)</code> at temperature 1.0.</li>
+</ul></div>
+<div class="b" id="L147" data-from="147" data-to="147"><span class="n">147</span><p>The router exposes no seed, so the live model calls cannot be reproduced deterministically. Every raw response is therefore deposited, and the submitted file rebuilds exactly from that cache without new API calls.</p></div>
+<div class="b" id="L149" data-from="149" data-to="149"><span class="n">149</span><ul>
+<li><strong>F.2 Aggregation rule</strong> — Model-balanced median of medians, as specified in B.7.</li>
+</ul></div>
+<div class="b" id="L151" data-from="151" data-to="151"><span class="n">151</span><hr /></div>
+<div class="b" id="L153" data-from="153" data-to="153"><span class="n">153</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L155" data-from="155" data-to="155"><span class="n">155</span><ul>
+<li><strong>G.1 Human validation</strong> — None. No individual model forecast was manually accepted, rejected, edited, or adjusted on substantive grounds.</li>
+</ul></div>
+<div class="b" id="L157" data-from="157" data-to="157"><span class="n">157</span><ul>
+<li><strong>G.2 Post-processing, drop rules, and realised yields</strong> — A response is discarded as a complete elicitation unit if JSON extraction fails or if any of the 16 interventions is missing.</li>
+</ul></div>
+<div class="b" id="L159" data-from="159" data-to="159"><span class="n">159</span><p>There are 195 intended responses:</p></div>
+<div class="b" id="L161" data-from="161" data-to="163"><span class="n">161</span><p><code>text
+  13 outcomes × 5 models × 3 replications = 195</code></p></div>
+<div class="b" id="L165" data-from="165" data-to="165"><span class="n">165</span><p>The initial <code>max_tokens = 6000</code> pass produced <strong>137 valid responses</strong>. DeepSeek V4 Pro and, to a lesser extent, Gemini 3.1 Pro frequently exhausted the completion budget before returning usable content.</p></div>
+<div class="b" id="L167" data-from="167" data-to="167"><span class="n">167</span><p>Only failed calls were re-issued, using <code>src/retry_effects.py</code> with <code>max_tokens = 32000</code>. Successfully parsed first-pass responses were retained unchanged.</p></div>
+<div class="b" id="L169" data-from="169" data-to="169"><span class="n">169</span><p><strong>Final yield: 194 / 195 responses.</strong></p></div>
+<div class="b" id="L171" data-from="171" data-to="177"><span class="n">171</span><table>
+<thead>
+<tr>
+<th>model</th>
+<th style="text-align: right;">valid responses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>anthropic/claude-opus-5</code></td>
+<td style="text-align: right;">39 / 39</td>
+</tr>
+<tr>
+<td><code>openai/gpt-5.4</code></td>
+<td style="text-align: right;">39 / 39</td>
+</tr>
+<tr>
+<td><code>google/gemini-3.1-pro-preview</code></td>
+<td style="text-align: right;"><strong>38 / 39</strong></td>
+</tr>
+<tr>
+<td><code>xai/grok-4.6</code></td>
+<td style="text-align: right;">39 / 39</td>
+</tr>
+<tr>
+<td><code>deepseek/deepseek-v4-pro-0813</code></td>
+<td style="text-align: right;">39 / 39</td>
+</tr>
+</tbody>
+</table></div>
+<div class="b" id="L179" data-from="179" data-to="179"><span class="n">179</span><p>The remaining missing response is one Gemini replication for one outcome. For that outcome, Gemini's model-level forecast is the median of its two available generations. Every one of the 208 submitted cells therefore still contains a forecast from all five model families.</p></div>
+<div class="b" id="L181" data-from="181" data-to="181"><span class="n">181</span><p>Per-cell generation and model counts are deposited in <code>out/tier3_unscaled_raters.csv</code>.</p></div>
+<div class="b" id="L183" data-from="183" data-to="183"><span class="n">183</span><p><strong>No clipping, winsorising, sign correction, rescaling, or range correction is applied to the submitted ATE forecasts.</strong> They are submitted at the values produced by the model-balanced ensemble.</p></div>
+<div class="b" id="L185" data-from="185" data-to="185"><span class="n">185</span><ul>
+<li><strong>G.3 Calibration corrections</strong> — <strong>None.</strong></li>
+</ul></div>
+<div class="b" id="L187" data-from="187" data-to="187"><span class="n">187</span><p>This is the defining feature of the entry. The submitted effect for each cell is simply:</p></div>
+<div class="b" id="L189" data-from="189" data-to="195"><span class="n">189</span><p><code>text
+  ATE_j = median across models [
+              median across that model's available generations [
+                  raw model ATE_j
+              ]
+          ]</code></p></div>
+<div class="b" id="L197" data-from="197" data-to="197"><span class="n">197</span><p>The mean absolute submitted ATE is approximately <strong>1.35 points</strong>.</p></div>
+<div class="b" id="L199" data-from="199" data-to="199"><span class="n">199</span><p>For comparison:</p></div>
+<div class="b" id="L201" data-from="201" data-to="203"><span class="n">201</span><ul>
+<li>this entry retains the models' raw ATE forecasts: mean |ATE| ≈ <strong>1.35</strong>;</li>
+<li>the primary reconstructs an effect surface from the models' forced rankings and a separately elicited magnitude prior: mean |ATE| ≈ <strong>0.91</strong>;</li>
+<li><code>secondary-2</code> applies a further global 0.55 multiplier to that reconstructed Tier-1 surface: mean |ATE| ≈ <strong>0.50</strong>.</li>
+</ul></div>
+<div class="b" id="L205" data-from="205" data-to="205"><span class="n">205</span><p>These are different constructions, not three scalar multiples of the same effect surface. In particular, the raw ATE forecasts in this entry need not imply exactly the same intervention ordering as the forced rankings used by the Tier-1 entries.</p></div>
+<div class="b" id="L207" data-from="207" data-to="207"><span class="n">207</span><hr /></div>
+<div class="b" id="L209" data-from="209" data-to="209"><span class="n">209</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L211" data-from="211" data-to="211"><span class="n">211</span><ul>
+<li><strong>H.1 Fine-tuning data</strong> — N/A. No fine-tuning.</li>
+</ul></div>
+<div class="b" id="L213" data-from="213" data-to="213"><span class="n">213</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora</strong> — No retrieval. The only materials supplied in context are the benchmark's intervention texts, control excerpt, outcome definitions, and response scales.</li>
+</ul></div>
+<div class="b" id="L215" data-from="215" data-to="215"><span class="n">215</span><hr /></div>
+<div class="b" id="L217" data-from="217" data-to="217"><span class="n">217</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L219" data-from="219" data-to="219"><span class="n">219</span><ul>
+<li><strong>I.1 Competing interests ★</strong> — None. No funding was received specifically for this entry. Model access was purchased at commercial rates using Requesty credits. No model vendor supplied free access, in-kind compute, or other support.</li>
+</ul></div>
+<div class="b" id="L221" data-from="221" data-to="221"><span class="n">221</span><ul>
+<li><strong>I.2 External human data †</strong> — <strong>None.</strong> This entry does not use CCAM, GSS, ACS margins, or any other external human dataset. Its predictions are derived solely from the model forecasts elicited from the benchmark materials.</li>
+</ul></div>
+<div class="b" id="L223" data-from="223" data-to="223"><span class="n">223</span><ul>
+<li><strong>I.3 Blinding attestation ★</strong> — <strong>I attest that no member of this team accessed, solicited, was shown, or otherwise obtained human outcome data from this study — including pilot data, preliminary results, or partial results presented at a talk — before the prediction lock. No such data were used, directly or indirectly, in this entry.</strong></li>
+</ul></div>
+<div class="b" id="L225" data-from="225" data-to="225"><span class="n">225</span><p>Signed: [team member], 2026-08-31. The team's signed exposure declaration accompanies the deposit email.</p></div>
+<div class="b" id="L227" data-from="227" data-to="227"><span class="n">227</span><ul>
+<li><strong>I.4 Potential model exposure to benchmark materials †</strong> — The benchmark call, preregistration, intervention texts, and submission materials were public before these API calls were made. We therefore cannot exclude the possibility that one or more models had previously encountered some of these public materials.</li>
+</ul></div>
+<div class="b" id="L229" data-from="229" data-to="229"><span class="n">229</span><p>No target-study human outcomes were supplied to the models or accessed by the team. To the team's knowledge, those outcomes had not been publicly released before the prediction lock. No team member attended any of the three disclosed presentations of the study.</p></div>
+<div class="b" id="L231" data-from="231" data-to="231"><span class="n">231</span><hr /></div>
+<div class="b" id="L233" data-from="233" data-to="233"><span class="n">233</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L235" data-from="235" data-to="235"><span class="n">235</span><ul>
+<li><strong>J.1 Design-space search †</strong> — No candidate model set, prompt set, or forecast was selected by comparing predictions with target-study outcomes, because those outcomes were unavailable.</li>
+</ul></div>
+<div class="b" id="L237" data-from="237" data-to="237"><span class="n">237</span><p>The five-model set and three-replication design are shared with the primary entry.</p></div>
+<div class="b" id="L239" data-from="239" data-to="239"><span class="n">239</span><p>One aggregation specification was corrected during development: an initial implementation pooled all 15 model × replication estimates into a single median. This was replaced with the final <strong>model-balanced median of medians</strong>, because repeated generations of one model are not independent forecasters and should not give that model additional weight.</p></div>
+<div class="b" id="L241" data-from="241" data-to="241"><span class="n">241</span><p>This correction was methodological rather than score-based; no benchmark outcome data were available for comparing the alternatives.</p></div>
+<div class="b" id="L243" data-from="243" data-to="243"><span class="n">243</span><hr /></div>
+<div class="b" id="L245" data-from="245" data-to="245"><span class="n">245</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L247" data-from="247" data-to="247"><span class="n">247</span><ul>
+<li><strong>K.1 Code &amp; materials</strong> —</li>
+</ul></div>
+<div class="b" id="L249" data-from="249" data-to="255"><span class="n">249</span><ul>
+<li><code>src/effects.py</code> — effect elicitation</li>
+<li><code>src/retry_effects.py</code> — failed-call recovery</li>
+<li><code>src/tier3_unscaled.py</code> — model-balanced aggregation</li>
+<li><code>src/llm.py</code> — API client and parsing</li>
+<li><code>src/config.py</code> — schema and intervention configuration</li>
+<li><code>src/constants.py</code> — constants and realised yields</li>
+<li><code>src/validate.py</code> — prediction-file validation</li>
+</ul></div>
+<div class="b" id="L257" data-from="257" data-to="257"><span class="n">257</span><p>The API key is read from a gitignored <code>.env</code> and is not deposited.</p></div>
+<div class="b" id="L259" data-from="259" data-to="259"><span class="n">259</span><ul>
+<li><strong>K.2 Raw output logs †</strong> — Every model response is deposited verbatim in <code>llm_cache/</code>. The shared cache across the team's three entries contains <strong>331 JSON files</strong>, including full response text and provider-reported token use.</li>
+</ul></div>
+<div class="b" id="L261" data-from="261" data-to="261"><span class="n">261</span><p>Additional deposited outputs include:</p></div>
+<div class="b" id="L263" data-from="263" data-to="266"><span class="n">263</span><ul>
+<li><code>out/llm_calls.jsonl</code></li>
+<li><code>out/effects_raw.csv</code></li>
+<li><code>out/tier3_unscaled_raters.csv</code></li>
+<li><code>out/constants.json</code></li>
+</ul></div>
+<div class="b" id="L268" data-from="268" data-to="268"><span class="n">268</span><ul>
+<li><strong>K.3 Computational resources</strong> — Model calls are shared with the team's other submissions.</li>
+</ul></div>
+<div class="b" id="L270" data-from="270" data-to="270"><span class="n">270</span><p>Overall shared elicitation resources:</p></div>
+<div class="b" id="L272" data-from="272" data-to="276"><span class="n">272</span><ul>
+<li><strong>331 API calls</strong></li>
+<li><strong>2.86M prompt tokens</strong></li>
+<li><strong>1.64M completion tokens</strong></li>
+<li><strong>USD 20.10</strong></li>
+<li>approximately <strong>38 minutes</strong> wall-clock API time</li>
+</ul></div>
+<div class="b" id="L278" data-from="278" data-to="278"><span class="n">278</span><p>The effect elicitation itself consists of 195 initial calls plus 58 recovery calls. Tier-3 aggregation runs in under one second on a laptop CPU.</p></div>
+<div class="b" id="L280" data-from="280" data-to="280"><span class="n">280</span><hr /></div>
+<div class="b" id="L282" data-from="282" data-to="282"><span class="n">282</span><h2>L · Disclosure class</h2></div>
+<div class="b" id="L284" data-from="284" data-to="284"><span class="n">284</span><p><strong>Class A · Open.</strong> All methodological information, raw model responses, and derived forecasts are public. Nothing is escrowed or withheld.</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

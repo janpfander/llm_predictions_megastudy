@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 25b</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 25b</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22247524" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1></div>
+<div class="b" id="L3" data-from="3" data-to="10"><span class="n">3</span><p>Fill in every item before the prediction lock; this file ships inside your repo's Zenodo release
+(see the README's <em>Deposit</em> step). This form covers <strong>one entry</strong> (one repo / one Zenodo release,
+<code>primary</code> or <code>secondary-k</code> — see the README's <em>What counts as a submission</em>); if you submit several
+entries, fill one form per entry. Items marked <strong>★</strong>
+must be disclosed <strong>fully publicly</strong> (never escrowed or withheld). Items marked <strong>†</strong> must be at
+minimum escrowed — they may be sealed from the public, but never withheld from the core team. Items
+not applicable to your approach: write <code>N/A</code>. When several models serve different pipeline stages, complete the model
+sections (B) once per model. See the call's <em>Disclosure policy</em> for escrow rules.</p></div>
+<div class="b" id="L12" data-from="12" data-to="12"><span class="n">12</span><hr /></div>
+<div class="b" id="L14" data-from="14" data-to="14"><span class="n">14</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L15" data-from="15" data-to="16"><span class="n">15</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L17" data-from="17" data-to="19"><span class="n">17</span><ul>
+<li><strong>0.2 Plain-language summary ★</strong> — A recalibrated version of our Tier-1 entry: the same
+  simulations' treatment effects, multiplied by a fixed calibration factor measured on external
+  data, correcting the model's slight tendency to overstate effect sizes.</li>
+</ul></div>
+<div class="b" id="L20" data-from="20" data-to="21"><span class="n">20</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★</strong> — Tier 3. Recalibrated effects derived from our
+  Tier-1 whole-session simulation (structured variation).</li>
+</ul></div>
+<div class="b" id="L22" data-from="22" data-to="23"><span class="n">22</span><ul>
+<li><strong>0.4 Pipeline diagram</strong> — Tier-1 dataset → per-(intervention × outcome) ATE vs control on
+  native scales → multiply each ATE by 0.873 → <code>predictions/team_X_T3_secondary-1_v1.csv</code>.</li>
+</ul></div>
+<div class="b" id="L24" data-from="24" data-to="24"><span class="n">24</span><ul>
+<li><strong>0.5 Coverage ★</strong> — 208 ATEs (16 interventions × 13 outcomes). Full coverage.</li>
+</ul></div>
+<div class="b" id="L26" data-from="26" data-to="26"><span class="n">26</span><h2>A · Scope of LLM use</h2></div>
+<div class="b" id="L27" data-from="27" data-to="28"><span class="n">27</span><ul>
+<li><strong>A.1 Purpose</strong> — the underlying simulations only (see the Tier-1 entry); no LLM in the
+  recalibration step.</li>
+</ul></div>
+<div class="b" id="L29" data-from="29" data-to="29"><span class="n">29</span><ul>
+<li><strong>A.2 Degree of automation ★</strong> — fully automated, no human in the loop.</li>
+</ul></div>
+<div class="b" id="L31" data-from="31" data-to="32"><span class="n">31</span><h2>B · Model / system details</h2>
+<p>Same single fine-tuned model as our Tier-1 entry; see that entry's section B.</p></div>
+<div class="b" id="L34" data-from="34" data-to="35"><span class="n">34</span><h2>C · Prompts</h2>
+<p>Same as the Tier-1 entry; see that entry's section C.</p></div>
+<div class="b" id="L37" data-from="37" data-to="38"><span class="n">37</span><h2>D · Persona / profile construction (Tiers 1–2)</h2>
+<p>N/A for Tier 3 (see the Tier-1 entry for the underlying simulation's personas).</p></div>
+<div class="b" id="L40" data-from="40" data-to="41"><span class="n">40</span><h2>E · Stimulus and survey administration</h2>
+<p>Same as the Tier-1 entry; see that entry's section E.</p></div>
+<div class="b" id="L43" data-from="43" data-to="43"><span class="n">43</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L44" data-from="44" data-to="44"><span class="n">44</span><ul>
+<li><strong>F.1 Runs &amp; seeds</strong> — deterministic given the Tier-1 dataset.</li>
+</ul></div>
+<div class="b" id="L45" data-from="45" data-to="46"><span class="n">45</span><ul>
+<li><strong>F.2 Aggregation rule</strong> — per-condition means vs control on each outcome's native scale,
+  then a fixed ×0.873 rescaling.</li>
+</ul></div>
+<div class="b" id="L48" data-from="48" data-to="48"><span class="n">48</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L49" data-from="49" data-to="49"><span class="n">49</span><ul>
+<li><strong>G.1 Human validation</strong> — none.</li>
+</ul></div>
+<div class="b" id="L50" data-from="50" data-to="50"><span class="n">50</span><ul>
+<li><strong>G.2 Post-processing</strong> — none beyond F.2.</li>
+</ul></div>
+<div class="b" id="L51" data-from="51" data-to="55"><span class="n">51</span><ul>
+<li><strong>G.3 Calibration corrections</strong> — every ATE is multiplied by 0.873, the meta-regression
+  slope (observed on predicted) of this model and persona protocol measured on the 70-study
+  TESS/Coppock experiment archive of Ashokkumar et al. (Nature 2026). Fit entirely
+  on external data before this benchmark's materials were used; no parameter was fit on any
+  data from this study.</li>
+</ul></div>
+<div class="b" id="L57" data-from="57" data-to="57"><span class="n">57</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L58" data-from="58" data-to="60"><span class="n">58</span><ul>
+<li><strong>H.1 Fine-tuning data †</strong> — same corpus as the Tier-1 entry: complete response records
+  from 126 Qualtrics survey studies run by a university social-science lab. Escrowed; public
+  SHA-256 d02dcf2d4051e39865f0092832bdcc9e4e0628f5fed7f41289a4b603b0dc529f.</li>
+</ul></div>
+<div class="b" id="L61" data-from="61" data-to="61"><span class="n">61</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora</strong> — none.</li>
+</ul></div>
+<div class="b" id="L63" data-from="63" data-to="63"><span class="n">63</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L64" data-from="64" data-to="64"><span class="n">64</span><ul>
+<li><strong>I.1 Competing interests ★</strong> — none.</li>
+</ul></div>
+<div class="b" id="L65" data-from="65" data-to="67"><span class="n">65</span><ul>
+<li><strong>I.2 External human data †</strong> — the fine-tuning corpus (H.1), the TESS demographic profile
+  pool, and the 70-study TESS/Coppock experiment archive used to fit the calibration slope
+  (G.3). None includes this study's data.</li>
+</ul></div>
+<div class="b" id="L68" data-from="68" data-to="70"><span class="n">68</span><ul>
+<li><strong>I.3 Blinding attestation ★</strong> — no team member accessed, solicited, or was shown any human
+  outcome data from this study, including pilots, before the prediction lock. The signed
+  exposure declaration accompanies the deposit email.</li>
+</ul></div>
+<div class="b" id="L71" data-from="71" data-to="72"><span class="n">71</span><ul>
+<li><strong>I.4 Contamination note †</strong> — the base model's training cutoff (2025) predates this
+  project's materials; the fine-tuning corpus ends in 2024. No known exposure.</li>
+</ul></div>
+<div class="b" id="L74" data-from="74" data-to="74"><span class="n">74</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L75" data-from="75" data-to="76"><span class="n">75</span><ul>
+<li><strong>J.1 Design-space search †</strong> — none. The calibration factor was measured once on external
+  data before this benchmark and applied unchanged.</li>
+</ul></div>
+<div class="b" id="L78" data-from="78" data-to="78"><span class="n">78</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L79" data-from="79" data-to="80"><span class="n">79</span><ul>
+<li><strong>K.1 Code &amp; materials</strong> — this repo; the generating pipeline is in the Tier-1 repo
+  (https://github.com/insperatum/silicon-sample-team22, recorded in metadata.json).</li>
+</ul></div>
+<div class="b" id="L81" data-from="81" data-to="82"><span class="n">81</span><ul>
+<li><strong>K.2 Raw output logs †</strong> — the intermediate generations are exactly the Tier-1 entry's
+  simulations; their complete raw logs are deposited publicly with that entry.</li>
+</ul></div>
+<div class="b" id="L83" data-from="83" data-to="83"><span class="n">83</span><ul>
+<li><strong>K.3 Computational resources</strong> — no additional model calls beyond the Tier-1 entry.</li>
+</ul></div>
+<div class="b" id="L85" data-from="85" data-to="87"><span class="n">85</span><h2>L · Disclosure class</h2>
+<p><strong>B · Escrowed</strong> — all items public except the fine-tuning corpus (H.1), escrowed with its
+public SHA-256 above; escrow_doi to be minted with the organizers' preferred channel.</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

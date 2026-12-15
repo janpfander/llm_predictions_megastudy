@@ -1,0 +1,540 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 10c</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 10c</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22203762" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1></div>
+<div class="b" id="L3" data-from="3" data-to="3"><span class="n">3</span><hr /></div>
+<div class="b" id="L5" data-from="5" data-to="5"><span class="n">5</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L6" data-from="6" data-to="9"><span class="n">6</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L10" data-from="10" data-to="20"><span class="n">10</span><ul>
+<li><strong>0.2 Plain-language summary ★:</strong>
+We build 18,000 synthetic survey respondents from a real climate-attitudes survey, describe each
+one in an interview-style persona prompt, randomly assign them to the study's 17 conditions, show each the stimulus
+text their condition calls for, and have a large language model answer the full study
+questionnaire as that person. The model is never asked to state a number: for every 0–100 slider
+item it is shown nine ordered bands of the scale and returns how likely the person is to land in
+each, and the submitted value is drawn from that distribution. The result is one simulated
+questionnaire per respondent, in the same shape the human study will produce. This entry uses a
+single model, <code>google/gemma-4-26B-A4B-it</code>, one of thirteen candidate runs ranked by a latent variable model
+that estimates how much of each run's variance is signal rather than method artefact — a
+comparison that needs no human outcome data, which is what makes it usable before the lock.</li>
+</ul></div>
+<div class="b" id="L21" data-from="21" data-to="25"><span class="n">21</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★:</strong>
+<strong>Tier 1</strong> (individual-level responses). Per-respondent simulation; single model; zero-shot. No
+agents, no tool use, no retrieval, no literature conditioning, no fine-tuning. This is one of three
+entries from this team; the sibling entries are an MTME ensemble over all thirteen runs
+(<code>primary</code>) and <code>Qwen/Qwen3.5-122B-A10B</code> (<code>secondary-1</code>).</li>
+</ul></div>
+<div class="b" id="L26" data-from="26" data-to="42"><span class="n">26</span><ul>
+<li><strong>0.4 Pipeline diagram:</strong></li>
+</ul>
+<pre><code>CCAM microdata (Yale/GMU, 2023-24 waves, 4,088 donors)
+  -&gt; [01] recode to the study's level strings; rake to age x gender and race x gender margins;
+          k-NN impute the split-ballot items; resample with replacement    -&gt; 18,000 personas
+  -&gt; [02] verbalize each persona as a first-person interview transcript    (~3,300 chars)
+  -&gt; [03] build the instrument from survey/questionnaire.txt in QSTN's column format
+          (44 outcome items in 13 blocks) and the 17 condition stimulus texts
+  -&gt; [04] seeded assignment of personas to arms (2,000 control + 16 x 1,000)
+  -&gt; [05] per persona: 13 block-wise calls to google/gemma-4-26B-A4B-it via vLLM.
+          system = persona + framed stimulus + stay-in-character instruction
+          user   = one block of questions + answer scales + JSON output contract
+          answer = a probability over nine ordered bands, per slider item
+  -&gt; [06] inverse-transform draw, seeded per (seed, profile_id, item_id)   -&gt; one value per cell
+  -&gt; [07] assemble shards, verify arm assignment, build codebook composites, validate
+  -&gt; predictions/team_X_T1_secondary-2_v1.csv
+</code></pre></div>
+<div class="b" id="L43" data-from="43" data-to="48"><span class="n">43</span><ul>
+<li><strong>0.5 Coverage ★:</strong>
+<strong>Full coverage confirmed.</strong> 18,000 synthetic respondents = 2,000 in control + 1,000 in each of the
+16 interventions (all 17 conditions present, every arm at or above the preregistered precision
+floor of 500/intervention and 1,000 control). Every respondent has a value on all 13 scored
+outcomes plus the 12 trust sub-items: 18,000 × 44 = 792,000 answered cells, with 0 missing.
+Conditions are labelled exactly as <code>scripts/lib/submission_spec.R</code> defines them.</li>
+</ul></div>
+<div class="b" id="L50" data-from="50" data-to="50"><span class="n">50</span><h2>A · Scope of LLM use</h2></div>
+<div class="b" id="L51" data-from="51" data-to="55"><span class="n">51</span><ul>
+<li><strong>A.1 Purpose:</strong>
+Exactly one stage: answering the survey in character (step 05 of 0.4). Persona construction,
+verbalization, instrument construction, condition assignment, the answer draw, assembly and
+validation are all deterministic code with no model in the loop. No LLM was used to write personas,
+paraphrase stimuli, summarize, judge, or post-process anything.</li>
+</ul></div>
+<div class="b" id="L56" data-from="56" data-to="60"><span class="n">56</span><ul>
+<li><strong>A.2 Degree of automation ★:</strong>
+<strong>Fully automated, no human in the loop at prediction time.</strong> One job produced all 18,000
+respondents end to end. No response was read, selected, edited or regenerated by hand; no
+exceptions. Ten respondents per run were captured verbatim for auditing <em>after</em> generation, which
+changes nothing about the output.</li>
+</ul></div>
+<div class="b" id="L62" data-from="62" data-to="62"><span class="n">62</span><h2>B · Model / system details (once per model)</h2></div>
+<div class="b" id="L63" data-from="63" data-to="70"><span class="n">63</span><ul>
+<li><strong>B.1 Model name(s):</strong>
+<code>google/gemma-4-26B-A4B-it</code> — Google DeepMind, <strong>25.2 B total parameters with 3.8 B active</strong>
+(mixture of experts: 8 of 128 routed experts plus 1 shared, 30 layers), bf16 weights (48.1 GiB on
+disk), Apache 2.0, technical report arXiv:2607.02770. Downloaded from Hugging Face:
+&lt;https://huggingface.co/google/gemma-4-26B-A4B-it&gt;. Revision <code>main</code> as resolved on 2026-08-24,
+which is commit <code>4d7ae4984b7db7de8f8457170b3f1a419ee76d52</code>. The checkpoint is <strong>multimodal</strong>
+(<code>Gemma4ForConditionalGeneration</code>, with a ~550 M vision encoder); we use it <strong>text-only</strong> — no
+image or audio was placed in its context at any point.</li>
+</ul></div>
+<div class="b" id="L71" data-from="71" data-to="76"><span class="n">71</span><ul>
+<li><strong>B.2 Access &amp; context mode:</strong>
+<strong>Local</strong>, self-hosted: vLLM's offline engine (<code>LLM.chat()</code>) on our own GPUs. No API, no web
+interface, no third-party service — no prompt or response left the University of Mannheim cluster.
+<strong>Stateless</strong>: each of the 13 calls per respondent is an independent chat completion whose entire
+context is the system prompt (persona + stimulus + instruction) and one block of questions. There is
+no conversation history and no carry-over between blocks.</li>
+</ul></div>
+<div class="b" id="L77" data-from="77" data-to="90"><span class="n">77</span><ul>
+<li><strong>B.3 Configuration:</strong>
+The checkpoint's <strong>own</strong> recommended sampling profile, read from the <code>generation_config.json</code> it
+ships rather than imposed by us: <strong>temperature 1.0, top_p 0.95, top_k 64</strong> — which is also the
+profile the published model card recommends. No frequency or presence penalties, no stop sequences
+(the reply is terminated by the JSON grammar). <code>max_tokens</code> 8192, <code>max_model_len</code> 8192,
+<code>max_num_seqs</code> left at vLLM's default (this checkpoint needed no cap), <strong>tensor parallel size 1</strong>.
+<strong>Seed 42</strong> throughout — it fixes persona sampling, condition assignment, the control-filler draw,
+vLLM's sampling seed and the inverse-transform draw. Reasoning/thinking <strong>off</strong>: gemma-4 gates its
+thinking channel on a <code>&lt;|think|&gt;</code> token that the chat template inserts only when
+<code>enable_thinking</code> is true, and the runner passes <code>enable_thinking=False</code> through
+<code>LLM.chat(chat_template_kwargs=…)</code>, so the token is never inserted and no reasoning parser is
+needed.
+<strong>One completion per respondent × call</strong>; no best-of, no resampling, no self-consistency. The
+effective values are recorded in the Zenodo record of the raw output data under <code>run_config.json</code> → <code>sampling</code>.</li>
+</ul></div>
+<div class="b" id="L91" data-from="91" data-to="100"><span class="n">91</span><ul>
+<li><strong>B.4 Customization:</strong>
+<strong>None of the above.</strong> No fine-tuning, no retrieval or RAG, no tool use, no web search, no agentic
+scaffold, no automated prompt optimization or search over prompts. The only "scaffolding" is
+<a href="https://aclanthology.org/2026.eacl-demo.37/">QSTN</a> 0.5.2, an open-source questionnaire-inference
+library (Kreutner, Rupprecht, Ahnert, Salem &amp; Strohmaier, EACL 2026 System Demonstrations, 537–549)
+that renders the instrument, applies the output grammar and parses replies. Its role is mechanical;
+it makes no modelling decisions. Our two additions on top of it are <code>qstn_questionnaire.py</code> (the
+persona/condition templates and battery rendering) and <code>elicitation.py</code> (the nine-band contract and
+the draw). Answers are constrained by an xgrammar JSON schema, which is a decoding constraint, not
+a customization of the model.</li>
+</ul></div>
+<div class="b" id="L101" data-from="101" data-to="104"><span class="n">101</span><ul>
+<li><strong>B.5 Persistent memory:</strong>
+<strong>No persistent memory.</strong> Every call is stateless and self-contained; nothing carries over between
+the 13 calls for one respondent, between respondents, or between conditions. vLLM's prefix cache is
+a compute optimization over identical prompt prefixes and does not alter the sampled distribution.</li>
+</ul></div>
+<div class="b" id="L105" data-from="105" data-to="113"><span class="n">105</span><ul>
+<li><strong>B.6 Inference stack:</strong>
+vLLM <code>0.26.1rc1.dev1133+gf94666b60.cu129</code> (a <strong>dated nightly</strong>, pinned by exact version in
+<code>pyproject.toml</code> / <code>uv.lock</code>; no PyPI release can load the gemma-4 family this entry uses, and the
+nightly's version string sorts below <code>0.27.1</code>, so it has to be pinned rather than requested with
+<code>--pre</code>). torch <code>2.13.0+cu129</code>, transformers <code>5.15.1</code>, xgrammar <code>0.2.3</code> (the answer grammar),
+qstn <code>0.5.2</code>, Python 3.12. <strong>No quantization</strong> — bf16 weights throughout. Hardware: one node with
+<strong>1 × NVIDIA RTX PRO 6000 Blackwell Max-Q (96 GB)</strong>, tensor parallel size 1, University of
+Mannheim cluster, SLURM.
+Recorded per run in <code>run_config.json</code>; do not read these versions off a later venv.</li>
+</ul></div>
+<div class="b" id="L114" data-from="114" data-to="116"><span class="n">114</span><ul>
+<li><strong>B.7 Ensembles:</strong>
+N/A — this entry is a single model. (The team's <code>primary</code> entry is the MTME ensemble over all
+thirteen runs and documents its aggregation rule in its own registration form.)</li>
+</ul></div>
+<div class="b" id="L118" data-from="118" data-to="118"><span class="n">118</span><h2>C · Prompts</h2></div>
+<div class="b" id="L119" data-from="119" data-to="122"><span class="n">119</span><ul>
+<li><strong>C.1 Exact prompts:</strong>
+Every prompt is generated deterministically from three templates plus the deposited instrument, and
+each run records all three verbatim in its own <code>run_config.json</code>. The templates are constants at the
+top of <code>team_code/qstn_questionnaire.py</code>:</li>
+</ul></div>
+<div class="b" id="L124" data-from="124" data-to="145"><span class="n">124</span><p><em>System prompt</em> (<code>persona_system_prompt</code>):</p>
+<pre><code>{persona}
+
+{condition}
+
+You are taking part in an online survey. Answer every question the way the person described
+above would answer it — not the way an average person would, and not the way you think is
+correct. Stay in character.
+</code></pre>
+<p><em>Condition framing</em> (<code>condition_framing</code>), wrapped around the arm's stimulus text before it is
+substituted into <code>{condition}</code>:</p>
+<pre><code>Before answering, you read the following:
+
+{text}
+</code></pre>
+<p><em>User prompt</em>: the block's questions, then the rendered answer scales, then the output-format
+contract QSTN generates from the response-generation method. A full worked example — real persona,
+real block, real reply — is printed by <code>team_code/04_prompt_inspection.ipynb</code>, and ten complete
+transcripts per run are captured under <code>_audit/</code> (retained locally; excluded from the public raw
+archive because the system prompt contains the persona verbatim — see K.2).</p></div>
+<div class="b" id="L147" data-from="147" data-to="154"><span class="n">147</span><p><strong>Pre-specified, not tuned against outputs.</strong> The wording was fixed before the production runs and
+changed only in response to <em>mechanical</em> failures found in 2-persona smoke tests — unparseable
+replies, a grammar that would not compile, questions running into the previous item's answer scale.
+It was never adjusted to move a result, and could not have been: no outcome data existed to move it
+toward. The one substantive change in the project's history — replacing "state a number" with the
+nine-band contract — was motivated by numeral heaping visible in the model's own replies (values
+piling on 0/50/70/80/100), documented in G.2 and section E.3, and is a property of the elicitation,
+not a fit to any target.</p></div>
+<div class="b" id="L155" data-from="155" data-to="158"><span class="n">155</span><ul>
+<li><strong>C.2 System-wide instructions:</strong>
+The system prompt in C.1 is the whole of it: persona, framed stimulus, and the stay-in-character
+instruction. There is no additional preamble, developer message, jailbreak, persona-strengthening
+text, or global instruction anywhere in the pipeline.</li>
+</ul></div>
+<div class="b" id="L159" data-from="159" data-to="170"><span class="n">159</span><ul>
+<li><strong>C.3 Prompt-design rationale:</strong>
+Three choices, each with a reason:
+(1) <strong>The persona is a transcript, not a description.</strong> CCAM's own question wording and its own
+response option are reproduced as a Q&amp;A pair, so the persona is the respondent's answers rather than
+our paraphrase of them, and no summarizing judgment enters.
+(2) <strong>Blockwise administration.</strong> One call per Qualtrics block (13 per respondent) mirrors how a
+human sees a matrix page, keeps context small, and makes a lost reply cost one re-ask rather than a
+whole interview. All-at-once is cheaper but loses a respondent to one truncation; per-item is
+cleaner but multiplies the input cost 3.4×.
+(3) <strong>The stimulus is framed as something read, not as more persona.</strong> "Before answering, you read
+the following:" keeps the intervention text from being absorbed into the respondent's identity,
+which is what the human study does to its participants.</li>
+</ul></div>
+<div class="b" id="L172" data-from="172" data-to="172"><span class="n">172</span><h2>D · Persona / profile construction (Tiers 1–2)</h2></div>
+<div class="b" id="L173" data-from="173" data-to="185"><span class="n">173</span><ul>
+<li><strong>D.1 Profile source:</strong>
+<strong>A public survey: Climate Change in the American Mind (CCAM)</strong>, Yale Program on Climate Change
+Communication / George Mason University, obtained from &lt;https://osf.io/jw79p/&gt;
+(<code>CCAM_SPSS_Data_2008-2024.sav</code>). We filter to the 2023–24 waves (4,088 donor respondents), recode
+demographics onto the study's exact level strings and 21 climate-attitude items so that higher =
+more pro-climate, k-NN impute the split-ballot items (asked of a random subset by design, hence
+missing completely at random — the regime in which k-NN imputation is unbiased) on the donor table
+<em>before</em> expansion, rake the donor pool by iterative proportional fitting (50 iterations) to two
+target margins — age × gender and race × gender — and resample <strong>18,000 personas with replacement</strong>
+under the raking weights. Sampled margins are validated against both targets. Seed 42.
+Condition assignment: all 18,000 <code>profile_id</code>s are shuffled with <code>numpy.default_rng(42)</code>; the first
+2,000 become control and the rest are dealt 1,000 per intervention. The assignment is written to
+<code>assignment.csv</code> inside the results directory and re-verified row by row at assembly.</li>
+</ul></div>
+<div class="b" id="L187" data-from="187" data-to="188"><span class="n">187</span><p>Three limitations of this pool, documented in <code>01_persona_construction_ccam.ipynb</code> and repeated here
+because they bear on how the predictions should be read:</p></div>
+<div class="b" id="L189" data-from="189" data-to="191"><span class="n">189</span><ul>
+<li><strong>CCAM has no Asian category.</strong> Asian and Other share one donor pool; personas are raked on the
+  pooled cell and split afterwards to hit the target counts, so the Asian/Other label carries no
+  information beyond the pooled cell.</li>
+</ul></div>
+<div class="b" id="L192" data-from="192" data-to="196"><span class="n">192</span><ul>
+<li><strong>CCAM contains no trust-in-scientists item at all</strong> — which is this study's <em>primary</em> outcome. A
+  sentence-embedding grounding check in the notebook confirms it independently: the best CCAM match
+  for the trust outcomes scores ~0.6 and comes from items about harm and media exposure, i.e. shared
+  sentence structure rather than shared construct. Personas therefore carry climate attitudes but say
+  nothing about trust in scientists; the model must infer it.</li>
+</ul></div>
+<div class="b" id="L197" data-from="197" data-to="198"><span class="n">197</span><ul>
+<li>CCAM's <code>educ</code> code 14 straddles two of the study's education levels and is split 50/50 by a seeded
+  Bernoulli draw; two income cutpoints fall inside a CCAM bracket and are drawn proportionally.</li>
+</ul></div>
+<div class="b" id="L199" data-from="199" data-to="206"><span class="n">199</span><ul>
+<li><strong>D.2 Profile verbalization:</strong>
+<strong>Template, not generated</strong> — no model is involved in verbalization. The mapping lives in
+<code>assets/persona_verbalization_map.json</code> and stores, per item, CCAM's verbatim question text, its
+verbatim response option per code, and a first-person sentence per code. Runs use the <strong>interview</strong>
+rendering: Q&amp;A pairs grouped under topic headers <code>[Background]</code>, <code>[Belief]</code>, <code>[Concern]</code>, <code>[Policy]</code>,
+<code>[Engagement]</code>, about 3,300 characters per persona. Variables rendered: the six submitted moderators
+(gender, age band, race, education, income, party) plus ideology and the 21 CCAM climate-attitude
+items. A prose-narrative rendering also exists in the repo but was <strong>not</strong> used for this entry.</li>
+</ul></div>
+<div class="b" id="L207" data-from="207" data-to="215"><span class="n">207</span><ul>
+<li><strong>D.3 Assignment &amp; weighting:</strong>
+<strong>18,000 personas</strong>, assigned as 2,000 control + 1,000 to each of the 16 interventions, by the seeded
+shuffle in D.1. Each persona appears in exactly one condition in this entry — no persona is reused
+across arms, and there is no within-subject or matched design. Weighting enters only at construction
+(raking weights govern the resample); <strong>the submitted file is unweighted</strong> — every row is one
+simulated respondent counting once, which is what the Tier-1 schema expects. Because the assignment
+is a deterministic function of seed 42 and the persona pool, the same 18,000 personas land in the
+same arms in every run we produced, which is what makes runs comparable to each other (and is what
+the MTME model in J.1 relies on).</li>
+</ul></div>
+<div class="b" id="L217" data-from="217" data-to="217"><span class="n">217</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L218" data-from="218" data-to="227"><span class="n">218</span><ul>
+<li><strong>E.1 Stimulus presentation:</strong>
+<strong>Verbatim.</strong> Each arm's stimulus is reproduced exactly as <code>survey/survey.qsf</code> carries it, via
+<code>build_condition_texts.py</code> → <code>condition_texts.json</code>, with no paraphrase, truncation or summarization.
+The file holds 19 entries keyed by the survey's internal code names, collapsing to the 17 scored
+condition labels: <code>control</code> has three different off-topic filler texts (drawn per respondent under
+the same seed, and recorded per respondent in <code>assignment.csv</code>), and four interventions carry
+multi-pair code names. The state-contingent arm (<em>Extreme weather predictions</em>) is handled by using
+the survey's own text as shipped; our synthetic respondents carry no US state attribute, so no
+state-conditional branch is selected on their behalf and every respondent in that arm sees the same
+text. This is a deliberate simplification and is flagged here rather than in the data.</li>
+</ul></div>
+<div class="b" id="L228" data-from="228" data-to="237"><span class="n">228</span><ul>
+<li><strong>E.2 Survey walk-through:</strong>
+<strong>Blocks</strong>: 13 calls per respondent, one per Qualtrics block (1–12 items each), covering all 44
+outcome items. <strong>No context carry-over</strong> — each call is an independent stateless completion; the
+model cannot see its earlier answers. Item order within a block and block order follow the
+instrument as transcribed from <code>survey/questionnaire.txt</code>; <strong>we add no randomization of item or
+option order</strong> beyond what the instrument itself specifies, and options are presented in the
+codebook's order. Scale display: each item shows its own verbatim anchors; the 0–100 sliders are
+displayed as the nine glossed bands of E.3 rather than as a numeric range. Attention and
+comprehension checks are not administered — the instrument's are aimed at human inattention, which a
+stateless model call does not exhibit in the same way, and no respondent was excluded on that basis.</li>
+</ul></div>
+<div class="b" id="L238" data-from="238" data-to="256"><span class="n">238</span><ul>
+<li><strong>E.3 Response elicitation:</strong>
+Structured output, but the model is never asked for a number. For the 42 slider items the 0–100
+scale is presented as <strong>nine ordered bands</strong> — <code>0</code>, <code>1-16</code>, <code>17-33</code>, <code>34-49</code>, <code>50</code>, <code>51-66</code>,
+<code>67-83</code>, <code>84-99</code>, <code>100</code>, each glossed with that item's own scale anchors — and the model returns a
+probability per band under a JSON grammar (<code>JSONVerbalizedDistribution</code>). The two non-slider items
+(<code>donation_ams</code>, <code>newsletter_signup</code>) use single-value structured output, as their value is the
+answer itself. Rationale, in order of weight: (i) restricted generation methods, in which the reply
+is constrained rather than free-form, perform best overall for closed-ended survey items — Ahnert,
+Haensch, Plank &amp; Strohmaier (2026), <em>Survey Response Generation: Generating Closed-Ended Survey
+Responses In-Silico with Large Language Models</em>, ACL 2026 (Long Papers), 41554–41577,
+&lt;https://aclanthology.org/2026.acl-long.1927/&gt;; (ii) models are better at <em>describing</em> an opinion
+distribution than at simulating draws from one — Meister, Guestrin &amp; Hashimoto (2025),
+<em>Benchmarking Distributional Alignment of Large Language Models</em>, NAACL 2025 (Long Papers), 24–49,
+&lt;https://aclanthology.org/2025.naacl-long.2/&gt;, which is why we elicit the distribution and do the
+drawing ourselves; and (iii) specific to these 0–100 sliders, asking for a numeral produces heaping
+on 0/50/70/80/100 that is an artefact of tokenization rather than a property of the simulated
+respondent.
+Full description: <code>README.md</code>, "How an answer is obtained"; implementation in
+<code>team_code/elicitation.py</code>.</li>
+</ul></div>
+<div class="b" id="L258" data-from="258" data-to="258"><span class="n">258</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L259" data-from="259" data-to="270"><span class="n">259</span><ul>
+<li><strong>F.1 Runs &amp; seeds:</strong>
+One generation per respondent × call. Sampling parameters are each model's own, read from the
+<code>generation_config.json</code> its checkpoint ships (here: temperature 1.0, top_p 0.95, top_k 64);
+models shipping none use vLLM's defaults. The effective values are recorded per run in
+<code>run_config.json</code> → <code>sampling</code>. Seed 42 throughout: it fixes persona sampling, condition
+assignment, the control-filler draw, vLLM's sampling seed, and the inverse-transform draw (F.2).
+Reproducibility caveat, stated plainly: the <em>pipeline</em> is deterministic given the seed, but vLLM's
+batched CUDA kernels are not bitwise reproducible across different batch compositions or hardware,
+so an identical re-run reproduces the design, the assignment and the draw exactly, and the model's
+sampled replies only up to that non-determinism. The elicited probability vectors are retained on
+the shards, so the draw and everything downstream of it can be reproduced exactly without re-running
+inference.</li>
+</ul></div>
+<div class="b" id="L271" data-from="271" data-to="281"><span class="n">271</span><ul>
+<li><strong>F.2 Aggregation rule:</strong>
+<strong>Sampled</strong>, once per respondent × item, by inverse-transform sampling from the elicited band
+distribution (E.3). The nine bands define a mixed distribution — point masses at 0, 50 and 100,
+continuous in between — which is inverted in two stages: the band is drawn from the elicited
+probabilities, and within a continuous band the value is drawn through a monotone (PCHIP)
+interpolant fitted to that contiguous stretch of bands, then rounded to an integer because the
+codebook records all 0–100 slider items as integers. This preserves each elicited band probability
+exactly; the point mass at 50 is deliberate, since a slider's midpoint carries genuine mass.
+The draw is seeded per cell from <code>(seed, profile_id, questionnaire_item_id)</code>, so it is reproducible
+from the deposited shards, which retain the elicited probability vector alongside the drawn value.
+No averaging over repeated generations: one generation per respondent × call.</li>
+</ul></div>
+<div class="b" id="L283" data-from="283" data-to="283"><span class="n">283</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L284" data-from="284" data-to="288"><span class="n">284</span><ul>
+<li><strong>G.1 Human validation:</strong>
+N/A for the deposited values — no human reviewed, rated, selected or edited any response, and no
+output was accepted or rejected on human judgment. Ten respondents per run were captured verbatim
+under <code>_audit/</code> and read for <em>mechanical</em> sanity (does the reply parse, is the persona rendered
+correctly, is the right stimulus present); nothing about the outcome values was changed as a result.</li>
+</ul></div>
+<div class="b" id="L289" data-from="289" data-to="303"><span class="n">289</span><ul>
+<li><strong>G.2 Post-processing:</strong>
+<strong>Parsing.</strong> Replies are constrained by an xgrammar JSON schema, so a syntactically malformed reply
+is not possible; QSTN parses the JSON and maps each item's nine floats to the bands. A band vector
+that is all zeros or otherwise unusable is rejected and the cell left empty for the repair pass.
+Out-of-range values cannot occur under the banded contract — the draw is confined to [0, 100] by
+construction. There were <strong>no refusals</strong> and <strong>0 unparsed responses</strong> in this run.
+<strong>Missing cells.</strong> After generation, two repair passes re-ask any respondent with an incomplete set
+of answers. <strong>2 of 792,000 cells (0.00025 %) survived both passes</strong> — <code>concern_2</code> 1, <code>concern_3</code> 1
+— and were filled with the <strong>arm median</strong> for that column by <code>assemble_results.py --fill-missing</code>.
+This is deterministic (no RNG; the same shards give the same file every time) and is recorded in
+<code>run_config.json</code> under <code>imputation</code>. <strong>This is the only imputation in the entry</strong> and is disclosed
+here as the runner requires.
+<strong>Exclusions: none.</strong> No respondent, condition or cell was dropped, trimmed, winsorized or filtered.
+<strong>Effective N per condition: 2,000 (control) and 1,000 (each of the 16 interventions)</strong> — the full
+design, unchanged from D.3, with every respondent having a complete set of 44 answers.</li>
+</ul></div>
+<div class="b" id="L304" data-from="304" data-to="309"><span class="n">304</span><ul>
+<li><strong>G.3 Calibration corrections:</strong>
+<strong>None.</strong> No post-hoc scaling, shifting, centring, debiasing, calibration or reweighting of any kind
+was applied to the model's outputs. The composite outcomes (<code>trust_multidimensional</code>, the <code>*_mean</code>
+scales, the reverse-coded <code>funding_perceptions</code>) are constructed exactly as <code>codebook.csv</code> defines
+them, which is arithmetic on the items rather than a correction. Nothing was fit on any external
+data, because there is none to fit on.</li>
+</ul></div>
+<div class="b" id="L311" data-from="311" data-to="311"><span class="n">311</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L312" data-from="312" data-to="314"><span class="n">312</span><ul>
+<li><strong>H.1 Fine-tuning data:</strong>
+N/A — no fine-tuning, no LoRA, no adapters, no continued pre-training. The stock published
+<code>google/gemma-4-26B-A4B-it</code> weights were used unmodified.</li>
+</ul></div>
+<div class="b" id="L315" data-from="315" data-to="324"><span class="n">315</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora:</strong>
+N/A — no retrieval and no index. The only material ever placed in a model's context is (a) the
+respondent's own verbalized persona, (b) that respondent's condition stimulus text, and (c) one
+block of the study instrument with its answer scales — all three deposited in this repository
+(<code>assets/persona_verbalization_map.json</code>, <code>team_code/condition_texts.json</code>,
+<code>team_code/questionnaire_qstn.csv</code>) and reconstructible per respondent from the persona pool
+plus <code>assignment.csv</code>. The pool itself (<code>team_code/personas_ccam.csv</code>) is <strong>not</strong> deposited —
+it is individual-level CCAM-derived data (see I.2 and K.1) — but it is regenerated exactly by
+<code>01_persona_construction_ccam.ipynb</code> from the microdata. No external documents, no literature,
+no examples of any kind.</li>
+</ul></div>
+<div class="b" id="L326" data-from="326" data-to="326"><span class="n">326</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L327" data-from="327" data-to="332"><span class="n">327</span><ul>
+<li><strong>I.1 Competing interests ★:</strong>
+<strong>None.</strong> No competing interests. All inference ran on University of Mannheim GPU hardware; we
+received no vendor compute credits, no privileged or in-kind model access, no API sponsorship and no
+funding earmarked for this submission. Neither author has a consulting, advisory, employment or
+equity relationship with any organization with a commercial interest in large language models. Every
+model used is open-weight and was downloaded from Hugging Face on the same terms as any other user.</li>
+</ul></div>
+<div class="b" id="L333" data-from="333" data-to="342"><span class="n">333</span><ul>
+<li><strong>I.2 External human data †:</strong>
+<strong>One dataset: Climate Change in the American Mind (CCAM)</strong>, Yale Program on Climate Change
+Communication / George Mason University, <code>CCAM_SPSS_Data_2008-2024.sav</code>, obtained from
+&lt;https://osf.io/jw79p/&gt;; waves coded 2023–24 were used. Its <strong>only</strong> role is constructing the
+persona pool (D.1): demographics and climate attitudes. It contains no measure of trust in
+scientists (see D.1) and nothing from this study's outcome space; it was not used for training,
+fine-tuning, retrieval, in-context examples or calibration. It is <strong>not redistributed</strong> in this
+repository or in the linked raw-data archive — the Yale/YPCCC terms of use do not permit
+redistributing individual-level records — so <code>assets/ccam/</code> is absent and must be downloaded
+directly. No other external human dataset informed the approach at any point.</li>
+</ul></div>
+<div class="b" id="L343" data-from="343" data-to="346"><span class="n">343</span><ul>
+<li><strong>I.3 Blinding attestation ★:</strong>
+We attest that no member of this team accessed, solicited, received or was shown any human outcome
+data from this study — including pilot data, partial data, summary statistics, effect estimates or
+verbal descriptions of results — at any point before the prediction lock. We submit a signed attestation to the benchmark organizers.</li>
+</ul></div>
+<div class="b" id="L347" data-from="347" data-to="356"><span class="n">347</span><ul>
+<li><strong>I.4 Contamination note †:</strong>
+<code>google/gemma-4-26B-A4B-it</code> was published on Hugging Face on 2026-03-11, before the start of the
+benchmark study, and Google <strong>do</strong> document a pre-training cutoff for it: <em>January 2025</em>. Nothing
+from this study existed then — neither its outcome data nor, since no human outcome data from this
+study was public in any form before the prediction lock (2026-08-31), its results. The study's <strong>stimulus
+texts</strong> are a different matter and we flag them: several adapt previously published journalism and
+other copyrighted material, which was public well before the model's training and is therefore
+plausibly in it — but that is exposure to the intervention texts, not to their effects. The survey
+instrument in <code>survey/</code> was distributed to participating teams and was not, to our knowledge, public
+before the lock. <strong>No known exposure beyond the above.</strong> We did not test for memorization.</li>
+</ul></div>
+<div class="b" id="L358" data-from="358" data-to="358"><span class="n">358</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L359" data-from="359" data-to="412"><span class="n">359</span><ul>
+<li><strong>J.1 Design-space search †:</strong>
+<strong>What was searched.</strong> Thirteen full 18,000-respondent runs over ten open-weight checkpoints:
+<code>Qwen/Qwen3.5-122B-A10B</code>, <code>Qwen/Qwen3.5-35B-A3B</code>, <code>Qwen/Qwen3.5-27B</code>, <code>Qwen/Qwen3.5-35B-A3B-Base</code>,
+<code>google/gemma-4-26B-A4B-it</code>, <code>google/gemma-4-26B-A4B</code>, <code>google/gemma-4-31B</code>,
+<code>zai-org/GLM-4.7-Flash</code>, <code>allenai/Olmo-3.1-32B-Instruct</code>, <code>allenai/Olmo-3-1125-32B</code>. Three of them
+— Qwen3.5-27B, Qwen3.5-35B-A3B and Olmo-3.1-32B-Instruct — were run under both elicitation
+contracts and so appear twice. <code>team_code/run_registry.py</code> names every run, including the ones
+excluded and why.
+<strong>The elicitation contracts.</strong> <code>direct</code> is the instrument as written: the model states a number.
+<code>distribution</code> is the banded contract of E.3: the model states a probability per band and the value
+is drawn from it. <code>logprob</code> takes the band from the model's first-token probabilities rather than
+from anything it says, and was <strong>tried and dropped before the MTME stage</strong> — the one run that
+finished agreed with nothing (Pearson 0.099 against the leave-one-out consensus, directional
+agreement 0.572), the other two were cancelled mid-flight, and no <code>logprob</code> run is among the
+thirteen. Also run, and never a deposit candidate: a persona-scope ablation (<code>demographics</code> — the
+six moderators only, no climate attitudes). Structural choices — blockwise administration, the
+banded contract, the split-CDF inversion — were fixed by <em>mechanical</em> tests before the production
+runs.
+<strong>Face validity, on every run</strong> (<code>06_evaluation.ipynb</code>). Three checks, none of them a selection
+criterion: the outcome <strong>distributions</strong>, including how much mass the twelve raw trust items place
+on the 0 / 50 / 100 anchors, with the composite read separately; the <strong>treatment effects</strong>, 16 × 13
+= 208 ATEs per run against the shared control with HC2 standard errors, confirmed finite and within
+±100 pp; and the <strong>cross-party differences</strong> in the control arm on the primary outcome, alongside
+<code>age_band</code>, asking the crude question of whether the simulation produces any subgroup structure at
+all — a run that answers identically across partisanship is not reproducing the one moderator this
+literature is most confident about.
+<strong>The criterion, and why it is this one.</strong> Cross-run agreement (<code>06_evaluation.ipynb</code> §4) was
+computed but is explicitly <em>not</em> the criterion: every model could share a bias and the consensus
+would encode it, so a run that agrees with everything is merely typical. The criterion is instead
+the standardized trait loading from a <strong>multitrait-multierror (MTME) measurement model</strong>
+(<code>07_mtme_fit.py</code>, <code>mtme/</code>, <code>08_mtme_evaluation.ipynb</code>), after Cernat &amp; Oberski, <em>Estimating
+stochastic survey response errors using the multitrait-multierror model</em>, Journal of the Royal
+Statistical Society Series A 185(1), 2022, 134–155, &lt;https://doi.org/10.1111/rssa.12733&gt;. The 24
+leaf outcomes are treated as latent traits measured once per run, and each <code>outcome × run</code>
+indicator is decomposed into trait variance, method variance and residual. Every run carries <strong>its
+own method factor</strong>, uncorrelated with the rest (<code>method_strategy = individual_runs</code>): no factor is
+shared by elicitation contract, model family or base-vs-instruct axis, so nothing in these fits
+identifies an elicitation effect separately from a model effect, and we make no such claim. The
+standardized trait loading is a validity coefficient requiring <strong>no criterion variable</strong>, which is
+what makes it admissible before the lock.
+<strong>Which fit, and how stable.</strong> The reported ranking comes from the <strong>pooled Normal fit</strong> — 312
+<code>outcome × run</code> columns over 1,700 personas. It is checked against <strong>17 per-arm fits</strong>, one per
+condition, whose rankings agree at mean Spearman <strong>0.894</strong> (min 0.665, max 1.000); a ranking that
+did not survive from arm to arm would be describing the arm rather than the run. <code>google/gemma-4-26B-A4B-it</code>, the run this entry deposits, ranks <strong>fourth of the thirteen</strong> at mean <code>std.all</code> 0.804, against 0.834 for the first — ranks two to four are spread over 0.010 — and is the only non-Qwen run among the top four. We deposit it rather than the nominal second-place run because it is the one architecture-independent check the team's three entries have on each other; the ordering within that near-tie is not something this fit resolves.
+<strong>Convergence, disclosed rather than glossed.</strong> The pooled fit does not meet the gate the notebook
+itself sets for reading a fit at all (r̂ below 1.01, no divergences): it reaches max r̂ <strong>2.63</strong> with
+<strong>1,273 divergences</strong>, and effectively every parameter — loadings and <code>std.all</code> included — sits
+above 1.01. Per-chain inspection traces this to multimodality across the 16 chains, a few of which
+rest in a degenerate zero-loading mode. Two bounds on the damage, both checked rather than assumed:
+that mode occupies <strong>2 of 384</strong> (chain × outcome) cells, and recomputing every run's mean <code>std.all</code>
+with those cells dropped moves the values by at most 0.02 and leaves the ordering <strong>identical</strong>
+(Spearman 1.000). What the ranking really rests on is the agreement of the 17 independent per-arm
+fits, which is evidence of a different kind from within-fit mixing. This is a limitation of the
+fit, and we report it as one rather than as a solved problem.</li>
+</ul></div>
+<div class="b" id="L414" data-from="414" data-to="414"><span class="n">414</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L415" data-from="415" data-to="427"><span class="n">415</span><ul>
+<li><strong>K.1 Code &amp; materials:</strong>
+The complete pipeline is in this repository:
+&lt;https://github.com/dess-mannheim/silicon_sample_team_7_T1_secondary-2&gt;, archived to Zenodo as this
+entry's release (recorded in <code>metadata.json</code> → <code>code_repository</code>). It contains no credentials, API
+keys or tokens — all inference is local and nothing authenticates to any service. Seeds and
+determinism are documented in <code>README.md</code> and F.1, and every run records its own full configuration
+in <code>run_config.json</code>. Third-party code: QSTN 0.5.2 (&lt;https://aclanthology.org/2026.eacl-demo.37/&gt;)
+for questionnaire inference, vLLM for serving, PyMC/NumPyro for the MTME fits; exact versions are
+pinned in <code>pyproject.toml</code> and <code>uv.lock</code>, both tracked. <strong>Not</strong> included, for terms-of-use reasons:
+the CCAM microdata (I.2), the sampled persona pool <code>team_code/personas_ccam.csv</code> (18,000 rows of
+demographics and climate attitudes, each carrying <code>source_ccam_id</code> — a direct key back to the CCAM
+respondent it was drawn from), and the persona renderings derived from them. All are regenerated
+exactly, and deterministically, by notebooks <code>01</code>–<code>02</code> once CCAM is downloaded.</li>
+</ul></div>
+<div class="b" id="L428" data-from="428" data-to="442"><span class="n">428</span><ul>
+<li><strong>K.2 Raw output logs †:</strong>
+<strong>Public, as a separate linked Zenodo upload</strong> (~295 MB compressed, past what belongs in a git
+repository): &lt;https://doi.org/10.5281/zenodo.22142392&gt;, archive
+<code>silicon_sample_results_&lt;date&gt;.zip</code>, <strong>MD5 <code>47243ed8e363c2bcba6f9c658f5ba8c6</code></strong>. It holds every
+simulation run in <code>team_code/run_registry.py</code> — not only the deposited one, since the model choice
+in J.1 was made by comparing them — and per run: the assembled per-persona table, <code>assignment.csv</code>,
+<code>run_config.json</code>, and the raw per-item JSONL shards, in which <strong>every cell carries the model's
+elicited nine-band probability vector alongside the value drawn from it</strong>. That is the unprocessed
+model output; the draw and everything downstream can be recomputed from it without re-running
+inference. All submitted on 28 Aug 2026.
+Two omissions, both required by the CCAM terms of use (I.2) and both documented in the archive's own
+README: the six moderator columns are stripped from the assembled tables, and the <code>_audit/</code>
+transcripts are omitted whole because their <code>system_prompt</code> reproduces the persona verbatim. Neither
+touches the model's answers. <code>team_code/restore_ccam_columns.py</code> reinstates the moderator columns
+byte-identically for anyone holding CCAM; <code>_audit/</code> is regenerable with <code>05_run_inference.py</code>.</li>
+</ul></div>
+<div class="b" id="L443" data-from="443" data-to="455"><span class="n">443</span><ul>
+<li><strong>K.3 Computational resources:</strong>
+<strong>API calls: none</strong> — all inference is local, so there is no API spend and no third-party call
+count. <strong>Model calls: 234,000</strong> (18,000 respondents × 13 blockwise calls), plus a small number of
+repair-pass re-asks for the 2 cells of G.2. <strong>Tokens (measured, not estimated from rules of
+thumb):</strong> rendering all 130 captured audit calls through the checkpoint's own chat template,
+tokenizing them with its own tokenizer and scaling to the full design gives ≈ <strong>541 M input
+tokens</strong> and ≈ <strong>64 M output tokens</strong> (≈ 605 M total) — about 30,000 input and 3,600 output tokens
+per respondent. The banded contract is the reason output is this large: nine probabilities per item
+rather than one number. <strong>Compute time: 14 h 53 m wall clock</strong> on 1 × NVIDIA RTX PRO 6000 Blackwell
+Max-Q (SLURM job 7298, 2026-08-24 14:18 → 2026-08-25 05:11), i.e. ≈ <strong>14.9 GPU-hours</strong> for the
+deposited run. <strong>Monetary cost: none directly incurred</strong> — university-owned hardware, no cloud or
+API billing. Excluded from these figures: the other twelve runs and the smoke tests that informed
+the model choice (J.1), and the CPU-only MTME fits.</li>
+</ul></div>
+<div class="b" id="L457" data-from="457" data-to="462"><span class="n">457</span><h2>L · Disclosure class</h2>
+<p><strong>This entry is class A · Open.</strong> Every item on this form, including all † items, is public; nothing
+is escrowed or withheld, and <code>metadata.json</code> → <code>disclosure_class</code> is <code>"A"</code> with <code>escrow_doi: null</code>.
+The single input we cannot redistribute is the CCAM microdata (I.2), which is not ours to release
+and is publicly obtainable from &lt;https://osf.io/jw79p/&gt; on the same terms by anyone; every artefact
+derived from it that we are permitted to publish is published.</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

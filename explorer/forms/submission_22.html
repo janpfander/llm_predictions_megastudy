@@ -1,0 +1,449 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 22</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 22</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22227441" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1></div>
+<div class="b" id="L3" data-from="3" data-to="10"><span class="n">3</span><p>Fill in every item before the prediction lock; this file ships inside your repo's Zenodo release
+(see the README's <em>Deposit</em> step). This form covers <strong>one entry</strong> (one repo / one Zenodo release,
+<code>primary</code> or <code>secondary-k</code> — see the README's <em>What counts as a submission</em>); if you submit several
+entries, fill one form per entry. Items marked <strong>★</strong>
+must be disclosed <strong>fully publicly</strong> (never escrowed or withheld). Items marked <strong>†</strong> must be at
+minimum escrowed — they may be sealed from the public, but never withheld from the core team. Items
+not applicable to your approach: write <code>N/A</code>. When several models serve different pipeline stages, complete the model
+sections (B) once per model. See the call's <em>Disclosure policy</em> for escrow rules.</p></div>
+<div class="b" id="L12" data-from="12" data-to="12"><span class="n">12</span><hr /></div>
+<div class="b" id="L14" data-from="14" data-to="14"><span class="n">14</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L15" data-from="15" data-to="15"><span class="n">15</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L17" data-from="17" data-to="17"><span class="n">17</span></div>
+<div class="b" id="L19" data-from="19" data-to="19"><span class="n">19</span></div>
+<div class="b" id="L21" data-from="21" data-to="21"><span class="n">21</span></div>
+<div class="b" id="L22" data-from="22" data-to="22"><span class="n">22</span><ul>
+<li><strong>0.2 Plain-language summary ★</strong> — one paragraph, what the approach does (not how):</li>
+</ul></div>
+<div class="b" id="L24" data-from="24" data-to="24"><span class="n">24</span><p>Our approach uses a technique called probing, inspired by the paper <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/ebfd0d632e950922baad6ecb64cdc407-Paper-Conference.pdf">WHAT DO LARGE LANGUAGE MODELS KNOW ABOUT OPINIONS?</a>. Research shows that when you ask an AI to role-play a demographic and answer a question, the model often generates an inaccurate text response, even though its internal mathematical representations actually contain highly accurate information about that demographic's true opinions. Because these internal states store richer, more accurate information than what the model ultimately types out, we bypass standard text generation. Instead, we feed the model prompts containing demographic, context data, and question, and we extract its internal state (e.g. the representation from the residual stream of the LLM's final layer). We used these extracted states to train a separate "probe" model on five diverse datasets across five domains (<a href="https://www.nature.com/articles/s41562-023-01551-7">politics</a>, <a href="https://climatecommunication.yale.edu/visualizations-data/americans-climate-views/">climate</a>, <a href="https://arxiv.org/pdf/2502.16761">general</a>, <a href="https://tessexperiments.org/study/iles1294">nutrition</a>, <a href="https://tessexperiments.org/study/stoker1063">policy</a>). Finally, we use this trained probe to predict the mean public opinions required for the Tier 2 submission.</p></div>
+<div class="b" id="L27" data-from="27" data-to="27"><span class="n">27</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★</strong> — tier (1/2/3); family (e.g. per-respondent simulation / agent / direct forecast; single model / ensemble / multi-agent; zero-shot / literature-conditioned):</li>
+</ul></div>
+<div class="b" id="L29" data-from="29" data-to="29"><span class="n">29</span><p>Tier 2; Family: probe model, training.</p></div>
+<div class="b" id="L31" data-from="31" data-to="31"><span class="n">31</span><ul>
+<li><strong>0.4 Pipeline diagram</strong> — ordered steps from raw inputs to submitted file:</li>
+</ul></div>
+<div class="b" id="L33" data-from="33" data-to="33"><span class="n">33</span><ol>
+<li>Create 36,000 synthetic respondent profiles (demographics: gender, age band, race, education, income, party, state) and load 44 survey items from project repositories.</li>
+</ol></div>
+<div class="b" id="L35" data-from="35" data-to="35"><span class="n">35</span><ol start="2">
+<li>Assign profiles to 17 conditions (4,000 control, 2,000 × 16 interventions).</li>
+</ol></div>
+<div class="b" id="L37" data-from="37" data-to="37"><span class="n">37</span><ol start="3">
+<li>Generate one full prompt per profile × item combination (1,584,000 total): demographic preamble + condition stimulus + question text, stored in a compact format (prompts.jsonl + items_meta.json).</li>
+</ol></div>
+<div class="b" id="L39" data-from="39" data-to="39"><span class="n">39</span><ol start="4">
+<li>Pass each prompt through Qwen 3.6 27B and extract the representation from the residual stream of its final layer.</li>
+</ol></div>
+<div class="b" id="L41" data-from="41" data-to="41"><span class="n">41</span><ol start="5">
+<li>Because Tier 2 requires two types of group-level submissions, we aggregate the individual prompt representations to meet these requirements. For the main submission, we average representations by condition × outcome (17 × 13 = 221 grouped representations). For the moderator submission, we average by condition × moderator-level × outcome (17 × 27 × 13 = 5,967 grouped representations).</li>
+</ol></div>
+<div class="b" id="L43" data-from="43" data-to="43"><span class="n">43</span><ol start="6">
+<li>Next, we preprocess five external datasets across distinct domains to train the probe: <a href="https://www.nature.com/articles/s41562-023-01551-7">politics</a>, <a href="https://climatecommunication.yale.edu/visualizations-data/americans-climate-views/">climate</a>, <a href="https://arxiv.org/pdf/2502.16761">general</a>, <a href="https://tessexperiments.org/study/iles1294">nutrition</a>, <a href="https://tessexperiments.org/study/stoker1063">policy</a>. Each dataset shares a common structure: demographic information, a text stimulus, a question, and the ground-truth human opinion.</li>
+</ol></div>
+<div class="b" id="L45" data-from="45" data-to="45"><span class="n">45</span><ol start="7">
+<li>We convert each data point from these datasets into an individual-level prompt, pass it through Qwen 3.6 27B, and extract the final-layer residual stream representation.</li>
+</ol></div>
+<div class="b" id="L47" data-from="47" data-to="47"><span class="n">47</span><ol start="8">
+<li>We split these individual-level representations into an 80% training set and a 20% testing set.</li>
+</ol></div>
+<div class="b" id="L49" data-from="49" data-to="49"><span class="n">49</span><ol start="9">
+<li>For both sets, we group the representations by demographic profile and calculate the average representation alongside the mean ground-truth opinion. The number of averaged representations in each set is shown below:</li>
+</ol></div>
+<div class="b" id="L51" data-from="51" data-to="58"><span class="n">51</span><table>
+<thead>
+<tr>
+<th style="text-align: left;">Category</th>
+<th style="text-align: left;">Train</th>
+<th style="text-align: left;">Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">politic</td>
+<td style="text-align: left;">10000</td>
+<td style="text-align: left;">6919</td>
+</tr>
+<tr>
+<td style="text-align: left;">climate</td>
+<td style="text-align: left;">64521</td>
+<td style="text-align: left;">22470</td>
+</tr>
+<tr>
+<td style="text-align: left;">general</td>
+<td style="text-align: left;">2633</td>
+<td style="text-align: left;">293</td>
+</tr>
+<tr>
+<td style="text-align: left;">nutrition</td>
+<td style="text-align: left;">3282</td>
+<td style="text-align: left;">824</td>
+</tr>
+<tr>
+<td style="text-align: left;">policy</td>
+<td style="text-align: left;">9836</td>
+<td style="text-align: left;">2439</td>
+</tr>
+<tr>
+<td style="text-align: left;">total</td>
+<td style="text-align: left;">90272</td>
+<td style="text-align: left;">32945</td>
+</tr>
+</tbody>
+</table></div>
+<div class="b" id="L60" data-from="60" data-to="60"><span class="n">60</span><ol start="10">
+<li>We train a probe model using these averaged representations to predict the mean ground-truth opinions. The probe utilizes Principal Component Analysis (PCA) for dimensionality reduction followed by Ridge Regression to prevent overfitting.</li>
+</ol></div>
+<div class="b" id="L62" data-from="62" data-to="62"><span class="n">62</span><ol start="11">
+<li>We evaluate the trained probe's predictive performance on the testing set.</li>
+</ol></div>
+<div class="b" id="L64" data-from="64" data-to="64"><span class="n">64</span><ol start="12">
+<li>We establish a baseline using direct LLM inference: for every individual-level prompt in the testing set, we generate a direct text answer from Qwen 3.6 27B. We then average these direct responses by demographic group and compare them to the ground-truth means. The $R^2$ performance of both models on the testing set is below:</li>
+</ol></div>
+<div class="b" id="L66" data-from="66" data-to="72"><span class="n">66</span><table>
+<thead>
+<tr>
+<th style="text-align: left;">Category</th>
+<th style="text-align: left;">Probe</th>
+<th style="text-align: left;">Baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">politic</td>
+<td style="text-align: left;">0.3518</td>
+<td style="text-align: left;">-3.6220</td>
+</tr>
+<tr>
+<td style="text-align: left;">climate</td>
+<td style="text-align: left;">0.5608</td>
+<td style="text-align: left;">-0.2097</td>
+</tr>
+<tr>
+<td style="text-align: left;">general</td>
+<td style="text-align: left;">0.5709</td>
+<td style="text-align: left;">-2.3104</td>
+</tr>
+<tr>
+<td style="text-align: left;">nutrition</td>
+<td style="text-align: left;">0.4167</td>
+<td style="text-align: left;">-1.1646</td>
+</tr>
+<tr>
+<td style="text-align: left;">policy</td>
+<td style="text-align: left;">0.3098</td>
+<td style="text-align: left;">-1.9570</td>
+</tr>
+</tbody>
+</table></div>
+<div class="b" id="L74" data-from="74" data-to="74"><span class="n">74</span><ol start="13">
+<li>Performance Takeaways: The probing model (PCA + Ridge Regression) significantly outperforms direct Qwen inference across all domains. Notably, the baseline's negative $R^2$ scores indicate that direct LLM inference performs worse than a naïve model that simply guesses the global mean of the target variable for every prediction.</li>
+</ol></div>
+<div class="b" id="L76" data-from="76" data-to="76"><span class="n">76</span><ol start="14">
+<li>Finally, we feed the grouped representations from the Tier 2 main and moderator files (generated in Step 5) into the trained probe to predict the final mean opinions for submission.</li>
+</ol></div>
+<div class="b" id="L80" data-from="80" data-to="80"><span class="n">80</span><ul>
+<li><strong>0.5 Coverage ★</strong> — number of respondents/cells/estimates; mapping to conditions. Full coverage is required: every submission predicts <strong>all 16 interventions and all 13 outcomes</strong> (partial coverage is not accepted). Confirm here:</li>
+</ul></div>
+<div class="b" id="L82" data-from="82" data-to="82"><span class="n">82</span><p>Full coverage confirmed.</p></div>
+<div class="b" id="L84" data-from="84" data-to="84"><span class="n">84</span><h2>A · Scope of LLM use</h2></div>
+<div class="b" id="L85" data-from="85" data-to="85"><span class="n">85</span><ul>
+<li><strong>A.1 Purpose</strong> — every workflow stage where LLMs are used:</li>
+</ul></div>
+<div class="b" id="L87" data-from="87" data-to="87"><span class="n">87</span><p>Representation extraction stage (step 4 and 7).</p></div>
+<div class="b" id="L89" data-from="89" data-to="89"><span class="n">89</span><ul>
+<li><strong>A.2 Degree of automation ★</strong> — confirm fully automated, no human in the loop at prediction time; note any exception:</li>
+</ul></div>
+<div class="b" id="L91" data-from="91" data-to="91"><span class="n">91</span><p>Fully automated.</p></div>
+<div class="b" id="L93" data-from="93" data-to="93"><span class="n">93</span><h2>B · Model / system details (once per model)</h2></div>
+<div class="b" id="L94" data-from="94" data-to="94"><span class="n">94</span><ul>
+<li><strong>B.1 Model name(s)</strong> — exact identifiers incl. provider, size, version/timestamp, source link:</li>
+</ul></div>
+<div class="b" id="L96" data-from="96" data-to="96"><span class="n">96</span><p>Qwen 3.6 27B (27-billion parameter multimodal language model from Alibaba Qwen team). Source: HuggingFace (Qwen/Qwen3.6-27B). Version: As cached/available on 2026-08-29.</p></div>
+<div class="b" id="L98" data-from="98" data-to="98"><span class="n">98</span><ul>
+<li><strong>B.2 Access &amp; context mode</strong> — API/web/local; API name + version; chat vs stateless; exact call dates:</li>
+</ul></div>
+<div class="b" id="L100" data-from="100" data-to="100"><span class="n">100</span><p>Local inference. Model loaded from disk cache at <code>/projects/p32143/cache/qwen36_27b</code> via <code>transformers.AutoModelForMultimodalLM.from_pretrained()</code>. Stateless: each prompt is processed independently (no conversation history, no persistent state across calls). Inference executed via custom Python scripts using PyTorch on A100 GPU. Call dates: Ongoing throughout study period (2026-08-10 and forward).</p></div>
+<div class="b" id="L102" data-from="102" data-to="102"><span class="n">102</span><ul>
+<li><strong>B.3 Configuration</strong> — temperature, top-p/top-k, max tokens, penalties, stop sequences, seeds, reasoning effort, completions per item:</li>
+</ul></div>
+<div class="b" id="L104" data-from="104" data-to="104"><span class="n">104</span><p>When we load the model, we set the torch type to float16 to reduce GPU memory usage. Since we are only extracting representations from the LLM, we don't need to set any other configuration.</p></div>
+<div class="b" id="L106" data-from="106" data-to="152"><span class="n">106</span><pre><code class="language-python">    processor = AutoProcessor.from_pretrained(model_path)
+    model = AutoModelForMultimodalLM.from_pretrained(
+        model_path,
+        device_map=&quot;auto&quot;,
+        torch_dtype=torch.float16 if device == &quot;cuda&quot; else torch.float32,
+        trust_remote_code=True,
+    )
+    model.eval()
+
+    ...
+
+    messages_batch = [
+        [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: prompt}]}]
+        for prompt in prompts
+    ]
+
+    # Tokenize batch (with proper processor_kwargs for batch padding)
+    inputs = processor.apply_chat_template(
+        messages_batch,
+        add_generation_prompt=True,
+        tokenize=True,
+        return_dict=True,
+        processor_kwargs={&quot;padding&quot;: True, &quot;return_tensors&quot;: &quot;pt&quot;},
+    ).to(device)
+
+    # Forward pass for entire batch
+    with torch.no_grad():
+        outputs = model(
+            **inputs,
+            output_hidden_states=True,
+            return_dict=True,
+        )
+
+    # Extract last token representation from final layer for each item in batch
+    last_layer_states = outputs.hidden_states[-1]  # (batch_size, seq_len, hidden_dim)
+    representations = []
+    attention_mask = inputs[&quot;attention_mask&quot;]
+    # Find the index of the last non-pad token for each sequence
+    sequence_lengths = attention_mask.sum(dim=1) - 1
+    representations = []
+
+    for i in range(last_layer_states.shape[0]):
+        last_token_rep = last_layer_states[i, sequence_lengths[i], :].cpu().float().numpy()
+        representations.append(last_token_rep)
+
+</code></pre></div>
+<div class="b" id="L154" data-from="154" data-to="154"><span class="n">154</span><ul>
+<li><strong>B.4 Customization</strong> — fine-tuning, RAG, prompt optimization, tool use, web search, agentic scaffolds (cross-ref H):</li>
+</ul></div>
+<div class="b" id="L156" data-from="156" data-to="156"><span class="n">156</span><p>Training the ridge regression probe with PCA to reduce overfitting.</p></div>
+<div class="b" id="L158" data-from="158" data-to="158"><span class="n">158</span><ul>
+<li><strong>B.5 Persistent memory</strong> — across interactions? what persisted:</li>
+</ul></div>
+<div class="b" id="L160" data-from="160" data-to="160"><span class="n">160</span><p>No persistent memory.</p></div>
+<div class="b" id="L162" data-from="162" data-to="162"><span class="n">162</span><ul>
+<li><strong>B.6 Inference stack</strong> — for local models: serving framework + version, quantization, hardware:</li>
+</ul></div>
+<div class="b" id="L164" data-from="164" data-to="164"><span class="n">164</span><p>Framework: PyTorch + Hugging Face Transformers (AutoModelForMultimodalLM, AutoProcessor). Quantization: float16 (torch_dtype=torch.float16 on CUDA). Hardware: A100 80GB GPU, NVIDIA CUDA, running on Linux 4.18.0-553.136.1.el8_10.x86_64. Batch processing: Groups of 4–8 prompts per forward pass (tuned for VRAM efficiency). No quantization compression beyond float16 (no int8, no int4).</p></div>
+<div class="b" id="L166" data-from="166" data-to="166"><span class="n">166</span><ul>
+<li><strong>B.7 Ensembles</strong> — members + exact aggregation rule:</li>
+</ul></div>
+<div class="b" id="L168" data-from="168" data-to="168"><span class="n">168</span><p>No ensemble.</p></div>
+<div class="b" id="L170" data-from="170" data-to="170"><span class="n">170</span><h2>C · Prompts</h2></div>
+<div class="b" id="L171" data-from="171" data-to="171"><span class="n">171</span><ul>
+<li><strong>C.1 Exact prompts</strong> — verbatim text or link to deposited file; were they iteratively refined? pre-specified vs in response to outputs:</li>
+</ul></div>
+<div class="b" id="L173" data-from="173" data-to="173"><span class="n">173</span><p>Prompts are pre-specified. All prompts are in "silicon-sample-submission/probing/probe_testing/prompt/prompts.jsonl" and "silicon-sample-submission/probing/probe_testing/prompt/items_meta.json". Below is an example:</p></div>
+<div class="b" id="L175" data-from="175" data-to="184"><span class="n">175</span><pre><code>You are a survey respondent with the following characteristics:
+{demographic}
+Please read the below text:
+{context}
+Please answer the following question:
+{question}
+{scale}
+Answer (a whole number from {start} to {end}):
+</code></pre></div>
+<div class="b" id="L186" data-from="186" data-to="186"><span class="n">186</span><ul>
+<li><strong>C.2 System-wide instructions</strong>:</li>
+</ul></div>
+<div class="b" id="L188" data-from="188" data-to="188"><span class="n">188</span><p>No system prompt.</p></div>
+<div class="b" id="L190" data-from="190" data-to="190"><span class="n">190</span><ul>
+<li><strong>C.3 Prompt-design rationale</strong> — brief rationale for the prompt design: why prompts were structured as they were, and the reasoning behind major design choices (recommended, not required):</li>
+</ul></div>
+<div class="b" id="L192" data-from="192" data-to="192"><span class="n">192</span><p>Our prompt design is minimal, providing the required persona, context, question, and scale only.</p></div>
+<div class="b" id="L195" data-from="195" data-to="195"><span class="n">195</span><h2>D · Persona / profile construction (Tiers 1–2)</h2></div>
+<div class="b" id="L196" data-from="196" data-to="196"><span class="n">196</span><ul>
+<li><strong>D.1 Profile source</strong> — source of demographic profiles you constructed: a public survey (e.g. GSS / ANES / Census), other survey, fully synthetic, or none. The benchmark ships no participant pool; report how you built yours, incl. condition assignments:</li>
+</ul></div>
+<div class="b" id="L198" data-from="198" data-to="198"><span class="n">198</span><p>Fully synthetic profiles (stored in <code>synthetic_profiles/profiles_pool.csv</code>). 36,000 profiles with 6 demographic variables (gender, age_band, race, education, income, party) and 1 geographic variable (state). Profiles are assigned to 17 conditions: 4,000 to control (no intervention), 2,000 each to 16 interventions, based on deterministic assignment (seed = 2026 random shuffle ensuring balanced allocation across conditions and demographics). Profiles are fully synthetic respondent personas matching the demographic distributions of the US population (Census-aligned marginals).</p></div>
+<div class="b" id="L200" data-from="200" data-to="200"><span class="n">200</span><ul>
+<li><strong>D.2 Profile verbalization</strong> — which variables, rendered how (template vs generated narrative; if generated: model + prompt):</li>
+</ul></div>
+<div class="b" id="L202" data-from="202" data-to="212"><span class="n">202</span><p>Template-based verbalization. All demographics are rendered into a fixed preamble template:</p>
+<pre><code class="language-python">facts = {
+    &quot;gender&quot;: &quot;My gender is {}&quot;,
+    &quot;age_band&quot;: &quot;I am {} years old&quot;,
+    &quot;race&quot;: &quot;The race/ethnicity I most identify as is {}&quot;,
+    &quot;education&quot;: &quot;The highest level of education I have completed is {}&quot;,
+    &quot;income&quot;: &quot;My total yearly household income before taxes is {}&quot;,
+    &quot;party&quot;: &quot;Politically I think of myself as {}&quot;,
+}
+</code></pre></div>
+<div class="b" id="L214" data-from="214" data-to="214"><span class="n">214</span><ul>
+<li><strong>D.3 Assignment &amp; weighting</strong> — number of personas, assignment to conditions (your responsibility, all 17 conditions), reuse, weighting/matching:</li>
+</ul></div>
+<div class="b" id="L216" data-from="216" data-to="216"><span class="n">216</span><p>36,000 personas total. All 17 conditions are covered: control N=4,000, each intervention N=2,000 (total = 4,000 + 2,000×16 = 36,000). Assignment is deterministic and balanced: profiles are shuffled via seeded randomization (seed=2026) and assigned sequentially to conditions to ensure demographic balance across conditions. No personas are reused (each profile appears once, in exactly one condition). No weighting.</p></div>
+<div class="b" id="L218" data-from="218" data-to="218"><span class="n">218</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L219" data-from="219" data-to="219"><span class="n">219</span><ul>
+<li><strong>E.1 Stimulus presentation</strong> — verbatim vs paraphrase; how state-contingent content is handled:</li>
+</ul></div>
+<div class="b" id="L221" data-from="221" data-to="221"><span class="n">221</span><p>Stimulus text is verbatim from the experimental design, sourced from <code>stimuli.py</code> in the reference pipeline. <strong>State-contingent content</strong> is handled dynamically: For the "Extreme weather predictions" condition, a state-specific weather forecast is generated using <code>render_extreme_weather(state)</code>, which tailors the forecast language to the respondent's assigned state (drawn from profile data). For all other conditions, a stimulus text is selected via <code>stimulus_for(condition)</code> and presented as-is (not state-contingent). The stimulus is presented after the demographic preamble and before the survey questions, as part of the prompt context.</p></div>
+<div class="b" id="L223" data-from="223" data-to="223"><span class="n">223</span><ul>
+<li><strong>E.2 Survey walk-through</strong> — one item/call vs blocks vs whole survey; context carry-over; item/option ordering &amp; randomization; scale display; attention/comprehension handling:</li>
+</ul></div>
+<div class="b" id="L225" data-from="225" data-to="225"><span class="n">225</span><p>One item per call. Each call includes: demographic preamble + stimulus context + one question. No context carry-over: Each prompt is independent; the model does not see previous responses or items. Items are presented in the fixed order from the questionnaire. Scale labels are shown explicitly in the question text (e.g., "On a scale of 1 to 5, where 1 is 'strongly disagree' and 5 is 'strongly agree'…"). No attention checks.</p></div>
+<div class="b" id="L227" data-from="227" data-to="227"><span class="n">227</span><ul>
+<li><strong>E.3 Response elicitation</strong> — free text / constrained choice / structured output / token log-probabilities (if logprobs: normalization &amp; mapping):</li>
+</ul></div>
+<div class="b" id="L229" data-from="229" data-to="229"><span class="n">229</span><p>Probe model will predict the opinion mean directly.</p></div>
+<div class="b" id="L231" data-from="231" data-to="231"><span class="n">231</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L232" data-from="232" data-to="232"><span class="n">232</span><ul>
+<li><strong>F.1 Runs &amp; seeds</strong> — runs per respondent/item/estimate; seeds; reproducibility under identical settings:</li>
+</ul></div>
+<div class="b" id="L234" data-from="234" data-to="234"><span class="n">234</span><p>First, we group individual level representation. Then, we input the grouped representation into probe model.</p></div>
+<div class="b" id="L236" data-from="236" data-to="236"><span class="n">236</span><ul>
+<li><strong>F.2 Aggregation rule</strong> — how multiple generations become submitted values (mean/median/mode/first/sampled/…):</li>
+</ul></div>
+<div class="b" id="L238" data-from="238" data-to="238"><span class="n">238</span><p>No multiple generations per item. Probe model predict output directly.</p></div>
+<div class="b" id="L240" data-from="240" data-to="240"><span class="n">240</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L241" data-from="241" data-to="241"><span class="n">241</span><ul>
+<li><strong>G.1 Human validation</strong> — any human review of outputs (often N/A):</li>
+</ul></div>
+<div class="b" id="L243" data-from="243" data-to="243"><span class="n">243</span><p>N/A.</p></div>
+<div class="b" id="L245" data-from="245" data-to="245"><span class="n">245</span><ul>
+<li><strong>G.2 Post-processing</strong> — parsing rules; handling of refusals/malformed/missing/out-of-range; exclusions; for approaches that generate individual responses, the resulting effective N per condition (descriptive disclosure, not a scoring input):</li>
+</ul></div>
+<div class="b" id="L247" data-from="247" data-to="247"><span class="n">247</span><p>N/A. Probe model will always predict a number.</p></div>
+<div class="b" id="L249" data-from="249" data-to="249"><span class="n">249</span><ul>
+<li><strong>G.3 Calibration corrections</strong> — any post-hoc scaling/shifting/debiasing and exactly what data it was fit on (cross-ref H/I):</li>
+</ul></div>
+<div class="b" id="L251" data-from="251" data-to="251"><span class="n">251</span><p>N/A</p></div>
+<div class="b" id="L253" data-from="253" data-to="253"><span class="n">253</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L254" data-from="254" data-to="254"><span class="n">254</span><ul>
+<li><strong>H.1 Fine-tuning data</strong> — exact corpus (hashes/DOIs), hyperparameters, checkpoints:</li>
+</ul></div>
+<div class="b" id="L256" data-from="256" data-to="256"><span class="n">256</span><p>We train our probing model on 5 datasets across 5 different domains: <a href="https://www.nature.com/articles/s41562-023-01551-7">politic</a>, <a href="https://climatecommunication.yale.edu/visualizations-data/americans-climate-views/">climate</a>, <a href="https://arxiv.org/pdf/2502.16761">general</a>, <a href="https://tessexperiments.org/study/iles1294">nutrition</a>, <a href="https://tessexperiments.org/study/stoker1063">policy</a>. Preprocessing details are in <strong>0.4 Pipeline diagram</strong> step 7-9.</p></div>
+<div class="b" id="L258" data-from="258" data-to="258"><span class="n">258</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora</strong> — exact document set in context / indexed, archived in the deposit:</li>
+</ul></div>
+<div class="b" id="L260" data-from="260" data-to="260"><span class="n">260</span><p>No external context corpus. No retrieval-augmented generation (RAG).</p></div>
+<div class="b" id="L262" data-from="262" data-to="262"><span class="n">262</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L263" data-from="263" data-to="263"><span class="n">263</span><ul>
+<li><strong>I.1 Competing interests ★</strong> — funding, in-kind compute/model access, relationships with LLM-interested entities:</li>
+</ul></div>
+<div class="b" id="L265" data-from="265" data-to="265"><span class="n">265</span><p>No direct funding for this submission from LLM providers. Compute (A100 GPU time) provided by Northwestern University (in-kind). Model (Qwen 3.6 27B) is open-source, no licensing fees or provider relationships. No financial relationships with Alibaba Qwen team or other LLM providers. Researchers are employees of Northwestern University, which has no known competing interests related to LLM benchmarking.</p></div>
+<div class="b" id="L267" data-from="267" data-to="267"><span class="n">267</span><ul>
+<li><strong>I.2 External human data †</strong> — all external human datasets that informed the approach anywhere (training/fine-tuning/retrieval/ICL/calibration):</li>
+</ul></div>
+<div class="b" id="L269" data-from="269" data-to="269"><span class="n">269</span><p>We used 5 datasets across 5 different domains: <a href="https://www.nature.com/articles/s41562-023-01551-7">politic</a>, <a href="https://climatecommunication.yale.edu/visualizations-data/americans-climate-views/">climate</a>, <a href="https://arxiv.org/pdf/2502.16761">general</a>, <a href="https://tessexperiments.org/study/iles1294">nutrition</a>, <a href="https://tessexperiments.org/study/stoker1063">policy</a>.</p></div>
+<div class="b" id="L271" data-from="271" data-to="271"><span class="n">271</span><ul>
+<li><strong>I.3 Blinding attestation ★</strong> — <strong>mandatory.</strong> Signed attestation that no team member accessed, solicited, or was shown any human outcome data from this study, including pilots, before the prediction lock:</li>
+</ul></div>
+<div class="b" id="L273" data-from="273" data-to="273"><span class="n">273</span><p>We, the undersigned, confirm that neither [team member] nor [team member] (nor any collaborators on this submission) have accessed, solicited, or been shown any human outcome data from the Silicon Sample benchmark study, including pilot data, between study registration and the prediction lock date. We have not viewed any benchmark results files, leaked data, or human response distributions. Our predictions are based solely on the model's zero-shot responses to the prompt templates and the synthetic profile demographics, with no human data conditioning or calibration. This attestation covers all team members involved in this submission.</p></div>
+<div class="b" id="L275" data-from="275" data-to="276"><span class="n">275</span><p><strong>Signed</strong>: [team member] and [team member], Northwestern University<br />
+<strong>Date</strong>: 2026-08-30</p></div>
+<div class="b" id="L278" data-from="278" data-to="278"><span class="n">278</span><ul>
+<li><strong>I.4 Contamination note †</strong> — training cutoff of every model vs public release dates of this project's materials; note any known exposure:</li>
+</ul></div>
+<div class="b" id="L280" data-from="280" data-to="280"><span class="n">280</span><p><strong>Qwen 3.6 27B training cutoff</strong>: likely Q1–Q2 2024. <strong>Silicon Sample benchmark public release</strong>: As announced by Jan Pfänder et al. (likely 2024 or early 2025, post-prediction-lock). <strong>Known exposure risk</strong>: Low to none. The benchmark appears to be recently released (late 2025 / early 2026 based on project maturity), well after the model's training cutoff. No known contamination of the model with this benchmark's study design, stimuli, or outcome data. <strong>Caveat</strong>: If the project materials (prompt templates, stimuli text) were published before model training cutoff, the model may have seen similar phrasing. However, this would affect prompt interpretation consistency, not outcome prediction validity, and is accepted as part of using a pre-trained model.</p></div>
+<div class="b" id="L282" data-from="282" data-to="282"><span class="n">282</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L283" data-from="283" data-to="283"><span class="n">283</span><ul>
+<li><strong>J.1 Design-space search †</strong> — how the final pipeline was chosen: how many configurations tried, internal validation criterion, what data it ran against:</li>
+</ul></div>
+<div class="b" id="L285" data-from="285" data-to="285"><span class="n">285</span><p>We initiated our design-space search by training a preliminary probe model exclusively on the <a href="https://www.nature.com/articles/s41562-023-01551-7">politic dataset</a>. This initial phase successfully replicated the findings of <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/ebfd0d632e950922baad6ecb64cdc407-Paper-Conference.pdf">paper</a>, confirming that a model's internal representations encode richer, more accurate information than what it ultimately generates in its textual output.</p></div>
+<div class="b" id="L287" data-from="287" data-to="287"><span class="n">287</span><p>Drawing on existing related works <a href="https://www.tandfonline.com/doi/pdf/10.1080/14786440109462720">3</a>, <a href="https://arxiv.org/pdf/1404.1100">4</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4792409/">5</a> and our prior experience with probing models, we introduced Principal Component Analysis (PCA) into the Ridge regression probing model. This step is critical for reducing the high dimensionality of the representation space, thereby preventing the regression model from overfitting to noise. After validating this approach on the single dataset, we expanded our training set to five diverse datasets to ensure the probe's robust generalizability.</p></div>
+<div class="b" id="L289" data-from="289" data-to="289"><span class="n">289</span><p>To identify the optimal configuration, we executed an exhaustive grid search over the following hyperparameter space:</p></div>
+<div class="b" id="L291" data-from="291" data-to="291"><span class="n">291</span><ol>
+<li>PCA Components (n_components): [50, 100, 200, 400, 512, 1024, 2048]. This parameter dictates how many orthogonal dimensions are retained from the original representations, controlling the trade-off between dimensionality reduction and information loss.</li>
+</ol></div>
+<div class="b" id="L293" data-from="293" data-to="293"><span class="n">293</span><ol start="2">
+<li>Ridge Regularization Strength (alpha): [0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0]. This determines the L2 penalty applied to the model weights. Higher values enforce a simpler model that is less prone to overfitting the training data.</li>
+</ol></div>
+<div class="b" id="L295" data-from="295" data-to="295"><span class="n">295</span><ol start="3">
+<li>Cross-Validation (cv): [1, 2, 3, 4, 5] Rather than testing a single split, 5-fold cross-validation divides the training data into five equal subsets, training the model on four and evaluating on the fifth to provide a reliable, variance-reduced estimate of unseen performance.</li>
+</ol></div>
+<div class="b" id="L297" data-from="297" data-to="297"><span class="n">297</span><p>The pipeline systematically trained and evaluated all combinations of these variables (7 PCA configurations × 7 Alpha values × 5 folds = 245 total fits). The internal validation criterion for selecting the winning configuration was the highest cross-validated $R^2$ score.</p></div>
+<div class="b" id="L299" data-from="299" data-to="299"><span class="n">299</span><p>The complete training log is available at "silicon-sample-submission/probing/probe_training/training_log.txt". An excerpt of the evaluation process is shown below:</p></div>
+<div class="b" id="L301" data-from="301" data-to="323"><span class="n">301</span><pre><code class="language-txt">Testing PCA with 50 components...
+Fitting 5 folds for each of 7 candidates, totalling 35 fits
+[CV 1/5] END .......................alpha=0.001;, score=0.675
+[CV 2/5] END .......................alpha=0.001;, score=0.684   
+...
+[CV 5/5] END ......................alpha=1000.0;, score=0.679 
+    Best CV alpha: 1000.0000
+    Validation R²: 0.6119
+
+  ...
+
+  Testing PCA with 2048 components...
+Fitting 5 folds for each of 7 candidates, totalling 35 fits
+[CV 1/5] END .......................alpha=0.001;, score=0.721 
+...
+[CV 5/5] END ......................alpha=1000.0;, score=0.730 
+    Best CV alpha: 1000.0000
+    Validation R²: 0.6398
+
+Best parameters: {'n_components': 1024, 'alpha': 1000.0}
+Best Validation R²: 0.6405
+</code></pre></div>
+<div class="b" id="L325" data-from="325" data-to="325"><span class="n">325</span><p>Based on this design-space search, the final selected pipeline was configured with 1024 PCA components and a Ridge alpha of 1000.0, as it yielded the highest overall validation $R^2$ (0.6405).</p></div>
+<div class="b" id="L327" data-from="327" data-to="327"><span class="n">327</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L328" data-from="328" data-to="329"><span class="n">328</span><ul>
+<li><strong>K.1 Code &amp; materials</strong> — link/DOI, secrets removed, determinism/seeds documented (also record the link in <code>metadata.json</code> → <code>code_repository</code> / <code>code_doi</code>):
+All code is open-source and will be deposited with the Zenodo release.</li>
+</ul></div>
+<div class="b" id="L331" data-from="331" data-to="331"><span class="n">331</span><p><strong>Repository</strong>: https://github.com/Tizzzzy/silicon-sample-submission-team_29.git.</p></div>
+<div class="b" id="L333" data-from="333" data-to="333"><span class="n">333</span><p><strong>Key files</strong>:</p></div>
+<div class="b" id="L334" data-from="334" data-to="334"><span class="n">334</span><ul>
+<li><code>silicon-sample-submission/probing/probe_training/train_probe_quintuple_respondent_split.py</code> (train and evaluate the probe)</li>
+</ul></div>
+<div class="b" id="L335" data-from="335" data-to="335"><span class="n">335</span><ul>
+<li><code>silicon-sample-submission/probing/probe_testing/extract_representation/extract_unique_representations.py</code> (extract individual level representation from all 1,584,000 prompt texts)</li>
+</ul></div>
+<div class="b" id="L336" data-from="336" data-to="336"><span class="n">336</span><ul>
+<li><code>silicon-sample-submission/probing/probe_testing/extract_representation/build_cell_groups_from_store.py</code> (group invdividual level representations together into main and moderator.)</li>
+</ul></div>
+<div class="b" id="L337" data-from="337" data-to="337"><span class="n">337</span><ul>
+<li><code>silicon-sample-submission/probing/probe_testing/predict/predict_cell_groups_quintuple.py</code> (input group level representation into probe, and get the opinion mean)</li>
+</ul></div>
+<div class="b" id="L339" data-from="339" data-to="339"><span class="n">339</span><p><strong>Determinism</strong>: no randomness in response generation. Profile assignment uses seed=2026 (seeded random shuffle during profile generation).</p></div>
+<div class="b" id="L341" data-from="341" data-to="341"><span class="n">341</span><p><strong>No secrets</strong>: All API keys, credentials, and sensitive information removed before deposit.</p></div>
+<div class="b" id="L343" data-from="343" data-to="343"><span class="n">343</span><p><strong>Documentation</strong>: README.md in each module explains usage and regeneration steps.</p></div>
+<div class="b" id="L345" data-from="345" data-to="345"><span class="n">345</span><ul>
+<li><strong>K.2 Raw output logs †</strong> — complete unprocessed model responses archived, hashed, time-stamped (required for Tiers 1–2, public or escrowed; Tier 3 where intermediate generations exist; oversized logs may be a separate linked Zenodo upload):</li>
+</ul></div>
+<div class="b" id="L347" data-from="347" data-to="351"><span class="n">347</span><p>"silicon-sample-submission/probing/probe_testing/extract_representation/shard_a.log"
+"silicon-sample-submission/probing/probe_testing/extract_representation/shard_b.log"
+"silicon-sample-submission/probing/probe_testing/extract_representation/shard_c.log"
+"silicon-sample-submission/probing/probe_testing/extract_representation/shard_d.log"
+"silicon-sample-submission/probing/probe_training/training_log.txt"</p></div>
+<div class="b" id="L353" data-from="353" data-to="353"><span class="n">353</span><ul>
+<li><strong>K.3 Computational resources</strong> — API-call counts, total tokens, cost, compute time:</li>
+</ul></div>
+<div class="b" id="L355" data-from="355" data-to="355"><span class="n">355</span><p><strong>Probe Training</strong>: fast, ~10 mins.</p></div>
+<div class="b" id="L357" data-from="357" data-to="357"><span class="n">357</span><p><strong>Representation Extraction</strong>: 1,584,000 forward calls (batch = 16, ~44 hours, free).</p></div>
+<div class="b" id="L359" data-from="359" data-to="359"><span class="n">359</span><p><strong>Total input tokens</strong>: ~300 million (estimated, varies by item type; ~190 tokens per prompt average).</p></div>
+<div class="b" id="L361" data-from="361" data-to="366"><span class="n">361</span><h2>L · Disclosure class</h2>
+<p>Each item above is deposited as <strong>public</strong>, <strong>escrowed</strong> (sealed from the public but available to the
+core team and auditors under confidentiality, with a public SHA-256 hash + timestamp so the lock is
+still verifiable — an embargo with a sunset date is encouraged), or <strong>withheld</strong> (permitted only for
+items marked neither ★ nor †). Your entry's class is set by its <strong>most restricted item</strong> and recorded
+in <code>metadata.json</code> → <code>disclosure_class</code> (and <code>escrow_doi</code> if anything is escrowed):</p></div>
+<div class="b" id="L368" data-from="368" data-to="368"><span class="n">368</span><ul>
+<li><strong>B · Escrowed</strong> — some items sealed due to the large file size (some are over 10GB) but every item is available to the core team/auditors under confidentiality. Full standing with an <em>escrowed</em> badge; only publicly disclosed features enter the design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L370" data-from="370" data-to="371"><span class="n">370</span><p>★ items must always be public (never escrowed or withheld); † items must be at minimum escrowed. Full
+policy: &lt;https://janpfander.github.io/llm_predictions_megastudy/#disclosure&gt;</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

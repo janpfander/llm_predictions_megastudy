@@ -1,0 +1,193 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 15c</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 15c</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22211715" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="2"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1>
+<p><strong>Entry: Tier 1, secondary-5 (pooled ensemble, Llama 3.3 70B + Qwen3.6-27B, literature-corrected)</strong></p></div>
+<div class="b" id="L4" data-from="4" data-to="11"><span class="n">4</span><p>Fill in every item before the prediction lock; this file ships inside your repo's Zenodo release
+(see the README's <em>Deposit</em> step). This form covers <strong>one entry</strong> (one repo / one Zenodo release,
+<code>primary</code> or <code>secondary-k</code> — see the README's <em>What counts as a submission</em>); if you submit several
+entries, fill one form per entry. Items marked <strong>★</strong>
+must be disclosed <strong>fully publicly</strong> (never escrowed or withheld). Items marked <strong>†</strong> must be at
+minimum escrowed — they may be sealed from the public, but never withheld from the core team. Items
+not applicable to your approach: write <code>N/A</code>. When several models serve different pipeline stages, complete the model
+sections (B) once per model. See the call's <em>Disclosure policy</em> for escrow rules.</p></div>
+<div class="b" id="L13" data-from="13" data-to="13"><span class="n">13</span><hr /></div>
+<div class="b" id="L15" data-from="15" data-to="15"><span class="n">15</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L16" data-from="16" data-to="16"><span class="n">16</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L17" data-from="17" data-to="17"><span class="n">17</span><ul>
+<li><strong>0.2 Plain-language summary ★</strong>: We simulate individual survey respondents by prompting a large language model to complete the target study's full survey instrument in character as a demographically specified persona. Each persona is drawn from the U.S. General Social Survey and assigned to one of the 17 conditions (16 interventions + control). For each persona×condition pairing, we generate 10 independent completions and average them into a single submitted response, covering all 13 preregistered outcomes for every persona.</li>
+</ul></div>
+<div class="b" id="L18" data-from="18" data-to="18"><span class="n">18</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★</strong>: Tier 1. Approach family: per-respondent simulation, pooled ensemble (Llama 3.3 70B + Qwen3.6-27B), generation stage zero-shot; final submitted values additionally reflect a post-hoc, literature-informed per-intervention correction (see G.3).</li>
+</ul></div>
+<div class="b" id="L19" data-from="19" data-to="19"><span class="n">19</span><ul>
+<li><strong>0.4 Pipeline diagram</strong>:</li>
+</ul></div>
+<div class="b" id="L20" data-from="20" data-to="20"><span class="n">20</span><ol>
+<li>Pool GSS survey waves (2018, 2021, 2022, 2024) into a weighted persona source (within-year weight normalization for equal per-wave sampling probability).</li>
+</ol></div>
+<div class="b" id="L21" data-from="21" data-to="21"><span class="n">21</span><ol start="2">
+<li>Cross-quota match personas to the target study's demographic quota structure (age×gender and gender×race crosses), with an education-skew correction derived from Voelkel et al.'s (2026) published achieved-vs-target recruitment gap. A fresh, independent persona draw is made per condition (not reused across conditions), matching the human study's between-subjects design.</li>
+</ol></div>
+<div class="b" id="L22" data-from="22" data-to="22"><span class="n">22</span><ol start="3">
+<li>Verbalize each persona as a compact 6-field JSON object (gender, age_band, race, education, income, party) embedded in a system prompt instructing the model to fully inhabit the persona rather than respond as an AI assistant.</li>
+</ol></div>
+<div class="b" id="L23" data-from="23" data-to="23"><span class="n">23</span><ol start="4">
+<li>For each persona×condition×repeat: present the intervention stimulus verbatim (or one of three control filler texts, drawn at random, for the control condition), then the full 43-item survey battery as a single structured-JSON-schema request; for this target study specifically, the newsletter-signup item is administered as a genuine second conversational turn, continuing the same conversation with the model's own prior reply included as context.</li>
+</ol></div>
+<div class="b" id="L24" data-from="24" data-to="24"><span class="n">24</span><ol start="5">
+<li>Parse each response against the exact expected JSON key set; responses that fail to parse or are missing expected keys are excluded and logged, not silently retained.</li>
+</ol></div>
+<div class="b" id="L25" data-from="25" data-to="25"><span class="n">25</span><ol start="6">
+<li>Repeat steps 3–5 ten times per persona×condition; average the 10 completions arithmetically into one submitted row per persona (no rounding or thresholding).</li>
+</ol></div>
+<div class="b" id="L26" data-from="26" data-to="26"><span class="n">26</span><ol start="7">
+<li>Compute derived/composite outcome variables per the benchmark's codebook definitions (e.g. funding_perceptions = 100 − funding_5; trust_multidimensional as the mean of its four three-item subscales).</li>
+</ol></div>
+<div class="b" id="L27" data-from="27" data-to="27"><span class="n">27</span><ol start="8">
+<li>Rename/reformat to the Tier 1 submission schema.</li>
+</ol></div>
+<div class="b" id="L28" data-from="28" data-to="28"><span class="n">28</span><ol start="9">
+<li>Pool both source models' full, independently-generated respondent sets by concatenation (not pointwise matching or further averaging), prefixing profile_id per source model to prevent ID collisions — doubles the effective per-condition N relative to either individual entry.</li>
+</ol></div>
+<div class="b" id="L29" data-from="29" data-to="29"><span class="n">29</span><ol start="10">
+<li>Apply a per-intervention correction factor (see G.3) via an additive shift to each scored outcome: every respondent in a given condition is shifted by the same constant, chosen so the condition's mean lands exactly on the corrected treatment effect, while leaving each individual's deviation from their own condition's mean — and therefore within-condition variance — completely unchanged. trust_multidimensional and its four subscale means are recomputed from the corrected raw items afterward, not corrected independently, to guarantee internal consistency by construction.</li>
+</ol></div>
+<div class="b" id="L30" data-from="30" data-to="30"><span class="n">30</span><ul>
+<li><strong>0.5 Coverage ★</strong>: every submission predicts <strong>all 16 interventions and all 13 outcomes</strong> (partial coverage is not accepted). Confirm here: All 16 interventions and all 13 outcomes covered. 19,824 total respondents (the pooled sum of both source models' independent samples), 1,102 per intervention condition, 2,192 in control. Confirmed.</li>
+</ul></div>
+<div class="b" id="L32" data-from="32" data-to="32"><span class="n">32</span><h2>A · Scope of LLM use</h2></div>
+<div class="b" id="L33" data-from="33" data-to="33"><span class="n">33</span><ul>
+<li><strong>A.1 Purpose</strong>: The two generation LLMs (Llama 3.3 70B, Qwen3.6-27B) are used at exactly one pipeline stage each, generating simulated survey responses, identically to their own individual entries. Separately, this entry's post-hoc correction (G.3) was informed by a related but methodologically distinct pipeline from the same team, using three different LLMs (GPT-4o, GPT-5, Claude) in a retrieval-augmented direct-forecasting role for a separate Tier 3 submission — those models did not generate any of this entry's underlying respondent data.</li>
+</ul></div>
+<div class="b" id="L34" data-from="34" data-to="34"><span class="n">34</span><ul>
+<li><strong>A.2 Degree of automation ★</strong>: Fully automated; no human in the loop at generation time. No exceptions.</li>
+</ul></div>
+<div class="b" id="L36" data-from="36" data-to="36"><span class="n">36</span><h2>B · Model / system details (once per model)</h2></div>
+<div class="b" id="L37" data-from="37" data-to="37"><span class="n">37</span><ul>
+<li><strong>B.1–B.6 (Llama 3.3 70B, Qwen3.6-27B)</strong>: Full model identity, access mode, configuration, customization, persistent-memory, and inference-stack details for both source models are documented in this pipeline's other two entries' own registration forms (primary: Qwen3.6-27B; secondary-1: Llama 3.3 70B) — not duplicated here to avoid redundancy. Both models were used with identical configuration to their own individual entries; no configuration differences were introduced for this pooled entry.</li>
+</ul></div>
+<div class="b" id="L38" data-from="38" data-to="38"><span class="n">38</span><ul>
+<li><strong>B.1–B.6 (GPT-4o, GPT-5, Claude)</strong>: These three models, used solely to derive this entry's correction factors (see A.1, G.3), are documented in this team's separate Tier 3 submission's own registration form — not duplicated here, since they generated none of this entry's underlying respondent data.</li>
+</ul></div>
+<div class="b" id="L39" data-from="39" data-to="39"><span class="n">39</span><ul>
+<li><strong>B.7 Ensembles</strong>: Members: Llama 3.3 70B + Qwen3.6-27B (thinking disabled). Aggregation rule: pooling (concatenation of both models' full, independently-generated respondent pools with ID-prefixing to prevent collisions), not pointwise per-persona averaging — chosen specifically because pooling increases submitted variance when source models disagree in central tendency (confirmed empirically: this entry's control-condition variance exceeds both individual models' on every outcome checked), whereas pointwise averaging would shrink it.</li>
+</ul></div>
+<div class="b" id="L41" data-from="41" data-to="41"><span class="n">41</span><h2>C · Prompts</h2></div>
+<div class="b" id="L42" data-from="42" data-to="42"><span class="n">42</span><ul>
+<li><strong>C.1 Exact prompts</strong>: Verbatim text deposited alongside the code (see K.1); constants SYSTEM_PROMPT_TEMPLATE, TARGET_BATTERY_PREAMBLE, TARGET_BATTERY_BLOCKS, NEWSLETTER_OFFER_PROMPT in the pipeline source, rendered per-call via render_survey_battery(). Iteratively refined during development against the Voelkel et al. pilot testbed, then held fixed for the actual target-study generation runs reported here.</li>
+</ul></div>
+<div class="b" id="L43" data-from="43" data-to="43"><span class="n">43</span><ul>
+<li><strong>C.2 System-wide instructions</strong>: "You are simulating a single survey respondent, not an AI assistant. Fully inhabit the persona below and answer every item as that person plausibly would — including if their honest answer is inconsistent, apathetic, or skeptical. Do not moderate, hedge, or soften responses toward a 'balanced' or 'safe' answer. Real respondents show a full range of views, including strongly held ones you may not personally agree with. There are no correct answers." (persona JSON follows, then task framing for the survey battery).</li>
+</ul></div>
+<div class="b" id="L44" data-from="44" data-to="44"><span class="n">44</span><ul>
+<li><strong>C.3 Prompt-design rationale</strong>: The "fully inhabit the persona / don't hedge toward a safe answer" instruction was specifically designed to counter a known failure mode in LLM-simulated survey respondents: alignment-driven flattening of response diversity (under-dispersion relative to real human variance). An explicit "respond with ONLY these keys, no additional keys" instruction was included as a defensive measure against stray extra fields (see the individual source-model entries for each model's own rate of this issue). Structured JSON-schema output was chosen over free text specifically for parsing reliability at scale.</li>
+</ul></div>
+<div class="b" id="L46" data-from="46" data-to="46"><span class="n">46</span><h2>D · Persona / profile construction (Tiers 1–2)</h2></div>
+<div class="b" id="L47" data-from="47" data-to="47"><span class="n">47</span><ul>
+<li><strong>D.1 Profile source</strong>: U.S. General Social Survey (GSS), pooled waves 2018, 2021, 2022, 2024, downloaded via the gssr R package and decoded to real category labels via haven::as_factor() (not raw numeric codes). All six moderator fields (gender, age_band, race, education, income, party) were mapped from GSS's own response categories to the benchmark's exact required category strings, verified directly against the real extracted data rather than assumed from documentation.</li>
+</ul></div>
+<div class="b" id="L48" data-from="48" data-to="48"><span class="n">48</span><ul>
+<li><strong>D.2 Profile verbalization</strong>: Template-based: the six fields are rendered as a compact JSON object embedded directly in the system prompt (not a generated free-text narrative).</li>
+</ul></div>
+<div class="b" id="L49" data-from="49" data-to="49"><span class="n">49</span><ul>
+<li><strong>D.3 Assignment &amp; weighting</strong>: Each source model independently cross-quota matched its own personas to the target study's Table 3 (age×gender and gender×race crosses); the two models' persona pools are entirely independent of one another (not paired or matched across models) and are pooled by simple concatenation (see B.7). Cells with insufficient distinct GSS respondents draw with replacement. An education-skew correction (derived from Voelkel et al.'s published achieved-vs-target recruitment gap) is applied within stratum; no comparable correction was applied to income or party (no equivalent published skew evidence for those fields). A fresh, independent persona draw is generated per condition, per model. Known lossy recodes, disclosed: GSS's education variable has no Master's/Doctorate distinction (both collapse to "Master's degree / Professional degree"); GSS's income brackets do not align exactly with the target study's five brackets and were mapped by bracket-midpoint (three boundary-straddling brackets individually documented in the pipeline source).</li>
+</ul></div>
+<div class="b" id="L51" data-from="51" data-to="51"><span class="n">51</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L52" data-from="52" data-to="52"><span class="n">52</span><ul>
+<li><strong>E.1 Stimulus presentation</strong>: Verbatim; exact intervention texts as extracted from the target study's own questionnaire materials, no paraphrasing. Control-condition respondents receive one of three filler texts, selected at random per respondent, matching the human study's control design.</li>
+</ul></div>
+<div class="b" id="L53" data-from="53" data-to="53"><span class="n">53</span><ul>
+<li><strong>E.2 Survey walk-through</strong>: The full 43-item survey battery is presented as a single structured-JSON-schema request per persona×condition×repeat (not administered item-by-item or in blocks). The newsletter-signup item is administered as a separate, second conversational turn per the human study's own separate-page design. Item presentation order is randomized independently on every single call: both the order of the battery's thematic blocks (e.g. the trust subscales, the institutional-trust block, the policy-support block) and the order of items within each block are freshly shuffled per call, matching the target study's own preregistered practice of randomizing secondary/tertiary outcome block order for human respondents. The JSON response schema itself is kept in a fixed, canonical key order regardless (real human respondents never saw a JSON schema at all — it is a parsing artifact of this pipeline, not part of "item order" as anyone actually experiences it; only the question text a respondent reads is what varies). No attention-check or comprehension-check handling was implemented.</li>
+</ul></div>
+<div class="b" id="L54" data-from="54" data-to="54"><span class="n">54</span><ul>
+<li><strong>E.3 Response elicitation</strong>: Structured JSON output (enforced via the serving engine's response_format=json_object constraint); each survey item returned as a numeric value on its documented scale. donation elicited as an integer 0–10; newsletter elicited as a "Yes"/"No" string, converted to binary at the derived-variable stage. No token log-probabilities used.</li>
+</ul></div>
+<div class="b" id="L56" data-from="56" data-to="56"><span class="n">56</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L57" data-from="57" data-to="57"><span class="n">57</span><ul>
+<li><strong>F.1 Runs &amp; seeds</strong>: 10 independent generation repeats per persona×condition, per source model. No fixed generation-level seed (each source model's own vLLM internal sampling RNG); results are reproducible in distribution under identical settings, not bit-for-bit. Persona construction (the GSS cross-quota draw) draws a fresh, high-entropy seed automatically at the start of each run by default, with genuinely independent child seeds derived per condition and per construction step via numpy's SeedSequence.spawn() mechanism (not one shared seed reused everywhere), independently for each source model. An explicit seed can optionally be supplied for exact reproduction of a specific prior run's persona set on request.</li>
+</ul></div>
+<div class="b" id="L58" data-from="58" data-to="58"><span class="n">58</span><ul>
+<li><strong>F.2 Aggregation rule</strong>: Arithmetic mean across the 10 repeats per persona×condition (identical to each source model's own entry), then pooled by concatenation across the two source models (see B.7), then corrected via the additive per-intervention shift described in G.3 and 0.4.</li>
+</ul></div>
+<div class="b" id="L60" data-from="60" data-to="60"><span class="n">60</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L61" data-from="61" data-to="61"><span class="n">61</span><ul>
+<li><strong>G.1 Human validation</strong>: N/A; no human review of individual model outputs.</li>
+</ul></div>
+<div class="b" id="L62" data-from="62" data-to="62"><span class="n">62</span><ul>
+<li><strong>G.2 Post-processing</strong>: Generation-stage validation is inherited unchanged from the two source entries (Llama: 0/99,120 failures; Qwen3.6-27B-nothink: 11/99,120), since this entry pools their already-validated output rather than generating anew. One additional issue was found and fixed specifically in the submission-format conversion step for this entry: a rare stray artifact field (inherited from Qwen's data, occurring in ~6% of its rows for one field) could, in principle, collide with a rename target and silently produce either a malformed column count or, worse, substitute near-empty artifact data for real values depending on column ordering. Found via direct testing before deposit, not discovered after the fact; fixed by explicitly dropping any column outside the known legitimate schema before renaming, verified against the real data to confirm correct behavior.</li>
+</ul></div>
+<div class="b" id="L63" data-from="63" data-to="63"><span class="n">63</span><ul>
+<li><strong>G.3 Calibration corrections</strong>: Unlike this pipeline's other two entries, this entry's submitted values are corrected, not raw. The correction applies a per-intervention multiplicative factor (range 0.148–0.510 across the 16 conditions) to each condition's raw treatment effect, derived from a related Tier 3 pipeline built by the same team: three LLMs (GPT-4o, GPT-5, Claude) independently produced retrieval-augmented, literature-informed effect-size forecasts for each intervention; the baseline shrinkage constant (0.35) was fit by testing against Voelkel et al. (2025) ground truth (40 predicted/real pairs across 4 outcomes) and found to outperform an initial literature-derived constant (0.56, from Ashokkumar et al.); each condition's individual factor is then this baseline constant adjusted by how strongly the three forecasting models agreed with each other on that specific intervention (higher cross-model agreement → factor closer to the individual estimate; lower agreement → pulled toward the shared baseline).</li>
+</ul></div>
+<div class="b" id="L65" data-from="65" data-to="65"><span class="n">65</span><p>Applied via an additive shift per outcome per condition (see 0.4), not proportional shrinkage, specifically to avoid also shrinking within-condition variance, which a proportional approach would do by the square of the correction factor.</p></div>
+<div class="b" id="L67" data-from="67" data-to="67"><span class="n">67</span><p><strong>Limitations disclosed plainly</strong>: (1) the correction's own validation (against Voelkel) reflects the Tier 3 forecasting pipeline's bias, not this entry's — there is no established basis for assuming a direct-forecasting methodology and a persona-simulation methodology share the same degree of miscalibration, and this has not been independently verified for this entry specifically. (2) The 40-pair Voelkel validation set does not cover this target study's actual 16 conditions, which use different stimuli entirely. (3) One condition (Funding) showed a genuine sign disagreement between this entry's two source models and the correction's own three forecasting models; the correction's multiplicative mechanism can only rescale magnitude, not reverse direction, and does not resolve this disagreement. (4) The resulting corrected magnitudes (mean |ATE| ≈0.8pp, max ≈2.4pp) sit below even the target study's own cited "1–4pp typical for a successful intervention" benchmark; this is a deliberate feature of the correction rather than an error, reflecting a considered judgment that most interventions in an unselected 16-condition battery plausibly show null-to-small real effects, consistent with converging evidence from several independent trust-in-science meta-analyses reviewed during development — but it remains an assumption, not a certainty, and should be read as such.</p></div>
+<div class="b" id="L69" data-from="69" data-to="69"><span class="n">69</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L70" data-from="70" data-to="70"><span class="n">70</span><ul>
+<li><strong>H.1 Fine-tuning data</strong>: N/A; no fine-tuning performed for this entry.</li>
+</ul></div>
+<div class="b" id="L71" data-from="71" data-to="71"><span class="n">71</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora</strong>: N/A for the two generation models (zero-shot). The correction's source pipeline (see G.3) used retrieval-augmented generation; its exact indexed corpus is documented in this team's separate Tier 3 registration form, not duplicated here.</li>
+</ul></div>
+<div class="b" id="L73" data-from="73" data-to="73"><span class="n">73</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L74" data-from="74" data-to="74"><span class="n">74</span><ul>
+<li><strong>I.1 Competing interests ★</strong>: No team member has any competing interest to disclose. In-kind compute access: [team member]'s MareNostrum 5 compute allocation was provided through his position at the Barcelona Supercomputing Center's Computational Social Sciences and Humanities Laboratory, no other in-kind or financial support from LLM-interested entities was received by any team member.</li>
+</ul></div>
+<div class="b" id="L75" data-from="75" data-to="75"><span class="n">75</span><ul>
+<li><strong>I.2 External human data †</strong>: (a) GSS survey waves 2018/2021/2022/2024, used exclusively for persona demographic construction, not as any outcome- or effect-size-informing signal. (b) Voelkel et al. (2026, Nature Climate Change), used for pilot-stage methodological validation during development of both source models (persona pipeline diagnostics, model comparison, within/between-persona variance checks). (c) Voelkel et al. (2025), used directly as the ground-truth validation set for this entry's own correction constant (see G.3) — the only entry in this team's Tier 1 submissions where external human data directly informs the submitted values, rather than validation alone.</li>
+</ul></div>
+<div class="b" id="L76" data-from="76" data-to="76"><span class="n">76</span><ul>
+<li><strong>I.3 Blinding attestation ★</strong> — <strong>mandatory.</strong>: I, [team member], attest on behalf of the team that no team member accessed, solicited, or was shown any human outcome data from this study, including pilots — with one disclosed exception: I attended a 5-minute talk on preliminary results at the Behavioral Clones workshop, Max Planck Institute for Human Development, Berlin, May 2026. Confirmed with the benchmark organizers (J. Pfänder, 20 Aug 2026). No specific results, effect sizes, or outcomes retained; no influence on this submission's design or predictions. No other team member was exposed.</li>
+</ul></div>
+<div class="b" id="L77" data-from="77" data-to="77"><span class="n">77</span><ul>
+<li><strong>I.4 Contamination note †</strong>: See the individual source-model entries (Qwen3.6-27B: cutoff not officially confirmed, best third-party estimate ~October 2025; Llama 3.3 70B: confirmed December 2023) for the two generation models. The three Tier 3 correction-source models' cutoffs are documented in that submission's own registration form.</li>
+</ul></div>
+<div class="b" id="L79" data-from="79" data-to="79"><span class="n">79</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L80" data-from="80" data-to="80"><span class="n">80</span><ul>
+<li><strong>J.1 Design-space search †</strong>: The two source models' own individual selection histories are documented in their respective registration forms (primary, secondary-1) and are not repeated here. Specific to this pooled-and-corrected entry: pooling (rather than pointwise per-persona averaging) was chosen after testing both approaches on the Voelkel pilot testbed and finding pointwise averaging shrinks submitted variance (the opposite of what a diverse-sample submission should want), while pooling increases it when source models disagree in central tendency — confirmed to hold on the real target-study data as well as the pilot data. The correction itself (G.3) was considered as an alternative to submitting raw pooled output; a simpler, uniform (non-per-condition) correction derived from a general, multi-study, multi-model literature finding on LLM-simulated-experiment effect-size inflation was also tested and found to preserve rank-ordering exactly (a property the per-condition correction does not guarantee), but was not selected for this entry in favor of the more granular, cross-model-agreement-weighted approach — this remains a genuinely close, disclosed judgment call between two defensible options, not a clear-cut choice.</li>
+</ul></div>
+<div class="b" id="L82" data-from="82" data-to="82"><span class="n">82</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L83" data-from="83" data-to="83"><span class="n">83</span><ul>
+<li><strong>K.1 Code &amp; materials</strong>: https://github.com/maxpel/team28-t1-secondary5-ensemble-v2. Secrets: none present (no API keys or credentials in the repository). Determinism/seeds: this entry's own construction (pooling + correction) is fully deterministic given its two source files, no additional randomness introduced; see the individual source-model entries' own F.1 for the generation-stage seeding details.</li>
+</ul></div>
+<div class="b" id="L84" data-from="84" data-to="84"><span class="n">84</span><ul>
+<li><strong>K.2 Raw output logs †</strong>: This entry has no generation-stage raw output of its own — it is built entirely from the two source models' already-generated, already-disclosed output (see F.1, F.2, B.7). The complete raw generation logs for both source models are archived separately under this team's other two Tier 1 entries: Llama 3.3 70B, DOI: https://doi.org/10.5281/zenodo.22209902; Qwen3.6-27B (thinking disabled), DOI: https://doi.org/10.5281/zenodo.22208789. Not re-deposited here to avoid redundant duplication of identical data.</li>
+</ul></div>
+<div class="b" id="L85" data-from="85" data-to="85"><span class="n">85</span><ul>
+<li><strong>K.3 Computational resources</strong>: Generation compute for both source models is fully disclosed in their own individual entries' K.3 (not restated here to avoid double-counting). This entry's own incremental cost beyond that is the pooling and correction step, a lightweight post-processing script (seconds of runtime), not a model generation run.</li>
+</ul></div>
+<div class="b" id="L87" data-from="87" data-to="92"><span class="n">87</span><h2>L · Disclosure class</h2>
+<p>Each item above is deposited as <strong>public</strong>, <strong>escrowed</strong> (sealed from the public but available to the
+core team and auditors under confidentiality, with a public SHA-256 hash + timestamp so the lock is
+still verifiable — an embargo with a sunset date is encouraged), or <strong>withheld</strong> (permitted only for
+items marked neither ★ nor †). Your entry's class is set by its <strong>most restricted item</strong> and recorded
+in <code>metadata.json</code> → <code>disclosure_class</code> (and <code>escrow_doi</code> if anything is escrowed):</p></div>
+<div class="b" id="L93" data-from="93" data-to="93"><span class="n">93</span><ul>
+<li><strong>A · Open</strong> — all items public. Full results-table standing; all features enter the design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L94" data-from="94" data-to="94"><span class="n">94</span><ul>
+<li><strong>B · Escrowed</strong> — some items sealed but every item is available to the core team/auditors under confidentiality. Full standing with an <em>escrowed</em> badge; only publicly disclosed features enter the design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L95" data-from="95" data-to="95"><span class="n">95</span><ul>
+<li><strong>C · Sealed</strong> — one or more permitted items withheld even from escrow. Scored and reported with a <em>not independently verifiable</em> flag; excluded from the approach catalogue and design-choice analysis.</li>
+</ul></div>
+<div class="b" id="L97" data-from="97" data-to="98"><span class="n">97</span><p>★ items must always be public (never escrowed or withheld); † items must be at minimum escrowed. Full
+policy: &lt;https://janpfander.github.io/llm_predictions_megastudy/#disclosure&gt;</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

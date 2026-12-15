@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 19c</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 19c</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22216527" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark - method registration form</h1></div>
+<div class="b" id="L3" data-from="3" data-to="3"><span class="n">3</span><p>This registration describes the <code>secondary-2</code> Tier-3 entry from <code>team_X</code>.</p></div>
+<div class="b" id="L5" data-from="5" data-to="5"><span class="n">5</span><h2>0. Approach identity and output</h2></div>
+<div class="b" id="L7" data-from="7" data-to="9"><span class="n">7</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L10" data-from="10" data-to="12"><span class="n">10</span><ul>
+<li><strong>0.2 Summary:</strong> Anthropic Claude Opus 4.6 directly forecast the effect of
+  every intervention on all 13 outcomes using two fixed prompt formulations.
+  The submitted ATE for each cell is the median of the two prompt forecasts.</li>
+</ul></div>
+<div class="b" id="L13" data-from="13" data-to="14"><span class="n">13</span><ul>
+<li><strong>0.3 Tier and family:</strong> Tier 3; single-model direct-effect forecasting;
+  zero-shot structured prompting; prompt-median aggregation.</li>
+</ul></div>
+<div class="b" id="L15" data-from="15" data-to="17"><span class="n">15</span><ul>
+<li><strong>0.4 Pipeline:</strong> extract frozen benchmark materials; create 16 intervention
+  jobs; apply two fixed prompts; collect 13 structured numeric ATEs per request;
+  median-aggregate prompts; reshape and validate the 208-cell prediction file.</li>
+</ul></div>
+<div class="b" id="L18" data-from="18" data-to="18"><span class="n">18</span><ul>
+<li><strong>0.5 Coverage:</strong> 16 interventions x 13 outcomes = 208 complete ATE forecasts.</li>
+</ul></div>
+<div class="b" id="L20" data-from="20" data-to="20"><span class="n">20</span><h2>A. Scope of LLM use</h2></div>
+<div class="b" id="L22" data-from="22" data-to="25"><span class="n">22</span><p>The LLM generated numerical forecasts. Deterministic R code constructed jobs,
+parsed and checkpointed outputs, aggregated prompts, produced diagnostics, and
+wrote the submission. Humans selected the design, prompts, model, and aggregation
+rule but did not edit or select individual ATEs.</p></div>
+<div class="b" id="L27" data-from="27" data-to="27"><span class="n">27</span><h2>B. Model and system details</h2></div>
+<div class="b" id="L29" data-from="29" data-to="30"><span class="n">29</span><ul>
+<li><strong>Model:</strong> <code>anthropic.claude-opus-4-6</code> (Claude Opus 4.6), served through Vertex
+  AI and accessed via the NYU AI Gateway with <code>nalanda</code> and <code>ellmer</code>.</li>
+</ul></div>
+<div class="b" id="L31" data-from="31" data-to="32"><span class="n">31</span><ul>
+<li><strong>Context:</strong> stateless one-turn API calls on August 23, 2026. No context was
+  carried between interventions or prompts; web search and tools were prohibited.</li>
+</ul></div>
+<div class="b" id="L33" data-from="33" data-to="36"><span class="n">33</span><ul>
+<li><strong>Configuration:</strong> temperature 0; one completion per intervention-prompt; seed
+  42 recorded where accepted; structured response with 13 numeric fields. Other
+  sampling and serving settings used route defaults. Hosted replay is not
+  guaranteed and the provider did not expose immutable weight hashes.</li>
+</ul></div>
+<div class="b" id="L37" data-from="37" data-to="38"><span class="n">37</span><ul>
+<li><strong>Customization:</strong> no fine-tuning, retrieval, tools, web search, memory,
+  automated prompt optimization, or local inference.</li>
+</ul></div>
+<div class="b" id="L39" data-from="39" data-to="40"><span class="n">39</span><ul>
+<li><strong>Ensemble:</strong> none across models. The two prompt forecasts for each cell were
+  combined by their median.</li>
+</ul></div>
+<div class="b" id="L42" data-from="42" data-to="42"><span class="n">42</span><h2>C. Prompts</h2></div>
+<div class="b" id="L44" data-from="44" data-to="49"><span class="n">44</span><p>Exact templates are in <code>forecast_pipeline/prompts/</code>. Both define the estimand as
+intervention minus control, provide outcome directions and native scales, stress
+the base rate of small effects after a brief exposure, and permit null or negative
+effects. Placeholders were filled automatically with archived control,
+intervention, and outcome material. No separate team-authored system prompt was
+used beyond provider defaults.</p></div>
+<div class="b" id="L51" data-from="51" data-to="51"><span class="n">51</span><h2>D. Persona construction</h2></div>
+<div class="b" id="L53" data-from="53" data-to="53"><span class="n">53</span><p>Not applicable. This Tier-3 approach did not simulate respondents or personas.</p></div>
+<div class="b" id="L55" data-from="55" data-to="55"><span class="n">55</span><h2>E. Stimulus and survey administration</h2></div>
+<div class="b" id="L57" data-from="57" data-to="60"><span class="n">57</span><p>Intervention and control texts were extracted from frozen organizer materials
+without paraphrasing. Each request presented one intervention, the shared control
+material, and all 13 outcome definitions together. The structured response
+contained one signed ATE in original outcome units for each outcome.</p></div>
+<div class="b" id="L62" data-from="62" data-to="62"><span class="n">62</span><h2>F. Stochasticity and aggregation</h2></div>
+<div class="b" id="L64" data-from="64" data-to="66"><span class="n">64</span><p>Each of 16 interventions used two fixed prompts and one completion per prompt,
+for 32 completion records. The median of the two prompt-level estimates formed
+each submitted cell. Repetition count did not create any cross-model weighting.</p></div>
+<div class="b" id="L68" data-from="68" data-to="68"><span class="n">68</span><h2>G. Validation and post-processing</h2></div>
+<div class="b" id="L70" data-from="70" data-to="73"><span class="n">70</span><p>Humans reviewed prompt previews, technical smoke tests, completeness, and
+content-neutral diagnostics. Failed calls were not imputed. The locked file has
+208 unique, numeric, nonmissing cells with required labels. No predictions were
+manually repaired, excluded, clipped, calibrated, or shrunk.</p></div>
+<div class="b" id="L75" data-from="75" data-to="75"><span class="n">75</span><h2>H. Learning and conditioning</h2></div>
+<div class="b" id="L77" data-from="77" data-to="79"><span class="n">77</span><p>No team fine-tuning or retrieval corpus was used. Request context contained only
+the benchmark study description, control texts, focal intervention, and outcome
+definitions. Proprietary pretraining data are not available to the team.</p></div>
+<div class="b" id="L81" data-from="81" data-to="81"><span class="n">81</span><h2>I. Data inputs, blinding, and interests</h2></div>
+<div class="b" id="L83" data-from="83" data-to="84"><span class="n">83</span><ul>
+<li><strong>Competing interests and funding:</strong> none. No project-specific funding. Model
+  API access was provided without charge through NYU institutional infrastructure.</li>
+</ul></div>
+<div class="b" id="L85" data-from="85" data-to="86"><span class="n">85</span><ul>
+<li><strong>External human data:</strong> no human results, pilots, meta-analyses, or calibration
+  data informed forecasts.</li>
+</ul></div>
+<div class="b" id="L87" data-from="87" data-to="90"><span class="n">87</span><ul>
+<li><strong>Blinding attestation:</strong> We attest that no member of <code>team_X</code> accessed,
+  solicited, or was shown any human outcome data from this study, including
+  pilots, before prediction lock. Signed: <strong>[team member]; [team member]</strong>.
+  Date: <strong>August 24, 2026</strong>.</li>
+</ul></div>
+<div class="b" id="L91" data-from="91" data-to="92"><span class="n">91</span><ul>
+<li><strong>Contamination:</strong> provider training corpora and cutoffs are not fully disclosed;
+  the team has no known evidence of training on benchmark outcomes.</li>
+</ul></div>
+<div class="b" id="L94" data-from="94" data-to="94"><span class="n">94</span><h2>J. Internal selection</h2></div>
+<div class="b" id="L96" data-from="96" data-to="101"><span class="n">96</span><p>This entry holds prompts, inputs, outcome coding, and aggregation fixed relative
+to the team's primary consensus while varying the model contributor. Several
+routes were tested for technical feasibility and descriptive comparison without
+human outcomes. Claude Opus 4.6 was preselected as the Anthropic contributor to
+the primary model-family roster and is reported separately here to permit a
+controlled single-model comparison.</p></div>
+<div class="b" id="L103" data-from="103" data-to="103"><span class="n">103</span><h2>K. Reproducibility and frozen artifacts</h2></div>
+<div class="b" id="L105" data-from="105" data-to="109"><span class="n">105</span><p>Code, exact prompts, extracted inputs, archived structured responses, derived
+outputs, and the report are deposited in this repository. The run used R 4.5.1,
+<code>nalanda</code> 0.0.2.2, <code>ellmer</code> 0.4.0, <code>dplyr</code> 1.2.1, and <code>readr</code> 2.2.0. Credentials
+are excluded. Scripts 03 and 04 rebuild the prediction and report without model
+calls; script 02 defaults to preview mode with calls disabled.</p></div>
+<div class="b" id="L111" data-from="111" data-to="114"><span class="n">111</span><p>The 32 deposited completion records and their row-level prompt, model, task,
+configuration, and call-date provenance are retained in
+<code>forecast_pipeline/outputs/raw/model_responses.csv</code>. Its size, SHA-256 hash, and
+UTC modification time are recorded in <code>forecast_pipeline/outputs/raw_output_sha256.csv</code>.</p></div>
+<div class="b" id="L116" data-from="116" data-to="117"><span class="n">116</span><p>The run required 32 locked completion records. The gateway export reports 112,462
+input and 3,890 output tokens for these 32 Claude Opus 4.6 requests.</p></div>
+<div class="b" id="L119" data-from="119" data-to="119"><span class="n">119</span><h2>L. Disclosure class</h2></div>
+<div class="b" id="L121" data-from="121" data-to="125"><span class="n">121</span><p>Intended Class A (open): method, prompts, code, predictions, and structured model
+responses will be public. The gateway export reports a nominal provider cost of
+approximately US$0.66 for the 32 model requests. This is an API cost estimate,
+not labor or institutional overhead, and was not billed to the team. No material
+requires escrow or withholding.</p></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>

@@ -14,6 +14,9 @@ manuscript*
 
 
 data/
+# the explorer's data must go online (the pattern above would silently drop it)
+!explorer/data/
+!docs/explorer/data/
 
 # analysis/old/ outputs are derived from gitignored real data; keep the script,
 # not the artifacts.

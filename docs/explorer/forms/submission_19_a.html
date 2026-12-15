@@ -1,0 +1,318 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Registration form of Submission 19a</title><style>
+body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1b19;background:#f6f6f3;margin:0}
+main{max-width:800px;margin:0 auto;padding:20px 18px 80px}
+.top{border-bottom:1px solid #d8d8d2;padding-bottom:12px;margin-bottom:18px;font-size:14px;color:#55554f}
+.top b{display:block;font-size:19px;color:#1b1b19}
+.b{position:relative;scroll-margin-top:16px;padding:1px 6px;margin:0 -6px;border-radius:4px}
+.b>ul,.b>ol,.b>p{margin:.35em 0}
+.b:target,.b.hit{background:#fff3c4}
+.b .n{position:absolute;left:-44px;width:36px;text-align:right;font-size:11px;color:#a0a09a;top:5px}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #d8d8d2;padding:3px 7px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:#ecece7;padding:8px;border-radius:4px;font-size:13px}code{font-size:.92em}
+a{color:#0b57d0}
+@media (max-width:900px){.b .n{display:none}}
+@media (prefers-color-scheme:dark){body{background:#17171a;color:#e8e8e4}.top{color:#a8a8a2;border-color:#3a3a3f}.top b{color:#e8e8e4}
+.b:target,.b.hit{background:#4a4010}td,th{border-color:#3a3a3f}pre{background:#24242a}a{color:#8ab4f8}}
+</style><link rel="stylesheet" href="../css/site_forms.css"></head><body><div class="site-bar"><a class="site-home" href="../../index.html">The Silicon Sample Benchmark</a><a class="site-back" href="../../index.html">Back to the website</a></div><main><div class="top"><b>Registration form of Submission 19a</b>The form as the team deposited it, unchanged. Line numbers stand in the margin. <a href="https://doi.org/10.5281/zenodo.22216268" target="_blank" rel="noopener noreferrer">Public deposit on Zenodo</a>.</div><div class="b" id="L1" data-from="1" data-to="1"><span class="n">1</span><h1>Silicon Sample Benchmark — method registration form</h1></div>
+<div class="b" id="L3" data-from="3" data-to="3"><span class="n">3</span><p>This registration describes one primary Tier-3 entry from <code>team_X</code>.</p></div>
+<div class="b" id="L5" data-from="5" data-to="5"><span class="n">5</span><hr /></div>
+<div class="b" id="L7" data-from="7" data-to="7"><span class="n">7</span><h2>0 · Approach identity and output</h2></div>
+<div class="b" id="L9" data-from="9" data-to="12"><span class="n">9</span><p><strong>0.1 Team ★</strong> — The team is named in its public deposit.</p></div>
+<div class="b" id="L13" data-from="13" data-to="19"><span class="n">13</span><ul>
+<li><strong>0.2 Plain-language summary ★</strong> — This entry asks three language models from
+  different developer families to forecast the effects of each study
+  intervention directly. Each model sees the intervention, neutral-control
+  material, outcome definitions, and native response scales. Two fixed prompt
+  formulations elicit signed average treatment effects. Repeated forecasts are
+  combined within prompts and models before the three developer families are
+  given equal weight in a median consensus.</li>
+</ul></div>
+<div class="b" id="L20" data-from="20" data-to="22"><span class="n">20</span><ul>
+<li><strong>0.3 Submission tier &amp; approach family ★</strong> — Tier 3; automated direct-effect
+  forecasting; three-family LLM ensemble; zero-shot structured prompting;
+  hierarchical median consensus.</li>
+</ul></div>
+<div class="b" id="L23" data-from="23" data-to="33"><span class="n">23</span><ul>
+<li><strong>0.4 Pipeline diagram</strong> — (1) Extract the 16 intervention texts, three
+  neutral-control texts, and 13 scored outcome definitions from the frozen
+  benchmark template. (2) Construct one intervention-level job per condition.
+  (3) Insert the same study description, control material, outcome definitions,
+  and one intervention into each of two fixed prompt templates. (4) Obtain 13
+  numeric ATE fields through a structured response schema. (5) Save every
+  completion and a resumable checkpoint. (6) Take the median across completions
+  within prompt and intervention, then across prompts within model. (7) Assign
+  each selected model to its developer family and take the median across the
+  three equally weighted families. (8) Reshape the consensus to the required
+  <code>condition, outcome, ate</code> Tier-3 file and verify complete coverage.</li>
+</ul></div>
+<div class="b" id="L34" data-from="34" data-to="36"><span class="n">34</span><ul>
+<li><strong>0.5 Coverage ★</strong> — Complete coverage: 16 interventions × 13 outcomes = 208
+  ATE point predictions, each relative to the shared control condition. Every
+  intervention–outcome pair occurs exactly once; there are no missing values.</li>
+</ul></div>
+<div class="b" id="L38" data-from="38" data-to="38"><span class="n">38</span><h2>A · Scope of LLM use</h2></div>
+<div class="b" id="L40" data-from="40" data-to="42"><span class="n">40</span><ul>
+<li><strong>A.1 Purpose</strong> — LLMs generate the numerical ATE forecasts. Deterministic R
+  code performs job construction, structured parsing, validation, checkpoint
+  collection, hierarchical aggregation, diagnostics, and file creation.</li>
+</ul></div>
+<div class="b" id="L43" data-from="43" data-to="46"><span class="n">43</span><ul>
+<li><strong>A.2 Degree of automation ★</strong> — Prediction generation and aggregation were
+  fully automated, with no human editing or selection of individual ATEs.
+  Humans selected the design, prompts, model roster, and aggregation rule and
+  inspected content-neutral smoke tests and completeness diagnostics.</li>
+</ul></div>
+<div class="b" id="L48" data-from="48" data-to="48"><span class="n">48</span><h2>B · Model / system details (once per model)</h2></div>
+<div class="b" id="L50" data-from="50" data-to="56"><span class="n">50</span><ul>
+<li><strong>B.1 Model name(s)</strong> — Primary contributors were:
+  (1) <code>anthropic.claude-opus-4-6</code> (Anthropic Claude Opus 4.6, served through
+  Vertex AI); (2) <code>gemini-3.1-pro-preview</code> (Google Gemini 3.1 Pro Preview,
+  served through Vertex AI); and (3) <code>@gpt-5-mini/gpt-5-mini</code> (OpenAI
+  GPT-5-mini, served through Azure OpenAI). All were accessed through the NYU AI
+  Gateway. The hosted routes did not expose immutable weight hashes; route
+  names and call dates are therefore part of the archived provenance.</li>
+</ul></div>
+<div class="b" id="L57" data-from="57" data-to="61"><span class="n">57</span><ul>
+<li><strong>B.2 Access &amp; context mode</strong> — API access through the NYU AI Gateway
+  (<code>https://ai-gateway.apps.cloud.rt.nyu.edu/v1/</code>) using <code>nalanda</code> and <code>ellmer</code>.
+  Calls were made on August 23, 2026. Each intervention–prompt–completion was a
+  stateless one-turn request; context was not carried between interventions or
+  prompt variants. Web search and tools were prohibited in the prompts.</li>
+</ul></div>
+<div class="b" id="L62" data-from="62" data-to="71"><span class="n">62</span><ul>
+<li><strong>B.3 Configuration</strong> — Claude Opus 4.6: configured temperature 0, one
+  completion per intervention and prompt. Gemini 3.1 Pro Preview: configured
+  temperature 0, one completion per intervention and prompt. GPT-5-mini: five
+  completions per intervention and prompt; sampling temperature was not
+  user-controllable through the route, and the gateway-compatible configuration
+  value was 1. A seed value of 42 was recorded in the model configuration where
+  accepted, but deterministic replay is not guaranteed for hosted endpoints.
+  Top-p, top-k, maximum output tokens, penalties, stop sequences, and reasoning
+  effort were not manually overridden and therefore used route/provider
+  defaults. The response schema constrained output to 13 numeric fields.</li>
+</ul></div>
+<div class="b" id="L72" data-from="72" data-to="75"><span class="n">72</span><ul>
+<li><strong>B.4 Customization</strong> — No fine-tuning, RAG, automated prompt optimization,
+  tools, web search, or agentic scaffolding. The only scaffolding was the fixed
+  prompt text, structured numeric schema, checkpointing, and deterministic
+  aggregation code.</li>
+</ul></div>
+<div class="b" id="L76" data-from="76" data-to="76"><span class="n">76</span><ul>
+<li><strong>B.5 Persistent memory</strong> — None. Every request was stateless.</li>
+</ul></div>
+<div class="b" id="L77" data-from="77" data-to="79"><span class="n">77</span><ul>
+<li><strong>B.6 Inference stack</strong> — N/A for local inference. All three models were
+  remotely hosted commercial endpoints; quantization and serving hardware were
+  not exposed.</li>
+</ul></div>
+<div class="b" id="L80" data-from="80" data-to="86"><span class="n">80</span><ul>
+<li><strong>B.7 Ensembles</strong> — For each intervention–outcome cell, medians were taken in
+  this order: completions within prompt; the two prompt-level values within
+  model; models within developer family; and the three family values into the
+  final consensus. There was one selected model in each family, so Anthropic,
+  Google, and OpenAI each received one equal final vote. Five GPT-5-mini
+  completions improved the stability of that component without increasing the
+  OpenAI family's final weight.</li>
+</ul></div>
+<div class="b" id="L88" data-from="88" data-to="88"><span class="n">88</span><h2>C · Prompts</h2></div>
+<div class="b" id="L90" data-from="90" data-to="97"><span class="n">90</span><ul>
+<li><strong>C.1 Exact prompts</strong> — The two verbatim templates are deposited as
+  <code>forecast_pipeline/prompts/tier3_direct_forecast_v1.txt</code> and
+  <code>forecast_pipeline/prompts/tier3_direct_forecast_v2.txt</code>. They were developed
+  before the final three-model run. Revisions were based on task interpretation,
+  schema completeness, conservative-calibration rationale, and content-neutral
+  smoke-test behavior, never on hidden human outcomes. Placeholders were filled
+  automatically with the archived control text, intervention text, and outcome
+  definitions.</li>
+</ul></div>
+<div class="b" id="L98" data-from="98" data-to="102"><span class="n">98</span><ul>
+<li><strong>C.2 System-wide instructions</strong> — No separate team-authored system prompt was
+  used beyond provider defaults and the user prompt templates. The prompts
+  instructed models to return all 13 numeric fields, avoid external tools and
+  information, allow null or unintended effects, respect direction and native
+  scales, and omit uncertainty intervals.</li>
+</ul></div>
+<div class="b" id="L103" data-from="103" data-to="108"><span class="n">103</span><ul>
+<li><strong>C.3 Prompt-design rationale</strong> — Two differently worded but substantively
+  aligned prompts reduce dependence on a single elicitation framing. Both
+  define the estimand explicitly as intervention minus control, foreground the
+  base rate of small effects from one brief exposure, distinguish proximal from
+  distal outcomes, and remind models that negative or null effects are
+  possible. Median aggregation limits the influence of an extreme generation.</li>
+</ul></div>
+<div class="b" id="L110" data-from="110" data-to="110"><span class="n">110</span><h2>D · Persona / profile construction (Tiers 1–2)</h2></div>
+<div class="b" id="L112" data-from="112" data-to="113"><span class="n">112</span><ul>
+<li><strong>D.1 Profile source</strong> — N/A. This is a Tier-3 direct forecast; no personas or
+  synthetic respondents were constructed.</li>
+</ul></div>
+<div class="b" id="L114" data-from="114" data-to="114"><span class="n">114</span><ul>
+<li><strong>D.2 Profile verbalization</strong> — N/A.</li>
+</ul></div>
+<div class="b" id="L115" data-from="115" data-to="115"><span class="n">115</span><ul>
+<li><strong>D.3 Assignment &amp; weighting</strong> — N/A.</li>
+</ul></div>
+<div class="b" id="L117" data-from="117" data-to="117"><span class="n">117</span><h2>E · Stimulus and survey administration</h2></div>
+<div class="b" id="L119" data-from="119" data-to="125"><span class="n">119</span><ul>
+<li><strong>E.1 Stimulus presentation</strong> — Intervention and control texts were extracted
+  from the organizers' frozen questionnaire materials without paraphrasing.
+  Each direct-forecast request displayed one complete intervention together
+  with all three neutral control versions as the shared control material. For
+  the state-adaptive extreme-weather condition, the source intervention field
+  retained the complete state-to-case mapping and possible texts so the model
+  could forecast the population-average effect rather than one state's effect.</li>
+</ul></div>
+<div class="b" id="L126" data-from="126" data-to="129"><span class="n">126</span><ul>
+<li><strong>E.2 Survey walk-through</strong> — N/A as a respondent simulation. All 13 outcome
+  definitions and scales were presented together in a single direct-forecast
+  request for each intervention; no item-by-item conversation, attention check,
+  or context carry-over was used.</li>
+</ul></div>
+<div class="b" id="L130" data-from="130" data-to="131"><span class="n">130</span><ul>
+<li><strong>E.3 Response elicitation</strong> — Structured output with exactly 13 numeric
+  fields, one signed ATE in original units for every scored outcome.</li>
+</ul></div>
+<div class="b" id="L133" data-from="133" data-to="133"><span class="n">133</span><h2>F · Stochasticity and aggregation</h2></div>
+<div class="b" id="L135" data-from="135" data-to="140"><span class="n">135</span><ul>
+<li><strong>F.1 Runs &amp; seeds</strong> — Each of 16 interventions was run through two fixed
+  prompts. Claude Opus 4.6 and Gemini 3.1 Pro Preview each contributed one
+  completion per intervention and prompt (32 each). GPT-5-mini contributed five
+  completions per intervention and prompt (160), for 224 primary completion
+  records. Seed 42 was requested/recorded where supported. Hosted endpoints may
+  still change or be nondeterministic; raw outputs and checkpoints are archived.</li>
+</ul></div>
+<div class="b" id="L141" data-from="141" data-to="144"><span class="n">141</span><ul>
+<li><strong>F.2 Aggregation rule</strong> — Median at every hierarchical level: completions
+  within prompt, prompts within model, models within family, then families into
+  the consensus. No completion or model was weighted by cost, repetition count,
+  apparent agreement, or forecast magnitude.</li>
+</ul></div>
+<div class="b" id="L146" data-from="146" data-to="146"><span class="n">146</span><h2>G · Validation &amp; post-processing</h2></div>
+<div class="b" id="L148" data-from="148" data-to="151"><span class="n">148</span><ul>
+<li><strong>G.1 Human validation</strong> — Humans reviewed prompt previews, low-cost smoke
+  tests, route failures, completeness, and aggregate diagnostic plots. No human
+  benchmark outcomes were available. Individual ATEs were not manually edited,
+  approved, removed, or reweighted.</li>
+</ul></div>
+<div class="b" id="L152" data-from="152" data-to="158"><span class="n">152</span><ul>
+<li><strong>G.2 Post-processing</strong> — <code>ellmer</code> validated the 13 numeric response fields.
+  <code>nalanda</code> checkpointed successful workflow units, permitted safe resumption,
+  and recorded provenance. Failed units were not silently imputed; the final
+  primary roster was required to have complete results. Tier-3 ATEs are
+  differences and were not clipped to outcome endpoints. The final file was
+  checked for 208 unique cells, required labels, numeric values, and no missing
+  entries. No manual repairs or exclusions were applied.</li>
+</ul></div>
+<div class="b" id="L159" data-from="159" data-to="162"><span class="n">159</span><ul>
+<li><strong>G.3 Calibration corrections</strong> — None. The submitted primary forecast is the
+  unscaled hierarchical median consensus. A previously discussed GPT-4-derived
+  <code>0.56</code> shrinkage factor was retained only as a labeled internal sensitivity
+  file and was not applied to this entry.</li>
+</ul></div>
+<div class="b" id="L164" data-from="164" data-to="164"><span class="n">164</span><h2>H · Learning and conditioning components</h2></div>
+<div class="b" id="L166" data-from="166" data-to="166"><span class="n">166</span><ul>
+<li><strong>H.1 Fine-tuning data</strong> — N/A. No team fine-tuning was performed.</li>
+</ul></div>
+<div class="b" id="L167" data-from="167" data-to="172"><span class="n">167</span><ul>
+<li><strong>H.2 Context &amp; retrieval corpora</strong> — No retrieval or literature corpus was
+  used. Request context consisted only of the benchmark's study description,
+  neutral control texts, focal intervention text, and outcome definitions,
+  all archived under <code>forecast_pipeline/inputs/</code> and in the unchanged benchmark
+  template. The underlying commercial models' proprietary pretraining corpora
+  are not available to the team.</li>
+</ul></div>
+<div class="b" id="L174" data-from="174" data-to="174"><span class="n">174</span><h2>I · Data inputs, blinding, and competing interests</h2></div>
+<div class="b" id="L176" data-from="176" data-to="178"><span class="n">176</span><ul>
+<li><strong>I.1 Competing interests ★</strong> — None. No funding was provided specifically
+  for this project. Access to commercial model APIs was provided free of charge
+  through the NYU AI Gateway as in-kind institutional infrastructure.</li>
+</ul></div>
+<div class="b" id="L179" data-from="179" data-to="182"><span class="n">179</span><ul>
+<li><strong>I.2 External human data †</strong> — No external human dataset, published effect
+  estimate, pilot result, meta-analysis, or calibration dataset was supplied to
+  the models or used to fit the submitted forecasts. General knowledge encoded
+  in proprietary model pretraining is not enumerable by the team.</li>
+</ul></div>
+<div class="b" id="L183" data-from="183" data-to="186"><span class="n">183</span><ul>
+<li><strong>I.3 Blinding attestation ★</strong> — “I attest that no member of team_X accessed,
+  solicited, or was shown any human outcome data from this study, including
+  pilots, before the prediction lock.” Signatures: <strong>[team member]; [team member]</strong>. Date: <strong>August 24, 2026</strong>.</li>
+</ul></div>
+<div class="b" id="L187" data-from="187" data-to="191"><span class="n">187</span><ul>
+<li><strong>I.4 Contamination note †</strong> — The exact training cutoff and corpus contents
+  of the three hosted model routes were not disclosed to the team. The team has
+  no known evidence that a model was trained on this benchmark's public
+  preregistration or materials. The benchmark texts deliberately supplied in
+  each request are fully documented and are not treated as contamination.</li>
+</ul></div>
+<div class="b" id="L193" data-from="193" data-to="193"><span class="n">193</span><h2>J · Internal selection procedure</h2></div>
+<div class="b" id="L195" data-from="195" data-to="209"><span class="n">195</span><ul>
+<li><strong>J.1 Design-space search †</strong> — The primary roster was fixed as one capable
+  representative from each of Anthropic, Google, and OpenAI before the final
+  aggregation: Claude Opus 4.6, Gemini 3.1 Pro Preview, and GPT-5-mini. Two fixed
+  prompts and the hierarchical median rule were also fixed before the final
+  three-model aggregation. Eight models produced complete diagnostic runs:
+  Claude Haiku 4.5, Claude Opus 4.6, Gemini 2.5 Flash-Lite, Gemini 2.5 Pro,
+  Gemini 3.1 Flash-Lite, Gemini 3.1 Pro Preview, GPT-4o-mini, and GPT-5-mini. A
+  GPT-OSS-120B route was attempted during technical testing but failed and did
+  not contribute forecasts. Internal validation used only route availability,
+  structured-schema success, full-cell completeness, resumability, cost, and
+  descriptive agreement/sensitivity diagnostics against the other synthetic
+  forecasts. No human outcome or pilot data were used, and disagreement with
+  other models was not used to remove a preselected primary model. The
+  exploratory response records are deposited separately from the primary
+  records so this search remains auditable.</li>
+</ul></div>
+<div class="b" id="L211" data-from="211" data-to="211"><span class="n">211</span><h2>K · Reproducibility &amp; frozen artifacts</h2></div>
+<div class="b" id="L213" data-from="213" data-to="220"><span class="n">213</span><ul>
+<li><strong>K.1 Code &amp; materials</strong> — Generation and aggregation code, exact prompts,
+  configuration, extracted inputs, derived outputs, and the human-readable
+  primary report are deposited in this repository under <code>forecast_pipeline/</code>:
+  &lt;https://github.com/centerconflictcooperation/silicon-sample-team16-primary-consensus&gt;.
+  The run used R 4.5.1, <code>nalanda</code> 0.0.2.2, <code>ellmer</code> 0.4.0, <code>dplyr</code> 1.2.1,
+  <code>readr</code> 2.2.0, and <code>rmarkdown</code> 2.31. Credentials and gateway tokens are not
+  deposited. Seed and route settings are recorded in <code>config/models.csv</code> and
+  the response provenance.</li>
+</ul></div>
+<div class="b" id="L221" data-from="221" data-to="230"><span class="n">221</span><ul>
+<li><strong>K.2 Raw output logs †</strong> — Two deposited CSVs separate the 224 primary
+  completion records from 160 exploratory full-run records under
+  <code>forecast_pipeline/outputs/raw/</code>. They retain the structured forecasts and
+  row-level model, prompt, completion, task, configuration, and call-date
+  provenance needed to reproduce aggregation and diagnostics without repeating
+  model calls. File sizes, SHA-256 hashes, and UTC modification times are
+  recorded in <code>forecast_pipeline/outputs/raw_output_sha256.csv</code>. Temporary
+  smoke-run and resumability checkpoints were excluded from the clean release
+  because they duplicate retained responses and are not inputs to the submitted
+  prediction.</li>
+</ul></div>
+<div class="b" id="L231" data-from="231" data-to="245"><span class="n">231</span><ul>
+<li><strong>K.3 Computational resources</strong> — The submitted primary ensemble contains 224
+  full-run completion records: 32 Claude Opus 4.6, 32 Gemini 3.1 Pro Preview,
+  and 160 GPT-5-mini. The NYU Gateway/Portkey export identified 427
+  benchmark-related requests over the full development and execution workflow,
+  including primary, exploratory, smoke-test, retry, and failed-route activity.
+  Of these, 417 succeeded and 10 failed without recorded token usage.
+  Successful requests consumed 1,230,196 input tokens and 349,721 output tokens
+  (1,579,917 total). The Portkey export's cent-denominated cost values sum to a
+  nominal provider cost of <strong>US$3.5629788</strong> for the 427 benchmark-related
+  requests (US$3.5632102 across all 443 exported requests), consistent with the
+  dashboard's rounded US$3.60 total. This cost was borne through the NYU AI
+  Gateway and was not billed to the team. Benchmark-related requests ran from
+  17:34:27 to 21:58:09 UTC on August 23, 2026, a 4.39-hour wall-clock window.
+  Execution used at most four active requests and a 60-request-per-minute limit,
+  with a 600-second timeout and up to three tries.</li>
+</ul></div>
+<div class="b" id="L247" data-from="247" data-to="247"><span class="n">247</span><h2>L · Disclosure class</h2></div>
+<div class="b" id="L249" data-from="249" data-to="253"><span class="n">249</span><ul>
+<li><strong>Disclosure class</strong> — Intended Class A (open): method, prompts, code,
+  predictions, and primary and exploratory structured outputs will be public in
+  the released repository. A repository scan found no API keys, authorization
+  headers, passwords, or other deposited secrets. No material requires escrow
+  or withholding.</li>
+</ul></div></main><script>
+// a link to a line inside a block marks the block that holds the line
+(function(){var m=location.hash.match(/^#L(\d+)$/);if(!m)return;var n=+m[1],hit=null;
+document.querySelectorAll('.b').forEach(function(b){if(+b.dataset.from<=n&&n<=+b.dataset.to)hit=b;});
+if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'center'});}})();
+</script></body></html>
