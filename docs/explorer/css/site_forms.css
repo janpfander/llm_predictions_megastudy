@@ -22,3 +22,5 @@ main { overflow-wrap: anywhere; }
 table { display: block; max-width: 100%; overflow-x: auto; }
 pre { max-width: 100%; white-space: pre; }
 img { max-width: 100%; height: auto; }
+/* a text diagram that the form build turned into one inline code span keeps its line breaks */
+p > code:only-child { display: block; white-space: pre; overflow-x: auto; padding: 6px 8px; background: #0E0922; border-radius: 4px; }

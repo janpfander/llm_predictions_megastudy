@@ -502,7 +502,7 @@
   EX.formLink = function (sub, text, line) {
     if (!sub || EX.isPublic) return null;
     return h('a', { class: 'deposit-link', href: 'forms/' + sub.id + '.html' + (line ? '#L' + line : ''), target: '_blank', rel: 'noopener',
-      'data-tip': 'Opens the registration form of ' + sub.label + ' as the team deposited it, in a new tab. The form names its authors.' }, text || 'Registration form');
+      'data-tip': 'Opens the registration form of ' + sub.label + ' as the team deposited it, in a new tab. Names and contact details are masked on this website. The deposit names the team.' }, text || 'Registration form');
   };
   EX.capabilityNote = 'The capability index is the Epoch Capabilities Index of the main model of a submission. For a submission with several models it refers to the first model listed.';
 

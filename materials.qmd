@@ -3,6 +3,7 @@ title: "Submission template"
 subtitle: "A working repository that holds your whole modelling approach"
 toc: false
 css: tournament.css
+code-tools: false
 ---
 
 All working materials — the survey, the codebook, example submissions, the reporting checklist, and

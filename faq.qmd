@@ -2,6 +2,7 @@
 title: "FAQ"
 subtitle: "Frequently asked questions about participating in the Silicon Sample Benchmark"
 css: tournament.css
+code-tools: false
 ---
 
 Answers to the questions teams ask when they first read the [call for participation](call.qmd), the [benchmark preregistration](preregistration_benchmark.qmd), and the [submission template](https://github.com/janpfander/silicon-sample-submission). Hands-on, file-level questions (condition code names, control filler texts, missing cells, output logs, licensing) are answered in the template repository's [`FAQ.md`](https://github.com/janpfander/silicon-sample-submission/blob/main/FAQ.md). Where documents overlap, the call is canonical for the procedure and the preregistration for the analysis.
