@@ -38,7 +38,7 @@ format:
     <div class="cell"><div class="num">66</div><div class="lbl">Submissions</div></div>
     <div class="cell"><div class="num">16</div><div class="lbl">Interventions to increase trust in climate scientists</div></div>
     <div class="cell"><div class="num">13</div><div class="lbl">Preregistered outcomes, including behavioral measures</div></div>
-    <div class="cell"><div class="num">26,951</div><div class="lbl">Participants in the full human megastudy, all conditions</div></div>
+    <div class="cell"><div class="num">21,602</div><div class="lbl">Participants</div></div>
   </div>
 </header>
 
@@ -48,24 +48,20 @@ format:
   <div class="sec-head"><span class="no">01</span><h2>What we did</h2></div>
   <div class="steps">
     <div class="step">
-      <span class="k">1 · The megastudy</span>
-      <h4>One experiment, many interventions</h4>
-      <p>A large online experiment in the United States tested interventions meant to increase trust in climate scientists. The benchmark covers 16 of them, all text-based, and the control condition. Participants read one text, or a neutral control text, and then answered the outcome measures.</p>
+      <span class="k">1</span>
+      <p>The megastudy tested 16 short texts meant to strengthen trust in climate scientists. 21,602 adults in the United States each read one of these texts, or a control text on an unrelated topic, and then answered questions on 13 outcomes, from trust in climate scientists to a small donation.</p>
     </div>
     <div class="step">
-      <span class="k">2 · Locked predictions</span>
-      <h4>Teams predict the results</h4>
-      <p>Teams chose any approach based on AI: simulated survey respondents, simulated group means, or direct forecasts of the effects. Each team registered its method on a structured form and deposited its predictions with a time stamp.</p>
+      <span class="k">2</span>
+      <p>Before anyone knew the results, 26 teams predicted them with large language models. Each team chose its own approach. Some simulated individual survey respondents, others asked a model for the effects directly. Every team described its method on a registration form and deposited its predictions with a time stamp.</p>
     </div>
     <div class="step">
-      <span class="k">3 · Human data</span>
-      <h4>Data held back</h4>
-      <p>Only the research lead had access to the human data before the deadline. Preliminary results were shown in talks that the benchmark preregistration discloses, and the teams declared whether a member attended one. Two submissions were deposited after a public talk on the full human results, and the explorer marks them.</p>
+      <span class="k">3</span>
+      <p>Until the deadline on 31 August 2026, only the project lead had seen the human data. Preliminary results came up in a few talks, which the preregistration lists, and the teams told us whether any of their members had attended. Two submissions arrived after a public talk on the full results. The explorer marks them.</p>
     </div>
     <div class="step">
-      <span class="k">4 · Scoring</span>
-      <h4>One plan for every submission</h4>
-      <p>Every submission was scored with the analysis plan of the benchmark preregistration. The main measure is the correlation between predicted and observed effects, across all 208 effects of the 16 interventions on the 13 outcomes.</p>
+      <span class="k">4</span>
+      <p>We then scored every submission in the same way, as set out in the benchmark preregistration. The main score is the correlation between the predicted and the observed effects of all 16 texts on all 13 outcomes, 208 effects in total.</p>
     </div>
   </div>
 </section>
