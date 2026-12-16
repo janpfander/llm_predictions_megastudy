@@ -45,6 +45,12 @@ listing:
         subtitle: Assistant Professor, Stanford University, *United States*
         sortby: "4"
 
+      - image: images/madalina.jpg
+        path: https://profiles.stanford.edu/madalina-vlasceanu
+        title: "[Madalina Vlasceanu](https://profiles.stanford.edu/madalina-vlasceanu)"
+        subtitle: Assistant Professor, Stanford Doerr School of Sustainability, *United States*
+        sortby: "4b"
+
     type: grid
     image-height: 325px
     grid-columns: 3
