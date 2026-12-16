@@ -1,17 +1,24 @@
 ---
-title: |
-  The Silicon Sample Benchmark: results
-# Conference "The Silicon Sample Benchmark: results", online, 17 December 2026, 18:00 to 20:00 CET.
-# Slot "The benchmark and its results", 18:20, 15 min and 15 min questions.
-# Section titles only so far.
-# Kept out of the website render by the line "!slides/2026-12-17_conference/" in _quarto.yml.
-# Self-contained HTML (embed-resources). Press S for speaker notes.
+title: "Can AI predict the results of an experiment before they are known?"
+subtitle: "The Silicon Sample Benchmark: results"
 author: Jan Pfänder
 date: 2026-12-17
 date-format: "D MMMM YYYY"
+# Conference "The Silicon Sample Benchmark: results", online, 17 December 2026.
+# Slot "The benchmark and its results", 18:20 CET, 15 min and 15 min questions.
+# Numbers: slide_data.R (run first). Figures: figures.R. Typed by hand, from the
+# manuscript draft of 2026-12-16: results of other studies, fielding dates, the two
+# slides "Model and information" (pairs of models) and "What if we only know the
+# outcomes?", and a few numbers in the notes (0.48 and 0.46 without the failed run,
+# 0.70 and 0.68 in the simulation, 0.36 over 200 halves).
+# Press S for speaker notes. The notes are part of the published html.
 format:
   revealjs:
     theme: [dark, custom.scss]
+    css: fonts.css
+    width: 1280
+    height: 720
+    margin: 0.06
     smaller: true
     slide-number: true
     progress: true
@@ -19,41 +26,872 @@ format:
     history: false
     include-after-body: section-label.html
 toc: false
-bibliography: ../../bibliography.bib
+bibliography: references.bib
+execute:
+  echo: false
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    dev: ragg_png
+    dpi: 180
+    dev.args:
+      bg: "#160F2E"
 ---
+
+```{r}
+#| label: setup
+#| include: false
+source("figures.R")
+s <- readRDS("slide_data.rds")
+n <- s$n
+fc <- n$kind$Forecasts
+pe <- n$kind$Personas
+big <- function(x) format(x, big.mark = ",")
+pct <- function(x) sprintf("%.0f%%", 100 * x)
+f3  <- function(x) sprintf("%.3f", x)
+ci  <- function(x) paste(f2(x[1]), "to", f2(x[2]))
+cap <- function(inf, what) {
+  s$scores |> filter(kind == "Forecasts", capable, informed == inf) |>
+    summarise(n = n(), r = mean(pearson_r), beta = mean(beta)) |> pull(all_of(what))
+}
+content <- function(x, what) n$content[[what]][n$content$persona_content == x]
+several <- function(k, m) f2(n$models$r[n$models$kind == k & n$models$q6a_model_multiplicity == m])
+```
 
 ## Overview
 
-::: {.fragment fragment-index=1}
-1. The benchmark
+:::: {.spaced}
+::: {.incremental}
+1. Why this study?
+2. The benchmark
+3. Results
+4. What this means
+:::
+::::
+
+::: {.notes}
+- First why we did this study, then how it worked, then the results and what I take from them.
 :::
 
-::: {.fragment fragment-index=2}
-2. The submissions
+# 1. Why this study?
+
+## {.big-center}
+
+::: {.statement}
+What if we could **predict** an experiment before we run it?
 :::
 
-::: {.fragment fragment-index=3}
-3. How they scored
+::: {.notes}
+- Experiments with human participants are expensive and slow. Large language models are cheap and fast.
+- If their predictions were accurate, they could change how we plan experiments.
 :::
 
-::: {.fragment fragment-index=4}
-4. Conclusion
+## Accurate predictions could serve as a pilot
+
+:::: {.spaced}
+::: {.incremental}
+- Which **interventions** are the most promising?
+- Which **outcomes** are likely to change?
+- How large a **sample** do we need?
+:::
+::::
+
+::: {.notes}
+- Every experimenter makes these three decisions before collecting data. A good prediction could help with each of them at low cost.
+- I come back to these three uses at the end.
 :::
 
-# 1. The benchmark
+## How accurate are they? It depends on the study
 
----
+::: {.cards}
+::: {.cardx .fragment}
+[r = 0.85]{.num}
 
-# 2. The submissions
+on an archive of 70 survey experiments
+:::
+::: {.cardx .fragment}
+[r = 0.39]{.num}
 
----
+on an archive of megastudies
+:::
+:::
 
-# 3. How they scored
+::: {.fragment}
+Same approach, same paper [@ashokkumarLargeLanguageModels2026b]. [r is the correlation between predicted and observed effects.]{.soft}
+:::
 
----
+::: {.notes}
+- The largest evaluation so far. The same approach did very well on one set of studies and much less well on another.
+- A megastudy tests many interventions in one large experiment.
+- So one accuracy number from one study tells us little. It depends strongly on what is being predicted.
+:::
 
-# Conclusion
+## Three gaps
 
----
+:::: {.spaced}
+::: {.incremental}
+1. Models may have **seen the results**. Published studies can be part of the training data.
+2. Researchers have **many choices**. In one reanalysis, the correlation ranged from 0.23 to 0.84, depending on the setup [@cumminsThreatAnalyticFlexibility2026].
+3. Approaches are **hard to compare**. Each study tests its own approach on its own target.
+:::
+::::
 
-# Thank you
+::: {.notes}
+- Gap 1: if a model has read the paper, an accurate prediction may be memory. With proprietary models, nobody outside can check the training data.
+- Gap 2: the reanalysis ran 66 defensible setups for one published study. The agreement with the human results went from weak to very strong.
+- Gap 3: someone who wants to use these methods has to choose an approach, and the literature offers little help.
+:::
+
+## Our answer to each gap
+
+::: {.rows}
+::: {.rowx .fragment}
+Models may have seen the results
+
+[→]{.arrow}
+
+An **unpublished** megastudy as the target
+:::
+::: {.rowx .fragment}
+Researchers have many choices
+
+[→]{.arrow}
+
+Predictions and scoring plan **registered in advance**
+:::
+::: {.rowx .fragment}
+Approaches are hard to compare
+
+[→]{.arrow}
+
+**Many teams**, one target, one way of scoring
+:::
+:::
+
+::: {.notes}
+- Unpublished: the human data were collected between May and August 2026. No team had access to them.
+- Registered: the teams deposited their predictions with a time stamp, and we had preregistered how we would score them. We deviated from the plan in some points. The main one is in the backup slides.
+- One team deposited after a public talk on the full results. The results hold without its submissions.
+- Many teams: everyone predicted the same effects and was scored in the same way.
+:::
+
+## Three questions
+
+:::: {.spaced}
+::: {.incremental}
+1. How **accurate** are the predictions?
+2. **What** can they predict, and what not?
+3. Which approach is more accurate: **simulating people**, or asking for the result directly?
+:::
+::::
+
+::: {.notes}
+- These three questions structure the results.
+:::
+
+# 2. The benchmark
+
+## One target: `r n$effects` effects
+
+::: {.cards .three}
+::: {.cardx}
+[`r n$interventions`]{.num}
+
+interventions: short texts to strengthen trust in climate scientists
+:::
+::: {.cardx}
+[`r n$outcomes`]{.num}
+
+outcomes, from trust to a donation
+:::
+::: {.cardx}
+[`r big(n$participants)`]{.num}
+
+participants in the United States
+:::
+:::
+
+<br>
+
+::: {.fragment}
+Task: predict the effect of **every intervention** on **every outcome**
+:::
+
+::: {.notes}
+- This is the megastudy that Viktoria presented, without the interactive interventions. So there are fewer participants than in the previous talk.
+- 16 interventions times 13 outcomes gives 208 effects. The teams had the questionnaire and the full texts.
+:::
+
+## `r n$teams` teams, `r n$subs` submissions
+
+::: {.cards}
+::: {.cardx .top-persona .fragment}
+[Personas]{.persona} · `r pe$n` submissions
+
+"You are a 45-year-old woman from Ohio. Read this text. How much do you trust climate scientists?"
+
+[Simulate many people, then compare the groups.]{.soft}
+:::
+::: {.cardx .top-forecast .fragment}
+[Forecasts]{.forecast} · `r fc$n` submissions
+
+"Here is an experiment. How much will this text change trust in climate scientists?"
+
+[Ask for the average result directly.]{.soft}
+:::
+:::
+
+::: {.fragment .caption}
+Example prompts are ours, written to illustrate the two kinds.
+:::
+
+::: {.notes}
+- Teams were free to choose any AI-based approach. We can sort the submissions into two kinds.
+- Personas: the model answers the survey as one person at a time. The effect is the difference between simulated groups, as in a real experiment.
+- Forecasts: the model acts more like an expert who is asked what will happen on average.
+- Some of the teams present their approach right after this talk.
+:::
+
+# 3. Results
+
+## How we score a submission
+
+:::: {.columns}
+::: {.column width="62%"}
+```{r}
+#| label: plot-one
+#| fig-width: 7.4
+#| fig-height: 5.5
+best <- s$scores |> slice_max(pearson_r, n = 1, with_ties = FALSE)
+plot_effects(s$pairs[[best$submission]], best$pearson_r)
+```
+:::
+::: {.column width="38%"}
+<br>
+
+One dot is one effect: one intervention on one outcome.
+
+::: {.fragment}
+The score is the **correlation** across all `r n$effects` dots.
+:::
+
+::: {.fragment}
+[This is the submission with the highest score.]{.soft}
+:::
+:::
+::::
+
+::: {.notes}
+- Horizontal: what the submission predicted. Vertical: what we found in the human sample. One percentage point is one point on a scale from 0 to 100.
+- The correlation asks whether larger predicted effects go with larger observed effects. It does not ask whether the size is right.
+- This submission predicted effects that are too small. Most did the opposite, as I show in a moment.
+- The group at the lower left is distrust in climate scientists. There, an intervention that works gives a negative effect.
+:::
+
+## Even a perfect prediction would not reach 1
+
+::: {.spaced}
+::: {.fragment}
+What we observe = true effect + **sampling noise**
+:::
+
+::: {.fragment}
+Nobody can predict the noise.
+:::
+
+::: {.fragment}
+In our data, a perfect prediction is expected to reach [r = `r f2(n$ceil_all$ceiling)`]{.ceiling}. We call this the [ceiling]{.ceiling}.
+:::
+:::
+
+::: {.notes}
+- Imagine someone who knows the true effect of every intervention on every outcome. Even this person would not reach a correlation of 1 with our data, because our data come from a sample. With other participants, the numbers would be a little different.
+- The effects in this megastudy are small, so this noise matters a lot.
+- We can estimate how much noise there is. From that we get the score a perfect prediction is expected to reach.
+- The backup slides show the calculation.
+:::
+
+## The best submissions came close to the ceiling
+
+```{r}
+#| label: plot-all
+#| fig-width: 12
+#| fig-height: 4.9
+all <- s$scores |> transmute(label = "", x = pearson_r, kind)
+plot_dots(all, ref_row("", n$r_mean, n$ceil_all), limits = c(0, 1))
+```
+
+::: {.caption}
+One dot is one submission (`r n$subs`). Pink line: the ceiling with its 95% interval.
+:::
+
+::: {.notes}
+- Scores went from `r f2(n$r_min)` to `r f2(n$r_max)`, with a mean of `r f2(n$r_mean)`. So the predictions carried information, and they differed a lot.
+- The shaded band shows that the ceiling is uncertain. `r n$below_ceiling` of the `r n$subs` submissions were reliably below it. For the others the human data are too noisy to tell.
+:::
+
+## Averaging all submissions worked well
+
+```{r}
+#| label: plot-crowd
+#| fig-width: 12
+#| fig-height: 4.9
+plot_dots(all, ref_row("", n$r_mean, n$ceil_all), limits = c(0, 1), crowd = n$crowd)
+```
+
+::: {.caption}
+Green line: for every effect, the mean of the `r n$subs` predictions, scored like a submission.
+:::
+
+::: {.notes}
+- We averaged the `r n$subs` predictions for each effect and scored this average like a submission. Only `r n$above_crowd` submissions reached its score or more.
+- Submissions that combined several models also scored higher on average than those with a single model, among forecasts and among personas.
+- A practical tip: combine several predictions. This helped the correlation. It did not correct the size of the effects.
+:::
+
+## Most predicted effects were too large
+
+```{r}
+#| label: plot-size
+#| fig-width: 12
+#| fig-height: 3.6
+plot_size(n)
+```
+
+::: {.fragment}
+**`r n$worse_than_zero` of `r n$subs`** submissions had a larger error than predicting **no effect at all**.
+:::
+
+::: {.notes}
+- Leaving the sign aside, predicted effects were on average `r sprintf("%.1f", n$abs_pred / n$abs_human)` times as large as the observed ones.
+- The simplest comparison is to predict zero for everything. `r n$worse_than_zero` of the `r n$subs` submissions had a larger error than that.
+- A submission can put the effects in a good order and still get their size wrong.
+:::
+
+## The score mixes two questions
+
+```{r}
+#| label: plot-grids
+#| fig-width: 12
+#| fig-height: 5.4
+plot_grids()
+```
+
+::: {.caption}
+Each tile is one of the `r n$effects` effects.
+:::
+
+::: {.notes}
+- On the left, take one intervention and look across the outcomes. Does it change trust more than donations? A prediction can be good at this without knowing anything about the particular intervention.
+- On the right, take one outcome and look across the interventions. Which one increases trust the most? This is what someone needs who wants to choose an intervention.
+- One correlation across all tiles mixes the two. So we also computed each one separately.
+:::
+
+## Better at outcomes than at interventions
+
+```{r}
+#| label: plot-two
+#| fig-width: 12
+#| fig-height: 5.9
+two <- bind_rows(
+  s$scores |> transmute(label = "Which outcomes\nchange?", x = r_outcomes, kind),
+  s$scores |> transmute(label = "Which interventions\nwork best?", x = r_interventions, kind))
+plot_dots(two, bind_rows(ref_row("Which outcomes\nchange?", n$r_out, n$ceil_out),
+                         ref_row("Which interventions\nwork best?", n$r_int, n$ceil_int)))
+```
+
+::: {.notes}
+- This is the main result.
+- Which outcomes change: `r pct(n$r_out / n$ceil_out$ceiling)` of the ceiling. Which interventions work best: `r pct(n$r_int / n$ceil_int$ceiling)` of the ceiling.
+- The second question has a lower ceiling, because the interventions differed little on many outcomes. So let us look at the outcome where the human data are clearest.
+:::
+
+## Even on trust, interventions were hard to predict
+
+```{r}
+#| label: plot-trust
+#| fig-width: 12
+#| fig-height: 4.6
+tr <- "Which interventions\nincrease trust\nthe most?"
+plot_dots(s$scores |> transmute(label = tr, x = r_primary, kind), ref_row(tr, n$r_trust, n$ceil_trust),
+          limits = c(-0.65, 1))
+```
+
+::: {.caption}
+Trust in climate scientists, the primary outcome of the megastudy.
+:::
+
+::: {.notes}
+- Trust in climate scientists is the primary outcome. Here the interventions clearly differed in how well they worked, so the ceiling is high.
+- The submissions reached `r f2(n$r_trust)` on average. Noise in the human data cannot explain why they were so far from the ceiling.
+:::
+
+## Personas did not score higher than forecasts
+
+```{r}
+#| label: plot-kinds
+#| fig-width: 12
+#| fig-height: 5.7
+kd <- s$scores |> transmute(label = factor(kind, levels = c("Forecasts", "Personas")), x = pearson_r, kind) |> arrange(label)
+plot_dots(kd, bind_rows(ref_row("Forecasts", fc$r, n$ceil_all), ref_row("Personas", pe$r, n$ceil_all)),
+          colour_by_kind = TRUE, limits = c(0, 1))
+```
+
+::: {.notes}
+- The idea behind personas is that a closer imitation of the people gives a better prediction of the average. If that were the key, the personas should be ahead. They were not.
+- More detailed descriptions of a person did not go with higher scores either. This is in the backup slides.
+- Forecasts were also closer to the observed size of the effects.
+:::
+
+## This does not show that forecasting is better
+
+:::: {.spaced}
+::: {.incremental}
+- The teams chose their approach. Nothing was **randomized**.
+- Forecasts more often used **capable models** (`r fc$capable` of `r fc$n` against `r pe$capable` of `r pe$n`) and information on **what effects to expect** (`r fc$informed` against `r pe$informed`).
+- In the `r n$both_n` teams that built both kinds, both kinds scored **about the same** (`r f2(n$both[["Forecasts"]])` against `r f2(n$both[["Personas"]])`).
+:::
+::::
+
+::: {.notes}
+- The two kinds differ in many things at once.
+- Capable means that the main model scored at or above the median of all submissions on a public index of model capability.
+- Information on what to expect means, for example, effect sizes from earlier studies.
+- Five teams are a small basis, but the overall difference may partly come from other differences between the teams. Two of these forecasts were affected by a technical failure. Without them it is 0.48 for forecasts and 0.46 for personas, so still about the same.
+- What we can say: accurate predictions do not require simulating individual people.
+:::
+
+# 4. What this means
+
+## What can we use predictions for today?
+
+::: {.rows}
+::: {.rowx .fragment}
+Which **outcomes** may change
+
+[→]{.arrow}
+
+[Encouraging]{.crowd}
+:::
+::: {.rowx .fragment}
+Which **interventions** to test
+
+[→]{.arrow}
+
+[Little support so far]{.weak}
+:::
+::: {.rowx .fragment}
+How large a **sample** we need
+
+[→]{.arrow}
+
+[Little support so far: predicted effects were too large]{.weak}
+:::
+:::
+
+::: {.notes}
+- These are the three uses from the beginning.
+- Outcomes: useful if you have to choose between several outcomes, or want to know how far an effect may reach, for example from attitudes to behavior.
+- Interventions: this needs a prediction that can tell better interventions from worse ones.
+- Sample size: this needs effects of the right size. Some teams corrected the size. About half of these corrections were too weak and the other half too strong.
+:::
+
+## What this study cannot show
+
+:::: {.spaced}
+::: {.incremental}
+- **One** megastudy, one topic, one country
+- **Small effects**: `r n$n_sig` of `r n$effects` were statistically significant
+- **Which feature** of an approach makes it accurate. This needs controlled experiments.
+:::
+::::
+
+::: {.notes}
+- Small effects make it a hard test, but also a realistic one. A megastudy reports every intervention, also those that did not work.
+- The teams were invited experts, so typical users may do worse. The models are those of 2026, and newer ones may give other results.
+- The next step is to vary one feature at a time: the task, the information, the model.
+:::
+
+## Three answers
+
+:::: {.spaced}
+::: {.incremental}
+1. The **best** predictions came close to the ceiling, but most predicted effects were too large.
+2. Predictions were informative about which **outcomes** change. They said less about which **interventions** work best.
+3. Accurate predictions did **not** require simulating people.
+:::
+::::
+
+::: {.notes}
+- All of this is for one megastudy and for the models of 2026.
+:::
+
+## Explore all `r n$subs` submissions
+
+:::: {.columns}
+::: {.column width="62%"}
+<br>
+
+For every submission: how it was built, and how it scored.
+
+[janpfander.github.io/llm_predictions_megastudy/explorer](https://janpfander.github.io/llm_predictions_megastudy/explorer/)
+:::
+::: {.column width="38%"}
+![](explorer_qr.png){width="340" fig-alt="QR code with the address of the submission explorer"}
+:::
+::::
+
+::: {.notes}
+- The explorer shows how each submission was built, as far as the team made it public, and its score. You can compare approaches.
+:::
+
+## Thank you to all `r n$teams` teams, and to the core team
+
+```{r}
+#| label: team
+#| results: asis
+people <- tribble(~name, ~img,
+  "Jan Pfänder", "jan.jpg", "Viktoria Cologna", "viktoria.jpg", "Dirk U. Wulff", "dirk.jpg",
+  "Jelena Meyer", "jelena.jpg", "Valentin Kriegmair", "valentin.jpg", "Taisiia Tikhomirova", "taisiia.jpg",
+  "Yara Kyrychenko", "yara.jpg", "Jon Roozenbeek", "jon.jpg", "Sara M. Constantino", "sara.jpg",
+  "Madalina Vlasceanu", "madalina.jpg")
+cat("```{=html}\n<div class='five-col'>",
+    glue::glue_data(people, "<div class='person'><img src='people/{img}' alt='{name}'><br>{name}</div>"),
+    "</div>\n```\n", sep = "\n")
+```
+
+::: {.notes}
+- Thank you to the teams, who put a lot of work into this and shared their predictions.
+- I am happy to take questions.
+:::
+
+## References
+
+::: {#refs}
+:::
+
+# Backup
+
+## Contents of the backup
+
+:::: {.columns}
+::: {.column width="50%"}
+**The ceiling**
+
+- [In one picture](#b-ceiling-picture)
+- [How we calculate it](#b-ceiling-calc)
+- [A second way to estimate it](#b-ceiling-split)
+- [Can a submission score above it?](#b-ceiling-above)
+- [By outcome](#b-ceiling-outcomes)
+:::
+::: {.column width="50%"}
+**Other questions**
+
+- [Ranking of all submissions](#b-ranking)
+- [Correcting the size of effects](#b-calibration)
+- [Forecasts and personas in detail](#b-kinds)
+- [More detailed personas](#b-detail)
+- [Model and information](#b-model)
+- [Knowing only the outcomes](#b-outcomes-only)
+- [Spread of simulated answers](#b-spread)
+- [Demographic groups](#b-groups)
+- [Who knew what before the deadline?](#b-exposure)
+- [Main deviation from the plan](#b-deviation)
+:::
+::::
+
+## The ceiling in one picture {#b-ceiling-picture}
+
+```{r}
+#| label: plot-demo
+#| fig-width: 12
+#| fig-height: 5.7
+plot_ceiling_demo(s$ceiling_demo)
+```
+
+::: {.caption}
+Simulated data for illustration: `r n$effects` true effects, with as much variation and as much noise as we estimate for the megastudy.
+:::
+
+::: {.notes}
+- Here I invented `r n$effects` true effects, so we know the truth. The prediction on the horizontal axis is perfect: it is the true effect.
+- Left: if we could observe the true effects, the correlation would be 1.
+- Right: we only observe a sample. I added as much noise as our human sample has. The prediction is still perfect, but the correlation falls to `r f2(n$ceil_all$ceiling)`.
+- The missing part says nothing about the prediction. It comes from the data we compare it with.
+- This is why we compare the overall score with `r f2(n$ceil_all$ceiling)`. The other scores have their own ceilings.
+:::
+
+## How we calculate the ceiling {#b-ceiling-calc}
+
+```{r}
+#| label: plot-share
+#| fig-width: 12
+#| fig-height: 1.9
+plot_share(n)
+```
+
+::: {.spaced}
+::: {.fragment}
+1. Variance of the `r n$effects` observed effects: **`r f3(n$var_obs)`**
+:::
+::: {.fragment}
+2. Variance we would expect from sampling noise alone: **`r f3(n$var_noise)`**
+:::
+::: {.fragment}
+3. Share that is signal: 1 − `r f3(n$var_noise)` / `r f3(n$var_obs)` = **`r f3(n$ceil_all$signal_share)`**
+:::
+::: {.fragment}
+4. Ceiling = √`r f3(n$ceil_all$signal_share)` = [`r f2(n$ceil_all$ceiling)`]{.ceiling}
+:::
+:::
+
+::: {.notes}
+- The variation we observe has two sources: true differences between the effects, and sampling noise.
+- Step 1 is simply the variance of the `r n$effects` observed effects, in squared percentage points.
+- Step 2: we know how much the answers vary between people and how many people were in each condition. This tells us how much the effects would vary if all true effects were the same. The calculation takes into account that all interventions share one control group and that the same people answered all outcomes.
+- Step 3: what remains is signal, a little less than half.
+- Step 4: why the square root? The signal share is the share of the variance that a perfect prediction can explain. That is an r squared. Taking the square root turns it into a correlation.
+- The ceiling is not preregistered. We decided on it, and on the way we compute the intervals, after the scores were known. We introduced it in place of the registered human replication, which compares two halves of the sample and contains noise on both sides.
+:::
+
+## A second way to estimate the ceiling {#b-ceiling-split}
+
+::: {.spaced}
+::: {.fragment}
+1. Split the participants into two random halves, 200 times. The effects in the two halves correlate at **`r f2(n$split_r)`**.
+:::
+::: {.fragment}
+2. Convert this to two samples of full size: **`r f2(n$split_share)`**. This is the share of signal.
+:::
+::: {.fragment}
+3. Ceiling = √`r f2(n$split_share)` = [`r f2(sqrt(n$split_share))`]{.ceiling}. The first calculation gave [`r f2(n$ceil_all$ceiling)`]{.ceiling}.
+:::
+:::
+
+::: {.notes}
+- This is a check with a different logic. Two halves of the sample share only the signal. Their noise is independent. So their agreement tells us how much signal there is.
+- Each half has only half of the participants, so it is noisier than the full sample. The Spearman-Brown formula corrects for this.
+- Both ways lead to almost the same ceiling.
+- Why is the ceiling higher than the correlation between two human samples? Two samples both contain noise. A perfect prediction contains none, so it agrees better with a sample than another sample does.
+- Two human samples of full size would correlate at about `r f2(n$split_share)`. `r sum(s$scores$pearson_r > n$split_share)` of `r n$subs` submissions scored above that. This does not mean that the models are better than human data. A second sample has noise of its own, a prediction has none.
+- With more participants, the correlation between two human samples would rise faster than the score of a prediction. The ratio of a score to the ceiling does not depend on the sample size.
+:::
+
+## Can a submission score above the ceiling? {#b-ceiling-above}
+
+:::: {.spaced}
+::: {.incremental}
+- Yes, **by chance**. The ceiling is the score that a perfect prediction is expected to reach on average.
+- The ceiling is an **estimate**: `r f2(n$ceil_all$ceiling)`, with a 95% interval from `r ci(c(n$ceil_all$ceiling_lo, n$ceil_all$ceiling_hi))`.
+- `r n$below_ceiling` of `r n$subs` submissions were **reliably below** it. For the other `r n$subs - n$below_ceiling`, the human data are too noisy to tell.
+:::
+::::
+
+::: {.notes}
+- Across all effects, no submission scored above the ceiling. The highest score was `r f2(n$r_max)`.
+- On single outcomes it happens, because these ceilings rest on 16 effects and are imprecise.
+- The interval comes from redrawing the participants of the human sample 2,000 times.
+- Reliably below means that the 95% interval of the distance between ceiling and score does not include zero. This takes into account that score and ceiling come from the same human sample.
+- We also checked the ceiling in a simulation in which we know the true effects. A perfect prediction scored 0.70 on average, and the estimated ceiling was 0.68 on average. So our ceiling is slightly too low, if anything.
+:::
+
+## The ceiling differs between outcomes {#b-ceiling-outcomes}
+
+```{r}
+#| label: plot-outcomes
+#| fig-width: 12
+#| fig-height: 5.8
+plot_outcomes(s$outcome_tbl)
+```
+
+::: {.caption}
+Which interventions work best, outcome by outcome. Pink: ceiling with its 95% interval. White: mean score of the submissions.
+:::
+
+::: {.notes}
+- On `r sum(s$outcome_tbl$ceiling == 0)` of the `r n$outcomes` outcomes the ceiling is zero. It means that the interventions differed no more than noise alone would produce. There was nothing to predict that we could detect.
+- On these outcomes, a score says little about a submission, whether it is high or low. A mean score above the ceiling can be chance.
+- This is why the ceiling for interventions over all outcomes is only `r f2(n$ceil_int$ceiling)`, and why we look at trust separately. There the ceiling is `r f2(n$ceil_trust$ceiling)`.
+- Climate belief has the second highest ceiling. The submissions did better there than on trust.
+:::
+
+## Ranking of all submissions {#b-ranking}
+
+```{r}
+#| label: plot-ranking
+#| fig-width: 12.4
+#| fig-height: 5.7
+plot_ranking(s$scores, n$ceil_all)
+```
+
+::: {.caption}
+[Forecasts]{.forecast} and [personas]{.persona}. Pink: the ceiling with its 95% interval. The explorer shows which dot is which.
+:::
+
+::: {.notes}
+- The explorer shows every submission with its label.
+- The ranking is descriptive. Small differences between neighbors should not be interpreted.
+- The seven submissions with the highest scores are all forecasts. They come from only four different approaches.
+:::
+
+## Can teams correct the size of their effects? {#b-calibration}
+
+:::: {.spaced}
+::: {.incremental}
+- `r n$calib_n` submissions from `r n$calib_teams` teams **corrected the size** after the model had answered.
+- In `r n$calib_large` of them the effects were still too large, in `r n$calib_small` they were then too small.
+- On average, the size was still off by **`r pct(n$calib_miss)`**, against `r pct(n$uncalib_miss)` without a correction.
+:::
+::::
+
+::: {.notes}
+- We measure this with the calibration slope. It is the number by which the predicted effects would have to be multiplied to match the observed ones. 1 is ideal, below 1 means too large.
+- The mean slope over all submissions was `r f2(n$beta)`, so predictions would have to be cut to about half.
+- Most of these submissions (11 of `r n$calib_n`) used one factor for all effects, taken from earlier human data or set by hand.
+- A single factor changes the size of the effects and leaves the correlation as it is.
+:::
+
+## Forecasts and personas in detail {#b-kinds}
+
+| | Forecasts | Personas |
+|:--|--:|--:|
+| Submissions | `r fc$n` | `r pe$n` |
+| Teams | `r fc$teams` | `r pe$teams` |
+| Correlation, all effects | `r f2(fc$r)` | `r f2(pe$r)` |
+| Which outcomes change? | `r f2(fc$r_outcomes)` | `r f2(pe$r_outcomes)` |
+| Which interventions work best? | `r f2(fc$r_interventions)` | `r f2(pe$r_interventions)` |
+| Which interventions increase trust the most? | `r f2(fc$r_trust)` | `r f2(pe$r_trust)` |
+| Mean absolute predicted effect (observed: `r f2(n$abs_human)`) | `r f2(fc$abs_pred)` | `r f2(pe$abs_pred)` |
+| Smaller error than predicting no effect | `r fc$better_than_zero` | `r pe$better_than_zero` |
+| Capable main model | `r fc$capable` | `r pe$capable` |
+| Information on what effects to expect | `r fc$informed` | `r pe$informed` |
+
+::: {.notes}
+- The difference lies in the question which outcomes change. On the question which interventions work best, the two kinds differ little.
+- Capable means at or above the median of the submissions on the Epoch Capabilities Index.
+- The grouping into forecasts and personas was not preregistered, and the coding was not blind to the scores. It comes from our coding of the registration forms and the deposited materials.
+:::
+
+## More detailed personas did not score higher {#b-detail}
+
+| What the model was told about the person | Submissions | Mean correlation |
+|:--|--:|--:|
+| Demographics | `r content("demographics_only", "n")` | `r f2(content("demographics_only", "r"))` |
+| Demographics plus attitudes or values | `r content("demographics_plus_attitudes", "n")` | `r f2(content("demographics_plus_attitudes", "r"))` |
+| A long record of a real person | `r content("real_prior_answers", "n")` | `r f2(content("real_prior_answers", "r"))` |
+
+::: {.caption}
+For `r content("unclear", "n")` further persona submissions, the description of the person is not public.
+:::
+
+::: {.notes}
+- A long record means earlier survey answers of a real person, an interview, or their posts on social media.
+- The three means are about the same.
+- The groups are small, so we could only have seen large differences.
+:::
+
+## Model and information {#b-model}
+
+| Forecasts on capable models | Submissions | Correlation | Size (1 is ideal) |
+|:--|--:|--:|--:|
+| With information on what effects to expect | `r cap(TRUE, "n")` | `r f2(cap(TRUE, "r"))` | `r f2(cap(TRUE, "beta"))` |
+| Without | `r cap(FALSE, "n")` | `r f2(cap(FALSE, "r"))` | `r f2(cap(FALSE, "beta"))` |
+
+::: {.spaced .small}
+Same persona approach, two models: the larger or more capable model did better in all three teams (0.40 against 0.27, 0.39 against 0.23, 0.56 against 0.50).
+:::
+
+::: {.notes}
+- Our data cannot say which feature makes a prediction accurate. Features come together.
+- Among forecasts on capable models, the correlation was the same with and without information on what effects to expect. With it, the size of the effects was closer. There are only four submissions without it.
+- Size is the calibration slope: the number by which the predicted effects would have to be multiplied. Below 1 means that they were too large.
+- Among all personas, capable models did not go with higher scores on average. Within three teams that changed only the model, the larger or more capable model did better each time.
+:::
+
+## What if we only know the outcomes? {#b-outcomes-only}
+
+::: {.spaced}
+::: {.fragment}
+Take half of the human sample. Keep one number per outcome, the same for all 16 interventions. Score it against the other half: **r = 0.36**
+:::
+::: {.fragment}
+Do the same with all `r n$effects` effects of that half: **r = 0.32**
+:::
+:::
+
+::: {.notes}
+- A prediction that treats all interventions alike can reach a good overall score.
+- The average effects per outcome of one half predict the other half as well as the full set of effects does, because the full set also carries more noise.
+- This is why we do not read the overall score as knowledge about single interventions, and why we separate the two questions.
+- This check was made after the results were known and was not preregistered.
+:::
+
+## Simulated answers varied too little {#b-spread}
+
+```{r}
+#| label: plot-spread
+#| fig-width: 12
+#| fig-height: 4.6
+plot_spread(s$spread)
+```
+
+::: {.caption}
+Submissions with individual answers (`r n$vr_n`), control group, mean over 12 outcomes. Dashed line: as much variation as in the human sample.
+:::
+
+::: {.notes}
+- `r n$vr_below1` of the `r n$vr_n` submissions had less variation than the human sample.
+- For personas the mean ratio was `r f2(n$vr_kind$vr[n$vr_kind$kind == "Personas"])`. Their spread comes from the model itself.
+- For forecasts it was `r f2(n$vr_kind$vr[n$vr_kind$kind == "Forecasts"])`. Their individual answers were generated afterwards to match the forecast, mostly with a statistical procedure that sets the spread.
+- The teams were asked first of all to predict effects, so some may not have tried to match the spread.
+:::
+
+## Differences between demographic groups {#b-groups}
+
+:::: {.spaced}
+::: {.incremental}
+- Did the submissions predict **for whom** a text works better? Mean correlation: **`r f2(n$sub_r)`**, highest: `r f2(n$sub_max)`.
+- This is a **weak test**: of `r big(n$sub_tested)` differences in effects between groups, only `r n$sub_sig` were statistically significant in the human data.
+:::
+::::
+
+::: {.notes}
+- This covers the `r n$sub_n` submissions that gave predictions by group and did not predict the same effects for everyone.
+- The human sample measures differences between groups much less precisely than average effects.
+- So we cannot say whether the approaches fail at this or whether there was too little to find.
+:::
+
+## Who knew what before the deadline? {#b-exposure}
+
+:::: {.spaced}
+::: {.incremental}
+- No team had **access to the human data** at any point.
+- Very preliminary results had been shown at **three talks**. Members of 3 teams had attended one of them and told us.
+- One team deposited its 2 submissions **after** a public talk on the full results. It declared that it had not attended.
+- Without all `r n$exposed_n` of these submissions, the mean stays at **`r f2(n$r_unexposed)`** (with them: `r f2(n$r_mean)`).
+:::
+::::
+
+::: {.notes}
+- In the core team, only I had access to the human data before the deadline, to monitor data quality and for the three talks.
+- The preregistration lists the talks. Every team declared whether a member had attended.
+- The comparison of forecasts and personas also stays: `r f2(n$kind_unexposed[["Forecasts"]])` against `r f2(n$kind_unexposed[["Personas"]])`.
+:::
+
+## Main deviation from the registered plan {#b-deviation}
+
+:::: {.spaced}
+::: {.incremental}
+- Planned: score against a **random half** of the human sample.
+- Done: score against the **full sample**, because half a sample contains much more noise.
+- The order of the submissions is **similar** under both (rank correlation `r f2(n$rank_rho$rho)`). The mean correlation is lower with half the sample (`r f2(n$rank_rho$m)` against `r f2(n$r_mean)`).
+:::
+::::
+
+::: {.notes}
+- We took this decision after a first scoring pass, so after we had seen scores. We say so openly.
+- A noisier target lowers the scores. The registered half was also an unfavorable draw: over 200 random halves, the mean is 0.36.
+- The ceiling and the intervals from redrawing participants were not preregistered either.
+- All deviations will be listed with their reasons in the paper.
+:::

@@ -1,71 +1,68 @@
 /*-- scss:defaults --*/
 
-// Accent colour, used for links and the bottom progress bar.
-$link-color: #2A76DD;
+// Colours of the project website (theme.scss), with a calm text font.
+$body-bg: #160F2E;
+$body-color: #ECE4FF;
+$link-color: #36E1FF;
+$presentation-heading-color: #ECE4FF;
+$presentation-heading-font: "Space Grotesk", system-ui, sans-serif;
+$font-family-sans-serif: "Space Grotesk", system-ui, sans-serif;
+$presentation-heading-font-weight: 700;
+$presentation-font-size-root: 34px;
+
+$soft: #B9AEDD;
+$panel: #1E1547;
+$rule: #3A2B6B;
+$magenta: #FF4D9D;
+$cyan: #36E1FF;
+$yellow: #FFD23F;
+$green: #6EF7A0;
 
 /*-- scss:rules --*/
 
-// In-text citations (pandoc citeproc wraps them in `span.citation`): render
-// smaller than body text so references are unobtrusive on slides.
-.reveal .citation {
-  font-size: 0.7em;
-}
-// ...except where the citation is part of the text itself: title slide
-// subtitle and figure captions keep their own size.
-.reveal #title-slide .citation,
-.reveal figcaption .citation {
-  font-size: inherit;
+.reveal .slides { text-align: left; }
+.reveal .slides section.smaller { font-size: 0.86em; }
+.reveal h2 { font-size: 1.42em; letter-spacing: -0.01em; margin-bottom: 0.8em; }
+// Room for the section label above the title
+.reveal .slides section.level2:not(.big-center) { padding-top: 28px !important; }
+.reveal strong { color: $yellow; font-weight: 700; }
+.reveal .soft { color: $soft; }
+.reveal .small { font-size: 0.72em; }
+.reveal .citation { font-size: 0.7em; color: $soft; }
+.reveal .citation a { color: $soft; }
+.reveal .persona { color: $yellow; font-weight: 700; }
+.reveal .forecast { color: $cyan; font-weight: 700; }
+.reveal .weak { color: #FF7849; font-weight: 700; }
+.reveal .ceiling { color: $magenta; font-weight: 700; }
+.reveal .crowd { color: $green; font-weight: 700; }
+
+.reveal .progress { height: 6px; color: $magenta; }
+.reveal .slide-number { color: $soft; background: transparent; }
+
+// Section dividers in the pixel font of the website
+.reveal .slides section.level1 > h1 {
+  font-family: "VT323", monospace;
+  font-weight: 400;
+  font-size: 3.2em;
+  color: $cyan;
 }
 
-// Progress bar: thicker and accent-coloured, pinned at the bottom.
-.reveal .progress {
-  height: 10px;
-  color: $link-color;
-}
-
-// Small persistent section title, top-left of content slides.
-// (Populated by section-label.html — pure CSS can't read "current section".)
-// NOT scoped under `.reveal`: Quarto's include-after-body injects this
-// element OUTSIDE the .reveal container, so a `.reveal #section-label`
-// selector would never match.
+// Section title at the top left, filled by section-label.html outside .reveal
 #section-label {
   position: fixed;
-  top: 14px;
-  left: 22px;
+  top: 12px;
+  left: 24px;
   z-index: 60;
-  font-size: 1.5rem;
-  letter-spacing: 0.04em;
-  color: $link-color;
-  opacity: 0.75;
+  font-family: "VT323", monospace;
+  font-size: 1.6rem;
+  color: $magenta;
   pointer-events: none;
 }
+@media print { #section-label { display: none !important; } }
 
-@media print {
-  #section-label { display: none !important; }
-}
-
-// `smaller: true` scales slide text to 0.7em; use 0.8em instead.
-.reveal .slides section.smaller { font-size: 0.8em; }
-
-// Opt-in heading-height top padding.
-//
-// By default, headerless slides (made with `---`) start at the very top
-// to maximize content area. To opt a slide back into the vertical alignment
-// titled slides have, prepend an empty `##` line at the top of the slide:
-// pandoc renders it as `<h2></h2>`, which is hidden but reserves space via
-// the `:has()` rule below.
 .reveal .slides h2:empty { display: none; }
 
-.reveal .slides > section:has(> h2:empty),
-.reveal .slides > section.stack > section:has(> h2:empty) {
-  padding-top: calc(
-    var(--r-heading2-size, 1.6em) * var(--r-heading-line-height, 1.2) + 20px
-  );
-}
-
-// Statement slides: `## {.big-center}` as the slide header makes the whole
-// slide a full-height centred flex column. Headings, if any, stay at the top.
-// Wrap the text in `::: {.statement}` for consistent padding.
+// Statement slides
 .reveal .slides section.big-center {
   display: flex !important;
   flex-direction: column;
@@ -73,60 +70,57 @@ $link-color: #2A76DD;
   align-items: center;
   height: 100%;
   text-align: center;
-  font-size: 1.35em !important;
-  transform: none !important;
+  font-size: 1.55em !important;
   padding-top: 0 !important;
 }
-.reveal .slides section.big-center h2,
-.reveal .slides section.big-center h3 {
-  margin-top: 0;
-  margin-bottom: 1em;
-  align-self: flex-start;
-  text-align: left;
-  width: 100%;
-}
-.reveal .statement { text-align: center; margin: 0.4em 0; padding: 0 6%; }
+.reveal .statement { text-align: center; padding: 0 5%; line-height: 1.35; }
+.reveal .statement p { margin: 0.6em 0; }
 
-// Static images with a white background (figures lifted from a paper) sit on
-// a white rounded card so they read cleanly on the dark theme:
-// `![](figures/fig1.png){.card}`.
-.reveal .slides img.card {
-  background: #fff;
-  padding: 10px;
+.reveal .spaced { font-size: 1.2em; margin-top: 1.1em; line-height: 1.4; }
+.reveal .spaced li { margin-bottom: 0.95em; padding-left: 0.2em; }
+.reveal .spaced p { margin: 0 0 0.95em; }
+
+// Rows of two or three cells: gap and answer, use and verdict
+.reveal .rows { display: flex; flex-direction: column; gap: 22px; margin-top: 1.2em; font-size: 1.08em; }
+.reveal .rowx {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  align-items: center;
+  background: $panel;
+  border: 1px solid $rule;
   border-radius: 8px;
+  padding: 26px 30px;
 }
+.reveal .rowx p { margin: 0; }
+.reveal .rowx .arrow { text-align: center; color: $magenta; }
 
-// Lists with more air between items: `::: {.spaced}` around a list, or
-// `::: {.spaced .incremental}` to also reveal them one by one.
-.reveal .slides .spaced li { margin-bottom: 1.1em; }
-.reveal .slides .spaced > p { margin-bottom: 1.4em; }
+.reveal .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 1.6em 0 1em; font-size: 1.1em; }
+.reveal .cards.three { grid-template-columns: 1fr 1fr 1fr; }
+.reveal .cardx {
+  background: $panel;
+  border: 1px solid $rule;
+  border-radius: 8px;
+  padding: 20px 28px;
+}
+.reveal .cardx p { margin: 0.45em 0; }
+.reveal .cardx.top-persona { border-top: 5px solid $yellow; }
+.reveal .cardx.top-forecast { border-top: 5px solid $cyan; }
+.reveal .num { font-size: 2.3em; font-weight: 700; line-height: 1.1; }
 
-// Title slide.
-.reveal #title-slide { text-align: center; }
-.reveal #title-slide .title { font-size: 2.5em; line-height: 1.2; }
+.reveal table { font-size: 0.9em; margin-top: 1em; width: 100%; border-collapse: collapse; }
+.reveal table th { color: $soft; font-weight: 500; border-bottom: 1px solid $rule; text-align: left; }
+.reveal table td { border-bottom: 1px solid $rule; padding: 12px 12px; }
 
-// Partner logos on the title slide, only when title-slide-logos.html is used
-// as a template partial: in the normal flow, centred under the author line.
-.reveal #title-slide .title-logo {
-  position: static;
-  display: inline-block;
-  height: 52px;
-  margin: 70px 24px 0 24px;
-}
+.reveal figcaption, .reveal .caption { font-size: 0.74em; color: $soft; line-height: 1.35; text-align: left; margin-top: 4px; }
+.reveal .slides img { margin: 0; }
 
-// Team grid for the "Thank you" slide.
-.five-col {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 10px;
-}
-.five-col .person {
-  width: 18%;
-  text-align: left;
-  margin-bottom: 10px;
-  font-size: 0.6em;
-}
-.five-col img {
-  border-radius: 6px;
-}
+.five-col { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.five-col .person { font-size: 0.68em; text-align: center; }
+.five-col img { height: 118px; width: 118px; object-fit: cover; border-radius: 8px; }
+
+.reveal #title-slide { text-align: left; }
+.reveal #title-slide .title { font-size: 2.1em; line-height: 1.2; color: $body-color; }
+.reveal #title-slide .subtitle { color: $cyan; font-family: "VT323", monospace; font-size: 1.5em; margin: 0.6em 0 1.2em; }
+.reveal #title-slide .quarto-title-author-name, .reveal #title-slide .date { color: $soft; text-align: left; }
+.reveal #title-slide .quarto-title-authors { justify-content: flex-start; }
+.reveal #title-slide .quarto-title-author { padding-left: 0; }
