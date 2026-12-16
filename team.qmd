@@ -21,9 +21,9 @@ listing:
         sortby: "07"
 
       - image: images/dirk.png
-        path: https://www.mpib-berlin.mpg.de/staff/dirk-wulff
-        title: "[Dirk U. Wulff](https://www.mpib-berlin.mpg.de/staff/dirk-wulff)"
-        subtitle: Senior Research Scientist, [Center for Adaptive Rationality](https://www.mpib-berlin.mpg.de/research/research-centers/adaptive-rationality), Max Planck Institute for Human Development, *Germany*
+        path: https://www.wu.ac.at/en/the-university/news-and-events/news/details-news/detail/new-department-of-business-analytics-and-decision-sciences
+        title: "[Dirk U. Wulff](https://www.wu.ac.at/en/the-university/news-and-events/news/details-news/detail/new-department-of-business-analytics-and-decision-sciences)"
+        subtitle: Professor of AI and Behavioural Science, Department of Business Analytics and Decision Sciences, Vienna University of Economics and Business (WU), *Austria*
         sortby: "03"
 
       - image: images/jon.jpg
