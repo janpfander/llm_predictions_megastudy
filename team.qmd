@@ -12,44 +12,61 @@ listing:
         path: https://janpfander.github.io/
         title: "[Jan Pfänder](https://janpfander.github.io/)"
         subtitle: Postdoc, [Climate and Societal Change Group](https://www.eawag.ch/en/abteilung/ess/schwerpunkte/climate-and-societal-change-casc/) at Eawag, *Switzerland*
-        sortby: "1"
+        sortby: "01"
 
       - image: images/yara.jpg
         path: https://yarakyrychenko.github.io/
         title: "[Yara Kyrychenko](https://yarakyrychenko.github.io/)"
         subtitle: PhD Candidate, [Cambridge Social Decision-Making Lab](https://www.sdmlab.psychol.cam.ac.uk/), University of Cambridge, *United Kingdom*
-        sortby: "2"
+        sortby: "07"
 
       - image: images/dirk.png
         path: https://www.mpib-berlin.mpg.de/staff/dirk-wulff
         title: "[Dirk U. Wulff](https://www.mpib-berlin.mpg.de/staff/dirk-wulff)"
         subtitle: Senior Research Scientist, [Center for Adaptive Rationality](https://www.mpib-berlin.mpg.de/research/research-centers/adaptive-rationality), Max Planck Institute for Human Development, *Germany*
-        sortby: "3"
+        sortby: "03"
 
       - image: images/jon.jpg
         path: https://www.sdmlab.psychol.cam.ac.uk/staff/professor-jon-roozenbeek
         title: "[Jon Roozenbeek](https://www.sdmlab.psychol.cam.ac.uk/staff/professor-jon-roozenbeek)"
         subtitle: Associate Professor, University of Cambridge & VU Amsterdam, *United Kingdom / Netherlands*
-        sortby: "5"
+        sortby: "08"
 
       - image: images/viktoria.jpg
         path: https://www.viktoriacologna.com/
         title: "[Viktoria Cologna](https://www.viktoriacologna.com/)"
         subtitle: Group leader, [Climate and Societal Change Group](https://www.eawag.ch/en/abteilung/ess/schwerpunkte/climate-and-societal-change-casc/) at Eawag, *Switzerland*
-        sortby: "6"
+        sortby: "02"
 
 
       - image: images/sara.png
         path: https://sustainability.stanford.edu/people/sara-constantino
         title: "[Sara Constantino](https://sustainability.stanford.edu/people/sara-constantino)"
         subtitle: Assistant Professor, Stanford University, *United States*
-        sortby: "4"
+        sortby: "09"
 
       - image: images/madalina.jpg
         path: https://profiles.stanford.edu/madalina-vlasceanu
         title: "[Madalina Vlasceanu](https://profiles.stanford.edu/madalina-vlasceanu)"
         subtitle: Assistant Professor, Stanford Doerr School of Sustainability, *United States*
-        sortby: "4b"
+        sortby: "10"
+
+      - image: images/jelena.jpg
+        title: "Jelena Meyer"
+        subtitle: PhD student, Department of Business Analytics and Decision Sciences, Vienna University of Economics and Business (WU), *Austria*
+        sortby: "04"
+
+      - image: images/valentin.jpg
+        path: https://www.mpib-berlin.mpg.de/staff/valentin-kriegmair
+        title: "[Valentin Kriegmair](https://www.mpib-berlin.mpg.de/staff/valentin-kriegmair)"
+        subtitle: PhD student, Max Planck Institute for Human Development, *Germany*
+        sortby: "05"
+
+      - image: images/taisiia.jpg
+        path: https://www.mpib-berlin.mpg.de/staff/taisiia-tikhomirova
+        title: "[Taisiia Tikhomirova](https://www.mpib-berlin.mpg.de/staff/taisiia-tikhomirova)"
+        subtitle: PhD student, Max Planck Institute for Human Development, *Germany*
+        sortby: "06"
 
     type: grid
     image-height: 325px
