@@ -119,6 +119,32 @@ outcome_tbl <- pboot$ceilings |> filter(scope %in% names(outcome_labels)) |>
             by = c("scope" = "outcome")) |>
   mutate(label = outcome_labels[scope])
 
+# Distrust reverse-scored (not in the manuscript draft of 2026-12-16) ---------
+# Distrust is the only outcome on which an intervention that works has a
+# negative effect. Reversing it on both sides removes the credit for knowing that.
+
+center <- function(x, g) x - ave(x, g)
+two_scores <- function(d) tibble(
+  outcomes      = cor(center(d$estimate_l, d$condition), center(d$estimate_h, d$condition)),
+  interventions = cor(center(d$estimate_l, d$outcome), center(d$estimate_h, d$outcome)))
+reverse <- function(d) d |>
+  mutate(across(c(estimate_l, estimate_h), \(x) if_else(outcome == "distrust_post", -x, x)))
+grid_h    <- pboot$grid |> left_join(human, by = c("condition", "outcome"))
+noise_cov <- cov(pboot$redraws)
+ceiling_reversed <- function(g) {
+  sgn <- if_else(grid_h$outcome == "distrust_post", -1, 1)
+  same <- outer(g, g, "==")
+  m <- diag(nrow(grid_h)) - same / rowSums(same)
+  sqrt(1 - sum(diag(m %*% (noise_cov * outer(sgn, sgn)))) / sum((m %*% (grid_h$estimate_h * sgn))^2))
+}
+reversed <- map_dfr(pairs_list, \(p) two_scores(reverse(p)))
+sign_rule <- human |> mutate(estimate_l = if_else(outcome == "distrust_post", -1, 1))
+distrust <- list(
+  r_out = mean(reversed$outcomes), r_int = mean(reversed$interventions),
+  ceil_out = ceiling_reversed(grid_h$condition), ceil_int = ceiling_reversed(grid_h$outcome),
+  rule_out = cor(center(sign_rule$estimate_l, sign_rule$condition), center(sign_rule$estimate_h, sign_rule$condition)))
+print(unlist(distrust))
+
 # Split halves ----------------------------------------------------------------
 
 split_share <- pboot$ceilings$signal_share_split_half[pboot$ceilings$scope == "All effects"]
@@ -164,7 +190,7 @@ n <- list(
     summarise(rho = cor(pearson_r, r_half, method = "spearman"), m = mean(r_half)) |> as.list(),
   var_obs = pboot$observed_variance,
   var_noise = pboot$observed_variance * (1 - ceil_of("All effects")$signal_share),
-  split_share = split_share, split_r = split_share / (2 - split_share))
+  distrust = distrust, split_share = split_share, split_r = split_share / (2 - split_share))
 
 # Illustration of the ceiling: 208 simulated true effects with the estimated
 # variance of the true effects, plus sampling noise of the estimated size. The

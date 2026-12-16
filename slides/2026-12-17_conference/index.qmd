@@ -594,6 +594,7 @@ cat("```{=html}\n<div class='five-col'>",
 - [More detailed personas](#b-detail)
 - [Model and information](#b-model)
 - [Knowing only the outcomes](#b-outcomes-only)
+- [The role of distrust](#b-distrust)
 - [Spread of simulated answers](#b-spread)
 - [Demographic groups](#b-groups)
 - [Who knew what before the deadline?](#b-exposure)
@@ -825,6 +826,30 @@ Do the same with all `r n$effects` effects of that half: **r = 0.32**
 - The average effects per outcome of one half predict the other half as well as the full set of effects does, because the full set also carries more noise.
 - This is why we do not read the overall score as knowledge about single interventions, and why we separate the two questions.
 - This check was made after the results were known and was not preregistered.
+:::
+
+## How much of this is just distrust? {#b-distrust}
+
+Distrust is the only outcome that goes **down** when an intervention works.
+
+| Mean score (ceiling) | Distrust as asked | Distrust reversed |
+|:--|--:|--:|
+| Which outcomes change? | `r f2(n$r_out)` (`r f2(n$ceil_out$ceiling)`) | **`r f2(n$distrust$r_out)`** (`r f2(n$distrust$ceil_out)`) |
+| Which interventions work best? | `r f2(n$r_int)` (`r f2(n$ceil_int$ceiling)`) | **`r f2(n$distrust$r_int)`** (`r f2(n$distrust$ceil_int)`) |
+
+<br>
+
+::: {.fragment}
+Part of it. The gap gets **smaller**, but it remains.
+:::
+
+::: {.notes}
+- Take a rule that needs no AI: distrust goes down by one point, everything else goes up by one point. It already scores `r f2(n$distrust$rule_out)` on the question which outcomes change. The submissions averaged `r f2(n$r_out)`.
+- So we reverse distrust, as if the question had measured the absence of distrust. Now all outcomes point in the same direction, and knowing the direction alone earns nothing.
+- What remains is whether a submission knew that some outcomes change more than others. The mean is `r f2(n$distrust$r_out)`, which is `r pct(n$distrust$r_out / n$distrust$ceil_out)` of the ceiling, against `r pct(n$distrust$r_int / n$distrust$ceil_int)` for interventions.
+- The score for interventions does not change, because it compares interventions within one outcome.
+- The result on trust in climate scientists does not depend on this at all.
+- This check is new and was not preregistered. We have not computed intervals for it yet.
 :::
 
 ## Simulated answers varied too little {#b-spread}
