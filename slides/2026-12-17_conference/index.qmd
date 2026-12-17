@@ -1,5 +1,5 @@
 ---
-title: "Can AI predict the results of an experiment before they are known?"
+title: "A many-team test of how well language models predict an unseen megastudy"
 subtitle: "The Silicon Sample Benchmark"
 author: Jan Pfänder
 date: 2026-12-17
@@ -100,12 +100,12 @@ Which interventions, which outcomes, how many participants?
 Testing an idea that may fail would cost much less.
 :::
 ::: {.cardx .fragment}
-**Explore contexts**
+**Systematically explore contexts**
 
 In which other settings is a finding worth testing?
 :::
 ::: {.cardx .fragment}
-**Go where data are out of reach**
+**Run otherwise impossible studies**
 
 Groups that are hard to recruit, experiments that would be unethical to run
 :::
@@ -115,17 +115,17 @@ Groups that are hard to recruit, experiments that would be unethical to run
 - Planning: a prediction could serve as a pilot. Before spending money on data collection, we could find out which interventions are the most promising, which outcomes are likely to change, and how large a sample we need. I come back to these three uses at the end.
 - Bold ideas: novel ideas often fail, and failures are hard to publish. If a first test costs little, more people can afford to try.
 - Contexts: findings in the social sciences often depend on the setup of the experiment. Nobody can afford to test every setting with human participants, but predictions could point to the settings worth testing.
-- Out of reach: politicians are hard to recruit. Milgram's studies on obedience would be unethical to run today. Predictions could give a first indication there.
+- Impossible studies: politicians are hard to recruit. Milgram's studies on obedience would be unethical to run today. Predictions could give a first indication there.
 - All of this depends on one condition: the predictions have to be accurate.
 :::
 
-## Three gaps
+## Three gaps in the existing literature
 
 :::: {.spaced}
 ::: {.incremental}
 1. Models may have **seen the results**. Published studies can be part of the training data.
 2. Researchers make many **analytical choices**. In one reanalysis, the correlation between simulated and human results ranged from 0.23 to 0.84 [@cumminsThreatAnalyticFlexibility2026].
-3. Approaches are **hard to compare**, because accuracy depends on the target. The same approach reached a correlation of 0.85 on survey experiments and 0.39 on megastudies [@ashokkumarLargeLanguageModels2026b].
+3. Approaches are **hard to compare**, because accuracy depends on the target. The same approach reached a correlation of 0.85 on an archive of survey experiments and 0.39 on an archive of megastudies [@ashokkumarLargeLanguageModels2026b].
 :::
 ::::
 
@@ -136,7 +136,7 @@ Groups that are hard to recruit, experiments that would be unethical to run
 - So someone who wants to use these methods has to choose an approach, and the literature offers little help.
 :::
 
-## Our answer to each gap
+## How do we address these gaps?
 
 ::: {.rows}
 ::: {.rowx .fragment}
@@ -158,7 +158,7 @@ Approaches are hard to compare
 
 [→]{.arrow}
 
-**Many expert teams**, one target, one way of scoring
+**Many expert teams**, the same target, the same scoring procedure
 :::
 :::
 
@@ -192,17 +192,23 @@ Approaches are hard to compare
 ::: {.cardx .fragment}
 [`r n$interventions`]{.num}
 
-interventions: short texts to strengthen trust in climate scientists
+**interventions**
+
+short texts to strengthen trust in climate scientists
 :::
 ::: {.cardx .fragment}
 [`r n$outcomes`]{.num}
 
-outcomes, from trust to a donation
+**outcomes**
+
+attitudes about climate scientists and climate change, and behavioral outcomes (donation, newsletter signup)
 :::
 ::: {.cardx .fragment}
 [`r big(n$participants)`]{.num}
 
-participants in the United States
+**participants**
+
+in the United States
 :::
 :::
 
@@ -478,11 +484,11 @@ plot_dots(kd, bind_rows(ref_row("Forecasts", fc$r, n$ceil_all), ref_row("Persona
 :::
 
 ::: {.take .fragment}
-What we can say with more confidence: persona pipelines do **not seem to work better**, although the idea of silicon samples would suggest it.
+What we can say with more confidence: persona pipelines do **not seem to work better**.
 :::
 
 ::: {.notes}
-- The teams chose their approach, nothing was randomized. So the two kinds of pipelines differ in many things at once.
+- The two kinds of pipelines differ along many design features at once, so we cannot single out the causal impact of any particular feature.
 - Capable means that the main model scored at or above the median of all submissions on a public index of model capability.
 - Information on what to expect means, for example, effect sizes from earlier studies.
 - Five teams are a small basis, but the overall difference may partly come from other differences between the teams. Two of these forecasts were affected by a technical failure. Without them it is 0.48 for forecasts and 0.46 for personas, so still about the same.
@@ -512,7 +518,7 @@ What 460 social scientists would most likely use AI predictions for [@ashokkumar
 
 [→]{.arrow}
 
-[Little support: better and worse interventions were hard to tell apart]{.weak}
+[Little support: predictions were not good at telling better and worse interventions apart]{.weak}
 :::
 :::
 
@@ -544,8 +550,8 @@ A use that our results do encourage:
 :::: {.spaced}
 ::: {.incremental}
 - One megastudy, one topic, one country
-- Small effects: `r n$n_sig` of `r n$effects` were statistically significant. But this may be a **realistic test**: if we try out bold ideas, most of them will not work either.
-- The teams chose their approach, so we cannot single out the causal impact of specific features. This needs controlled experiments.
+- Small effects: `r n$n_sig` of `r n$effects` were statistically significant. But this may be a **realistic test**: if we try out bold ideas, most of them will likely not work.
+- The approaches differ along many design features, and we cannot single out the causal impact of any particular feature. This needs controlled experiments.
 :::
 ::::
 
@@ -555,22 +561,22 @@ A use that our results do encourage:
 - The next step is to vary one feature at a time: the task, the information, the model.
 :::
 
-## Summary
+## Summary: Can we predict the results of an experiment with AI? {#summary}
 
 ::: {.lead .fragment}
-**Does it work?**
+**On average, pretty well.**
 
-On average, pretty well. But not for the two things researchers would most likely use it for: power analysis and choosing interventions.
+But not for the two purposes researchers would most likely use it for: power analysis and choosing interventions.
 :::
 
 ::: {.lead .fragment}
 **What makes a prediction accurate?**
 
-Hard to tell. We need experiments that vary one design feature at a time.
+Hard to tell from our data. We need experiments that vary one design feature at a time.
 :::
 
 ::: {.take .fragment}
-One insight: **personas did not work better than forecasts**.
+One key insight: **personas did not work better than forecasts**.
 :::
 
 ::: {.notes}
@@ -588,6 +594,10 @@ One insight: **personas did not work better than forecasts**.
 For every submission: how it was built, and how it scored.
 
 [janpfander.github.io/llm_predictions_megastudy/explorer](https://janpfander.github.io/llm_predictions_megastudy/explorer/)
+
+::: {.fragment style="font-size: 3.4em; font-weight: 700; line-height: 1.1; margin-top: 0.9em;"}
+Thank you!
+:::
 :::
 ::: {.column width="38%"}
 ![](explorer_qr.png){width="340" fig-alt="QR code with the address of the submission explorer"}
@@ -848,7 +858,7 @@ One dot is one submission: [forecasts]{.forecast} and [personas]{.persona}.
 - Calibrated submissions were closer to the right size, but `r cal$Calibrated$large` were still too large and `r cal$Calibrated$small` were too small. Their effects would still have to be scaled up or down by `r pct(cal$Calibrated$miss)` on average.
 - Most of these submissions (11 of `r n$calib_n`) used one factor for all effects, taken from earlier human data or set by hand. A single factor changes the size of the effects and leaves the correlation as it is.
 - Mean size is the mean absolute effect in percentage points. In the human data it is `r f2(n$abs_human)`.
-- The teams chose whether to calibrate, so this is a comparison between different teams.
+- Calibrated and other submissions also differ along many other design features, so we cannot single out the causal impact of calibrating.
 :::
 
 ## Forecasts and personas in detail {#b-kinds}

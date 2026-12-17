@@ -443,7 +443,7 @@
 
   <meta name="author" content="Jan Pfänder">
   <meta name="dcterms.date" content="2026-12-17">
-  <title>Can AI predict the results of an experiment before they are known?</title>
+  <title>A many-team test of how well language models predict an unseen megastudy</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -1012,7 +1012,7 @@ margin-right: 0; }
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Can AI predict the results of an experiment before they are known?</h1>
+  <h1 class="title">A many-team test of how well language models predict an unseen megastudy</h1>
   <p class="subtitle">The Silicon Sample Benchmark</p>
 
 <div class="quarto-title-authors">
@@ -1090,11 +1090,11 @@ display:block!important;
 <p>Testing an idea that may fail would cost much less.</p>
 </div>
 <div class="cardx fragment">
-<p><strong>Explore contexts</strong></p>
+<p><strong>Systematically explore contexts</strong></p>
 <p>In which other settings is a finding worth testing?</p>
 </div>
 <div class="cardx fragment">
-<p><strong>Go where data are out of reach</strong></p>
+<p><strong>Run otherwise impossible studies</strong></p>
 <p>Groups that are hard to recruit, experiments that would be unethical to run</p>
 </div>
 </div>
@@ -1103,7 +1103,7 @@ display:block!important;
 <li>Planning: a prediction could serve as a pilot. Before spending money on data collection, we could find out which interventions are the most promising, which outcomes are likely to change, and how large a sample we need. I come back to these three uses at the end.</li>
 <li>Bold ideas: novel ideas often fail, and failures are hard to publish. If a first test costs little, more people can afford to try.</li>
 <li>Contexts: findings in the social sciences often depend on the setup of the experiment. Nobody can afford to test every setting with human participants, but predictions could point to the settings worth testing.</li>
-<li>Out of reach: politicians are hard to recruit. Milgram’s studies on obedience would be unethical to run today. Predictions could give a first indication there.</li>
+<li>Impossible studies: politicians are hard to recruit. Milgram’s studies on obedience would be unethical to run today. Predictions could give a first indication there.</li>
 <li>All of this depends on one condition: the predictions have to be accurate.</li>
 </ul>
 <style type="text/css">
@@ -1118,13 +1118,13 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="three-gaps" class="slide level2">
-<h2>Three gaps</h2>
+<section id="three-gaps-in-the-existing-literature" class="slide level2">
+<h2>Three gaps in the existing literature</h2>
 <div class="spaced">
 <ol type="1">
 <li class="fragment">Models may have <strong>seen the results</strong>. Published studies can be part of the training data.</li>
 <li class="fragment">Researchers make many <strong>analytical choices</strong>. In one reanalysis, the correlation between simulated and human results ranged from 0.23 to 0.84 <span class="citation" data-cites="cumminsThreatAnalyticFlexibility2026">(<a href="#/references" role="doc-biblioref" onclick>Cummins 2026</a>)</span>.</li>
-<li class="fragment">Approaches are <strong>hard to compare</strong>, because accuracy depends on the target. The same approach reached a correlation of 0.85 on survey experiments and 0.39 on megastudies <span class="citation" data-cites="ashokkumarLargeLanguageModels2026b">(<a href="#/references" role="doc-biblioref" onclick>Ashokkumar et al. 2026</a>)</span>.</li>
+<li class="fragment">Approaches are <strong>hard to compare</strong>, because accuracy depends on the target. The same approach reached a correlation of 0.85 on an archive of survey experiments and 0.39 on an archive of megastudies <span class="citation" data-cites="ashokkumarLargeLanguageModels2026b">(<a href="#/references" role="doc-biblioref" onclick>Ashokkumar et al. 2026</a>)</span>.</li>
 </ol>
 </div>
 <aside class="notes">
@@ -1146,8 +1146,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="our-answer-to-each-gap" class="slide level2">
-<h2>Our answer to each gap</h2>
+<section id="how-do-we-address-these-gaps" class="slide level2">
+<h2>How do we address these gaps?</h2>
 <div class="rows">
 <div class="rowx fragment">
 <p>Models may have seen the results</p>
@@ -1162,7 +1162,7 @@ display:block!important;
 <div class="rowx fragment">
 <p>Approaches are hard to compare</p>
 <p><span class="arrow">→</span></p>
-<p><strong>Many expert teams</strong>, one target, one way of scoring</p>
+<p><strong>Many expert teams</strong>, the same target, the same scoring procedure</p>
 </div>
 </div>
 <aside class="notes">
@@ -1220,15 +1220,18 @@ display:block!important;
 <div class="cards three">
 <div class="cardx fragment">
 <p><span class="num">16</span></p>
-<p>interventions: short texts to strengthen trust in climate scientists</p>
+<p><strong>interventions</strong></p>
+<p>short texts to strengthen trust in climate scientists</p>
 </div>
 <div class="cardx fragment">
 <p><span class="num">13</span></p>
-<p>outcomes, from trust to a donation</p>
+<p><strong>outcomes</strong></p>
+<p>attitudes about climate scientists and climate change, and behavioral outcomes (donation, newsletter signup)</p>
 </div>
 <div class="cardx fragment">
 <p><span class="num">21,602</span></p>
-<p>participants in the United States</p>
+<p><strong>participants</strong></p>
+<p>in the United States</p>
 </div>
 </div>
 <p><br></p>
@@ -2473,11 +2476,11 @@ display:block!important;
 </ul>
 </div>
 <div class="take fragment">
-<p>What we can say with more confidence: persona pipelines do <strong>not seem to work better</strong>, although the idea of silicon samples would suggest it.</p>
+<p>What we can say with more confidence: persona pipelines do <strong>not seem to work better</strong>.</p>
 </div>
 <aside class="notes">
 <ul>
-<li>The teams chose their approach, nothing was randomized. So the two kinds of pipelines differ in many things at once.</li>
+<li>The two kinds of pipelines differ along many design features at once, so we cannot single out the causal impact of any particular feature.</li>
 <li>Capable means that the main model scored at or above the median of all submissions on a public index of model capability.</li>
 <li>Information on what to expect means, for example, effect sizes from earlier studies.</li>
 <li>Five teams are a small basis, but the overall difference may partly come from other differences between the teams. Two of these forecasts were affected by a technical failure. Without them it is 0.48 for forecasts and 0.46 for personas, so still about the same.</li>
@@ -2516,7 +2519,7 @@ display:block!important;
 <p>2. <strong>Choosing interventions</strong> to test<br>
 <span class="soft">average likelihood of use: 58%</span></p>
 <p><span class="arrow">→</span></p>
-<p><span class="weak">Little support: better and worse interventions were hard to tell apart</span></p>
+<p><span class="weak">Little support: predictions were not good at telling better and worse interventions apart</span></p>
 </div>
 </div>
 <div class="fragment">
@@ -2555,8 +2558,8 @@ display:block!important;
 <div class="spaced">
 <ul>
 <li class="fragment">One megastudy, one topic, one country</li>
-<li class="fragment">Small effects: 14 of 208 were statistically significant. But this may be a <strong>realistic test</strong>: if we try out bold ideas, most of them will not work either.</li>
-<li class="fragment">The teams chose their approach, so we cannot single out the causal impact of specific features. This needs controlled experiments.</li>
+<li class="fragment">Small effects: 14 of 208 were statistically significant. But this may be a <strong>realistic test</strong>: if we try out bold ideas, most of them will likely not work.</li>
+<li class="fragment">The approaches differ along many design features, and we cannot single out the causal impact of any particular feature. This needs controlled experiments.</li>
 </ul>
 </div>
 <aside class="notes">
@@ -2578,17 +2581,17 @@ display:block!important;
 }</style></aside>
 </section>
 <section id="summary" class="slide level2">
-<h2>Summary</h2>
+<h2>Summary: Can we predict the results of an experiment with AI?</h2>
 <div class="lead fragment">
-<p><strong>Does it work?</strong></p>
-<p>On average, pretty well. But not for the two things researchers would most likely use it for: power analysis and choosing interventions.</p>
+<p><strong>On average, pretty well.</strong></p>
+<p>But not for the two purposes researchers would most likely use it for: power analysis and choosing interventions.</p>
 </div>
 <div class="lead fragment">
 <p><strong>What makes a prediction accurate?</strong></p>
-<p>Hard to tell. We need experiments that vary one design feature at a time.</p>
+<p>Hard to tell from our data. We need experiments that vary one design feature at a time.</p>
 </div>
 <div class="take fragment">
-<p>One insight: <strong>personas did not work better than forecasts</strong>.</p>
+<p>One key insight: <strong>personas did not work better than forecasts</strong>.</p>
 </div>
 <aside class="notes">
 <ul>
@@ -2615,6 +2618,9 @@ display:block!important;
 <p><br></p>
 <p>For every submission: how it was built, and how it scored.</p>
 <p><a href="https://janpfander.github.io/llm_predictions_megastudy/explorer/">janpfander.github.io/llm_predictions_megastudy/explorer</a></p>
+<div class="fragment" style="font-size: 3.4em; font-weight: 700; line-height: 1.1; margin-top: 0.9em;">
+<p>Thank you!</p>
+</div>
 </div><div class="column" style="width:38%;">
 <p><img role="img" aria-label="QR code with the address of the submission explorer" data-src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAewAAAHsAQMAAAAq5AwjAAAABlBMVEUWDy7s5P8Fvec0AAACgUlEQVR42u2dQW7DMAwEiX5A//+lfqAmtkMu6bSXAEUpjBEYqa25GGtmSVGqrU+OaeDg4ODg/x83P8Z6fJ5XxvPi4+55Pr9ct2Twml/20QEO/ve4nQo/j0PGl8jjpZjXGH8dZDBPHryr5j3Iezy/wvvxFpQfgvhFQPPg/TV/6twDvo+59L/QPPh2mj8ce0kW1NWgefDN/Hzkqn7RLQ1+HnwbzRe7/vuHug14f82XwyO5vw5e0tFbh/nhyYO39fPu5KfE/CuYW1K7li7RPHhfPz9fxRmzZO9HiDzKOBNvA97c28hM671E4ybHp2VjDJoH71y3CT1PS5NTS4r2r2H4efANNB8B/O55VipmitvhyYP31LyFUdd52FSxkcQ2GnLQPHh/P6/R/n5Li5bEefDWcT75+RVlnNpROXMmi+bB2/p5n2ANVWt3fSlauvlH8+CdNR8dZe55pN8mxE99HnwPb5NNS8R8z3BHMj/4efDeOaysh3qzEnCkHsu0IBHNg/f1NpbWjCRLk2epjFol+E5+XheJyMLAND9LDgu+hbeJvzWq368M6vPgts08bKnGaw3zTeSn9wB8gzgvvkWbDdIGCCOtKEHz4F01L9Ov4WpGrtvrNgj0mIH39zZpkcithTKd15LXgScP3tbbjCxpS+sBUyY7qM+DbzUPW96F4uHjLrVK8OZxXrtr1L1r9nrf3AnNg/eN85G3mhUnX/LW3FrMkwfvqfm8L7GG+rITSOlGQPPgfTV/hXfZi9u0r3LUFYLksOD7aD4Xat4uCZcMlycP3l7zWplJ68HLGT8Pvo2fz5NTkdKutE0rcR58q7qN2Q8Zq7G/Dfgemuffz4GDg4Pvi38Dsa9deXVLHncAAAAASUVORK5CYII=" alt="QR code with the address of the submission explorer" width="340"></p>
 </div></div>
@@ -3081,7 +3087,7 @@ white-space: pre;
 <li>Calibrated submissions were closer to the right size, but 9 were still too large and 10 were too small. Their effects would still have to be scaled up or down by 49% on average.</li>
 <li>Most of these submissions (11 of 19) used one factor for all effects, taken from earlier human data or set by hand. A single factor changes the size of the effects and leaves the correlation as it is.</li>
 <li>Mean size is the mean absolute effect in percentage points. In the human data it is 1.05.</li>
-<li>The teams chose whether to calibrate, so this is a comparison between different teams.</li>
+<li>Calibrated and other submissions also differ along many other design features, so we cannot single out the causal impact of calibrating.</li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
