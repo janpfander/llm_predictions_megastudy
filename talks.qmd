@@ -26,6 +26,4 @@ Registration is required to take part.
 | 19:20 | Panel discussion |
 | 20:00 | Close |
 
-<!-- slides
 [Slides of the talk "The benchmark and its results"](slides/2026-12-17_conference/index.html)
--->

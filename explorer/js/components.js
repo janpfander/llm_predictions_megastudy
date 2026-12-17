@@ -498,8 +498,8 @@
     ['tokens', 'Tokens'],
     ['hardware', 'Hardware'],
     ['prompt_excerpt', 'Prompt excerpt'],
-    ['validation_result', 'Checks on earlier studies'],
-    ['validation', 'Checks on earlier studies'],
+    ['validation_result', 'Checks reported by the team'],
+    ['validation', 'Checks reported by the team'],
     ['limitation', 'Limitations stated by the team'],
   ];
   /** Words for the basis of a statement. Pass the statement as second argument to tell "not reported" from "not public". */
