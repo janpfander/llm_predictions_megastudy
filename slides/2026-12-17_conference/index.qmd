@@ -487,7 +487,7 @@ What we can say with more confidence: persona pipelines do **not seem to work be
 - Capable means that the main model scored at or above the median of all submissions on a public index of model capability.
 - Information on what to expect means, for example, effect sizes from earlier studies.
 - Five teams are a small basis, but the overall difference may partly come from other differences between the teams. Two of these forecasts were affected by a technical failure. Without them it is 0.48 for forecasts and 0.46 for personas, so still about the same.
-- The idea of silicon samples is that imitating the people of a population leads to accurate predictions. We found no sign of an advantage: not overall, not within the teams that built both, and not for more detailed personas. So accurate predictions do not require simulating individual people.
+- The idea of silicon samples is that imitating the people of a population leads to accurate predictions. We found no clear sign of an advantage: overall personas scored lower, within the teams that built both the two were about the same, and more detailed personas did not score higher than simple ones. So accurate predictions do not require simulating individual people.
 :::
 
 # 4. Implications
@@ -574,7 +574,7 @@ One insight: **personas did not work better than forecasts**.
 
 ::: {.notes}
 - Does it work: the average correlation was `r f2(n$r_mean)`, with a ceiling of `r f2(n$ceil_all$ceiling)`, and the best submissions came close to the ceiling. Predictions were informative about which outcomes change. They said less about which interventions work best, and most predicted effects were too large.
-- What makes a prediction accurate: the teams differed in many things at once. What we can say is that personas did not work better than forecasts: not overall, and not in the `r n$both_n` teams that built both. So accurate predictions do not require simulating individual people.
+- What makes a prediction accurate: the teams differed in many things at once. What we can say is that personas did not work better than forecasts: overall they scored lower, and in the `r n$both_n` teams that built both, the two scored about the same (`r f2(n$both[["Forecasts"]])` for forecasts, `r f2(n$both[["Personas"]])` for personas). So accurate predictions do not require simulating individual people.
 - All of this is for one megastudy and for the models of 2026.
 :::
 
