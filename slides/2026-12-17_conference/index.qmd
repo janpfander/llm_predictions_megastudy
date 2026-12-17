@@ -7,9 +7,8 @@ date-format: "D MMMM YYYY"
 # Conference "The Silicon Sample Benchmark: results", online, 17 December 2026.
 # Slot "The benchmark and its results", 18:20 CET, 15 min and 15 min questions.
 # Numbers: slide_data.R (run first). Figures: figures.R. Typed by hand, from the
-# manuscript draft of 2026-12-16: results of other studies, fielding dates, the two
-# slides "Model and information" (pairs of models) and "What if we only know the
-# outcomes?", and a few numbers in the notes (0.48 and 0.46 without the failed run,
+# manuscript draft of 2026-12-16: results of other studies, fielding dates, the
+# slide "Model and information" (pairs of models), and a few numbers in the notes (0.48 and 0.46 without the failed run,
 # 0.70 and 0.68 in the simulation, 0.36 over 200 halves).
 # Press S for speaker notes. The notes are part of the published html.
 format:
@@ -495,19 +494,21 @@ What we can say with more confidence: persona pipelines do **not seem to work be
 ## What can we use predictions for today?
 
 ::: {.fragment}
-What 460 social scientists would most likely use AI predictions for (0 to 100) [@ashokkumarLargeLanguageModels2026b]:
+What 460 social scientists would most likely use AI predictions for [@ashokkumarLargeLanguageModels2026b]:
 :::
 
 ::: {.rows}
 ::: {.rowx .fragment}
-1\. **Power analysis** (65.9)
+1\. **Power analysis**\
+[average likelihood of use: 66%]{.soft}
 
 [→]{.arrow}
 
 [Little support: predicted effects were too large, and calibration did not help much]{.weak}
 :::
 ::: {.rowx .fragment}
-2\. **Choosing interventions** to test (58.4)
+2\. **Choosing interventions** to test\
+[average likelihood of use: 58%]{.soft}
 
 [→]{.arrow}
 
@@ -640,8 +641,8 @@ html_dots_script()
 - [Why it is `r f2(n$ceil_all$ceiling)`](#b-ceiling-why)
 - [A second way to estimate it](#b-ceiling-split)
 - [Can a submission score above it?](#b-ceiling-above)
-- [By outcome](#b-ceiling-outcomes)
-- [By intervention](#b-ceiling-interventions)
+- [Which interventions work best, for each outcome](#b-ceiling-outcomes)
+- [Which outcomes change, for each intervention](#b-ceiling-interventions)
 :::
 ::: {.column width="50%"}
 **Other questions**
@@ -650,7 +651,6 @@ html_dots_script()
 - [Forecasts and personas in detail](#b-kinds)
 - [More detailed personas](#b-detail)
 - [Model and information](#b-model)
-- [Knowing only the outcomes](#b-outcomes-only)
 - [Interventions: trust only](#b-trust)
 - [The role of distrust](#b-distrust)
 - [Spread of simulated answers](#b-spread)
@@ -695,11 +695,11 @@ The more noise there is in the human data, the lower the ceiling.
 :::
 
 ::: {.lead .fragment}
-We can calculate the noise from the number of participants and from how much their answers differ.
+The noise comes from the **standard errors** of the human effects. They depend on the number of participants and on how much their answers differ.
 :::
 
 ::: {.notes}
-- How do we know how much is noise, although we do not know the true effects? From the participants. We know how much their answers differ within a condition, and how many people were in it. This gives the standard error of every effect, so we know how far the effects would scatter by chance alone. We subtract this from the variation we observe, and what is left is our estimate of the true variation.
+- How do we know how much is noise, although we do not know the true effects? From the participants. We know how much their answers differ within a condition, and how many people were in it. This gives the standard error of every effect, so we know how far the effects would scatter by chance alone. The noise is the average squared standard error, without the part that all effects share through the common control group. We subtract this from the variation we observe, and what is left is our estimate of the true variation.
 - Why divide? True variation divided by observed variation is the share of the variation that a perfect prediction can explain. This share is an r squared.
 - Why the square root? It turns the r squared back into a correlation.
 - The same from the definition of a correlation: what two things share, divided by the spread of each. The perfect prediction and our data share only the true variation, because the noise is random. The spread is the square root of the variation. So the correlation is true variation / (√true variation × √observed variation). One √true variation cancels out, and √true variation / √observed variation remains.
@@ -743,7 +743,7 @@ Ceiling: √`r f2(n$ceil_all$signal_share)` = [`r f2(n$ceil_all$ceiling)`]{.ceil
 1. Split the participants into two random halves, 200 times. The effects in the two halves correlate at **`r f2(n$split_r)`**.
 :::
 ::: {.fragment}
-2. Convert this to two samples of full size: **`r f2(n$split_share)`**. This is the share of true variation.
+2. Convert this to two samples of full size, with the **Spearman-Brown formula**: **`r f2(n$split_share)`**. This is the share of true variation.
 :::
 ::: {.fragment}
 3. Ceiling = √`r f2(n$split_share)` = [`r f2(sqrt(n$split_share))`]{.ceiling}. The first calculation gave [`r f2(n$ceil_all$ceiling)`]{.ceiling}.
@@ -752,7 +752,7 @@ Ceiling: √`r f2(n$ceil_all$signal_share)` = [`r f2(n$ceil_all$ceiling)`]{.ceil
 
 ::: {.notes}
 - This is a check with a different logic. Two halves of the sample share only the true variation. Their noise is independent. So their agreement tells us how large the share of true variation is.
-- Each half has only half of the participants, so it is noisier than the full sample. The Spearman-Brown formula corrects for this.
+- Each half has only half of the participants, so it is noisier than the full sample. The Spearman-Brown formula corrects for this: 2r / (1 + r), here 2 × `r f2(n$split_r)` / (1 + `r f2(n$split_r)`) = `r f2(n$split_share)`.
 - Both ways lead to almost the same ceiling.
 - Why is the ceiling higher than the correlation between two human samples? Two samples both contain noise. A perfect prediction contains none, so it agrees better with a sample than another sample does.
 - Two human samples of full size would correlate at about `r f2(n$split_share)`. `r sum(s$scores$pearson_r > n$split_share)` of `r n$subs` submissions scored above that. This does not mean that the models are better than human data. A second sample has noise of its own, a prediction has none.
@@ -777,41 +777,42 @@ Ceiling: √`r f2(n$ceil_all$signal_share)` = [`r f2(n$ceil_all$ceiling)`]{.ceil
 - We also checked the ceiling in a simulation in which we know the true effects. A perfect prediction scored 0.70 on average, and the estimated ceiling was 0.68 on average. So our ceiling is slightly too low, if anything.
 :::
 
-## The ceiling differs between outcomes {#b-ceiling-outcomes}
+## Which interventions work best? {#b-ceiling-outcomes}
 
 ```{r}
 #| label: plot-outcomes
 #| fig-width: 12
 #| fig-height: 5.8
-plot_ceilings(s$outcome_tbl, "Correlation across the 16 interventions")
+plot_ceilings(s$outcome_tbl, "For each outcome:")
 ```
 
 ::: {.caption}
-Which interventions work best, outcome by outcome. Pink: ceiling with its 95% interval. White: mean score of the submissions.
+Top line: how well was it predicted which interventions work best for trust? White: mean score. Pink: ceiling, 95% interval.
 :::
 
 ::: {.notes}
+- Every line is one outcome. The question is which interventions have the largest effects on this outcome.
 - On `r sum(s$outcome_tbl$ceiling == 0)` of the `r n$outcomes` outcomes the ceiling is zero. It means that the interventions differed no more than noise alone would produce. There was nothing to predict that we could detect.
 - On these outcomes, a score says little about a submission, whether it is high or low. A mean score above the ceiling can be chance.
 - This is why the ceiling for interventions over all outcomes is only `r f2(n$ceil_int$ceiling)`, and why we look at trust separately. There the ceiling is `r f2(n$ceil_trust$ceiling)`.
 - Climate belief has the second highest ceiling. The submissions did better there than on trust.
 :::
 
-## The ceiling differs between interventions {#b-ceiling-interventions}
+## Which outcomes change? {#b-ceiling-interventions}
 
 ```{r}
 #| label: plot-interventions
 #| fig-width: 12
 #| fig-height: 5.8
-plot_ceilings(s$intervention_tbl, "Correlation across the 13 outcomes")
+plot_ceilings(s$intervention_tbl, "For each intervention:")
 ```
 
 ::: {.caption}
-Which outcomes change, intervention by intervention. Pink: ceiling with its 95% interval. White: mean score of the submissions.
+Top line: how well was it predicted which outcomes this text changes? White: mean score. Pink: ceiling, 95% interval.
 :::
 
 ::: {.notes}
-- The same picture for the other question: for one intervention, which outcomes does it change more than others?
+- Every line is one intervention. The question is which outcomes this intervention changes more than others.
 - The highest ceilings are those of `r s$intervention_tbl |> slice_max(ceiling, n = 2) |> pull(label) |> paste(collapse = " and ")`. On `r sum(s$intervention_tbl$ceiling == 0)` of the 16 interventions the ceiling is zero: the effects on the 13 outcomes differed no more than noise alone would produce.
 - Every ceiling rests on only 13 effects, so the intervals are wide and a mean score above the ceiling can be chance.
 - Distrust counts here too. It is the only outcome that goes down when an intervention works, and knowing this alone gives a good part of the score.
@@ -907,24 +908,6 @@ Same persona approach, two models: the larger or more capable model did better i
 - Among all personas, capable models did not go with higher scores on average. Within three teams that changed only the model, the larger or more capable model did better each time.
 :::
 
-## What if we only know the outcomes? {#b-outcomes-only}
-
-::: {.spaced}
-::: {.fragment}
-Take half of the human sample. Keep one number per outcome, the same for all 16 interventions. Score it against the other half: **r = 0.36**
-:::
-::: {.fragment}
-Do the same with all `r n$effects` effects of that half: **r = 0.32**
-:::
-:::
-
-::: {.notes}
-- A prediction that treats all interventions alike can reach a good overall score.
-- The average effects per outcome of one half predict the other half as well as the full set of effects does, because the full set also carries more noise.
-- This is why we do not read the overall score as knowledge about single interventions, and why we separate the two questions.
-- This check was made after the results were known and was not preregistered.
-:::
-
 ## Even on trust, interventions were hard to predict {#b-trust}
 
 ```{r}
@@ -982,7 +965,7 @@ Submissions with individual answers (`r n$vr_n`), control group, mean over 12 ou
 :::
 
 ::: {.caption}
-**Why do forecasts have individual answers?** These teams first predicted the effects and then generated individual answers to match them, mostly with a statistical procedure that sets the spread.
+[Why do forecasts have individual answers?]{.forecast} These teams first predicted the effects and then generated individual answers to match them, mostly with a statistical procedure that sets the spread.
 :::
 
 ::: {.notes}

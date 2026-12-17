@@ -152,14 +152,15 @@ plot_share <- function(n) {
 }
 
 # Ceiling and mean score of every outcome or every intervention
-plot_ceilings <- function(d, lab) {
+plot_ceilings <- function(d, what) {
   d |> mutate(label = fct_reorder2(label, mean_r, ceiling, .fun = \(a, b) 10 * last(b) + last(a), .desc = FALSE)) |>
     ggplot(aes(y = label)) +
     geom_segment(aes(x = ceiling_lo, xend = ceiling_hi), colour = col$magenta, alpha = .3, linewidth = 6) +
     geom_point(aes(x = ceiling), shape = "|", size = 8, colour = col$magenta) +
     geom_point(aes(x = mean_r), shape = 23, size = 5, fill = "white", colour = col$bg) +
     scale_x_continuous(limits = c(0, 1), breaks = seq(0, 1, .2)) +
-    labs(x = lab, y = NULL) + theme_slide
+    labs(x = "Correlation with the effects in the human data", y = NULL, subtitle = what) + theme_slide +
+    theme(plot.title.position = "plot", plot.subtitle = element_text(colour = col$green, face = "bold", size = rel(1.05)))
 }
 
 plot_spread <- function(d) {
