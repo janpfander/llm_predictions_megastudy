@@ -61,7 +61,8 @@ ref_row <- function(label, mean, ceil) tibble(label, mean, ceiling = ceil$ceilin
 # A dot plot as an SVG in the page. Pointing at a dot shows the submission and its
 # score. `d` is the data of the dots, in the same order as in the plot.
 sub_label <- function(x) str_replace(x, "submission_(\\d+)_?([a-z]?)", "Submission \\1\\2")
-html_dots <- function(p, d, w = 12, h = 4.9) {
+# by_row: the plot appears with its first row, the second row on the next click.
+html_dots <- function(p, d, w = 12, h = 4.9, by_row = FALSE) {
   drawn <- keep(ggplot_build(p)$data, \(l) "shape" %in% names(l) && nrow(l) == nrow(d) && !any(l$shape == 23))[[1]]
   # ggbeeswarm may reorder the dots: find the submission of each drawn dot by row and value
   d$row <- match(d$label, rev(unique(as.character(d$label))))
@@ -76,7 +77,23 @@ html_dots <- function(p, d, w = 12, h = 4.9) {
   parts <- str_split_1(s, "<circle ")
   stopifnot(length(parts) == nrow(d) + 1)
   s <- paste0(parts[1], paste0("<circle data-tip='", tip, "' ", parts[-1], collapse = ""))
-  cat("```{=html}\n<div class='dots'>", s, "</div>\n```\n", sep = "")
+  if (by_row) s <- step_second_row(s, d$row[match(key_p, key_d)])
+  step <- if (by_row) " fragment' data-fragment-index='1'" else "'"
+  cat("```{=html}\n<div class='dots", step, ">", s, "</div>\n```\n", sep = "")
+}
+# Marks everything that belongs to the lower of two rows as one later step
+step_second_row <- function(s, row) {
+  l <- str_split_1(s, "\n")
+  dot <- str_detect(l, "^<circle ")
+  cy  <- as.numeric(str_match(l, " cy='([\\d.]+)'")[, 2])
+  centre <- tapply(cy[dot], row, \(y) mean(range(y)))      # row 1 is the lower one
+  unit   <- unname(centre["1"] - centre["2"]) / 1.45
+  y <- coalesce(cy, as.numeric(str_match(l, " y='([\\d.]+)'")[, 2]),
+                as.numeric(str_match(l, " y1='([\\d.]+)'")[, 2]),
+                as.numeric(str_match(l, "points='[\\d.]+,([\\d.]+)")[, 2]))
+  low  <- !is.na(y) & y > mean(centre) & y < centre["1"] + .7 * unit & str_detect(l, "^<(circle|rect|line|polygon|text) ")
+  l[low] <- str_replace(l[low], "^<(\\w+) ", "<\\1 class='fragment' data-fragment-index='2' ")
+  paste(l, collapse = "\n")
 }
 html_dots_script <- function() cat("```{=html}\n<script>window.addEventListener('load',()=>document.querySelectorAll('.dots svg').forEach(s=>{const N='http://www.w3.org/2000/svg',g=document.createElementNS(N,'g'),r=document.createElementNS(N,'rect'),t=document.createElementNS(N,'text');g.setAttribute('class','tip');g.append(r,t);s.append(g);const W=s.viewBox.baseVal.width;s.querySelectorAll('circle').forEach(c=>{c.addEventListener('mouseenter',()=>{t.textContent=c.dataset.tip;g.style.display='block';const b=t.getBBox(),x=Math.min(Math.max(+c.getAttribute('cx')-b.width/2,12),W-b.width-12),y=+c.getAttribute('cy')-20;t.setAttribute('x',x);t.setAttribute('y',y);const q=t.getBBox();r.setAttribute('x',q.x-9);r.setAttribute('y',q.y-5);r.setAttribute('width',q.width+18);r.setAttribute('height',q.height+10)});c.addEventListener('mouseleave',()=>g.style.display='none')})}))</script>\n```\n")
 
@@ -108,11 +125,12 @@ html_effects <- function(pairs, r, outcome_labels, w = 760, h = 540) {
 }
 
 # The two questions inside the grid of 16 x 13 effects
-plot_grids <- function() {
+plot_grids <- function(which) {
   g <- expand_grid(panel = c("Which outcomes change?", "Which interventions work best?"),
                    intervention = 1:16, outcome = 1:13) |>
     mutate(panel = fct_inorder(panel),
-           on = if_else(panel == "Which outcomes change?", intervention == 6, outcome == 4))
+           on = if_else(panel == "Which outcomes change?", intervention == 6, outcome == 4)) |>
+    filter(panel == which)
   ggplot(g, aes(outcome, -intervention)) +
     geom_tile(aes(fill = case_when(!on ~ "off", panel == "Which outcomes change?" ~ "a", .default = "b")),
               width = .86, height = .82) +

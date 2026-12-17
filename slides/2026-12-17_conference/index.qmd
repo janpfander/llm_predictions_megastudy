@@ -190,17 +190,17 @@ Approaches are hard to compare
 ## One target: `r n$effects` effects from a human megastudy
 
 ::: {.cards .three}
-::: {.cardx}
+::: {.cardx .fragment}
 [`r n$interventions`]{.num}
 
 interventions: short texts to strengthen trust in climate scientists
 :::
-::: {.cardx}
+::: {.cardx .fragment}
 [`r n$outcomes`]{.num}
 
 outcomes, from trust to a donation
 :::
-::: {.cardx}
+::: {.cardx .fragment}
 [`r big(n$participants)`]{.num}
 
 participants in the United States
@@ -254,7 +254,7 @@ The example prompts are ours. They illustrate the two kinds of pipelines.
 ## How we score a submission
 
 :::: {.columns}
-::: {.column width="62%"}
+::: {.column .fragment width="62%"}
 ```{r}
 #| label: plot-one
 #| results: asis
@@ -265,7 +265,9 @@ html_effects(s$pairs[[best$submission]], best$pearson_r, s$outcome_labels)
 ::: {.column width="38%"}
 <br>
 
+::: {.fragment}
 One dot is one effect: one intervention on one outcome.
+:::
 
 ::: {.fragment}
 The score is the **correlation** across all `r n$effects` dots.
@@ -287,6 +289,7 @@ The score is the **correlation** across all `r n$effects` dots.
 
 ## The average correlation is [`r f2(n$r_mean)`]{.blue}
 
+:::: {.fragment}
 ```{r}
 #| label: plot-mean
 #| results: asis
@@ -297,6 +300,7 @@ plot_dots(all, ref_row("", n$r_mean, n$ceil_all), limits = c(0, 1), show_ceiling
 ::: {.caption}
 One dot is one submission (`r n$subs`).
 :::
+::::
 
 ::: {.fragment .askbox}
 How good is that?
@@ -332,6 +336,7 @@ In our data, a perfect prediction is expected to reach [r = `r f2(n$ceil_all$cei
 
 ## The best submissions came close to the ceiling
 
+:::: {.fragment}
 ```{r}
 #| label: plot-all
 #| results: asis
@@ -341,6 +346,7 @@ plot_dots(all, ref_row("", n$r_mean, n$ceil_all), limits = c(0, 1)) |> html_dots
 ::: {.caption}
 One dot is one submission (`r n$subs`). Pink line: the ceiling with its 95% interval.
 :::
+::::
 
 ::: {.notes}
 - The same dots as before, now with the ceiling. The highest score is `r f2(n$r_max)`, the ceiling is `r f2(n$ceil_all$ceiling)`.
@@ -349,6 +355,7 @@ One dot is one submission (`r n$subs`). Pink line: the ceiling with its 95% inte
 
 ## Averaging all submissions worked well
 
+:::: {.fragment}
 ```{r}
 #| label: plot-crowd
 #| results: asis
@@ -358,6 +365,7 @@ plot_dots(all, ref_row("", n$r_mean, n$ceil_all), limits = c(0, 1), crowd = n$cr
 ::: {.caption}
 Green line: for every effect, the mean of the `r n$subs` predictions, scored like a submission.
 :::
+::::
 
 ::: {.notes}
 - `r f2(n$r_mean)` is the mean of the `r n$subs` scores. Now we do something else: for each effect we first average the `r n$subs` predictions, and then we score this one averaged prediction. It reaches `r f2(n$crowd)`. Only `r n$above_crowd` submissions reached its score or more.
@@ -368,7 +376,7 @@ Green line: for every effect, the mean of the `r n$subs` predictions, scored lik
 ## Most predicted effects were too large
 
 ::: {.cards}
-::: {.cardx}
+::: {.cardx .fragment}
 Average size of an effect **in the human data**
 
 [`r f2(n$abs_human)`]{.num}
@@ -394,16 +402,28 @@ percentage points
 
 ## The average score mixes two questions
 
+::::: {.columns}
+:::: {.column .fragment width="50%"}
 ```{r}
-#| label: plot-grids
-#| fig-width: 12
-#| fig-height: 5.4
-plot_grids()
+#| label: plot-grid-outcomes
+#| fig-width: 6
+#| fig-height: 5
+plot_grids("Which outcomes change?")
 ```
 
 ::: {.caption}
 Each tile is one of the `r n$effects` effects.
 :::
+::::
+:::: {.column .fragment width="50%"}
+```{r}
+#| label: plot-grid-interventions
+#| fig-width: 6
+#| fig-height: 5
+plot_grids("Which interventions work best?")
+```
+::::
+:::::
 
 ::: {.notes}
 - On the left, take one intervention and look across the outcomes. Does it change trust more than donations? A prediction can be good at this without knowing anything about the particular intervention.
@@ -420,7 +440,7 @@ two <- bind_rows(
   s$scores |> transmute(submission, label = "Which outcomes\nchange?", x = r_outcomes, kind),
   s$scores |> transmute(submission, label = "Which interventions\nwork best?", x = r_interventions, kind))
 plot_dots(two, bind_rows(ref_row("Which outcomes\nchange?", n$r_out, n$ceil_out),
-                         ref_row("Which interventions\nwork best?", n$r_int, n$ceil_int))) |> html_dots(two, h = 5.1)
+                         ref_row("Which interventions\nwork best?", n$r_int, n$ceil_int))) |> html_dots(two, h = 5.1, by_row = TRUE)
 ```
 
 ::: {.notes}
@@ -437,7 +457,7 @@ plot_dots(two, bind_rows(ref_row("Which outcomes\nchange?", n$r_out, n$ceil_out)
 #| results: asis
 kd <- s$scores |> transmute(submission, label = factor(kind, levels = c("Forecasts", "Personas")), x = pearson_r, kind) |> arrange(label)
 plot_dots(kd, bind_rows(ref_row("Forecasts", fc$r, n$ceil_all), ref_row("Personas", pe$r, n$ceil_all)),
-          colour_by_kind = TRUE, limits = c(0, 1)) |> html_dots(kd, h = 5.1)
+          colour_by_kind = TRUE, limits = c(0, 1)) |> html_dots(kd, h = 5.1, by_row = TRUE)
 ```
 
 ::: {.notes}
@@ -474,18 +494,20 @@ What we can say with more confidence: persona pipelines do **not seem to work be
 
 ## What can we use predictions for today?
 
-What 460 social scientists would most likely use AI predictions for [@ashokkumarLargeLanguageModels2026b]:
+::: {.fragment}
+What 460 social scientists would most likely use AI predictions for (0 to 100) [@ashokkumarLargeLanguageModels2026b]:
+:::
 
 ::: {.rows}
 ::: {.rowx .fragment}
-**Power analysis**: how many participants?
+1\. **Power analysis** (65.9)
 
 [→]{.arrow}
 
-[Little support: predicted effects were too large, and calibration did not reliably help]{.weak}
+[Little support: predicted effects were too large, and calibration did not help much]{.weak}
 :::
 ::: {.rowx .fragment}
-**Choosing interventions** to test
+2\. **Choosing interventions** to test (58.4)
 
 [→]{.arrow}
 
@@ -508,7 +530,7 @@ A use that our results do encourage:
 :::
 
 ::: {.notes}
-- Ashokkumar and colleagues asked 460 social scientists how likely they would be to use AI predictions for different purposes, if a tool had been validated. The answers went from 0 to 100. Power analysis came first with a mean of 65.9, choosing interventions second with 58.4.
+- Ashokkumar and colleagues asked 460 social scientists how likely they would be to use AI predictions for different purposes, if a tool had been validated. The answers went from 0 (definitely would not use) to 100 (definitely would use). The numbers on the slide are the mean answers. They are not percentages of people. Power analysis came first with a mean of 65.9, choosing interventions second with 58.4.
 - So the two uses that researchers are most interested in are the ones our results do not support.
 - Power analysis needs effects of the right size. Of the `r n$calib_n` submissions that calibrated the size, about half were still too large and the other half were too small.
 - Choosing interventions needs a prediction that can tell better interventions from worse ones.
@@ -521,7 +543,7 @@ A use that our results do encourage:
 :::: {.spaced}
 ::: {.incremental}
 - One megastudy, one topic, one country
-- Small effects: `r n$n_sig` of `r n$effects` were statistically significant. But this may be a **realistic test**: when we plan a study, some of our ideas will not work either.
+- Small effects: `r n$n_sig` of `r n$effects` were statistically significant. But this may be a **realistic test**: if we try out bold ideas, most of them will not work either.
 - The teams chose their approach, so we cannot single out the causal impact of specific features. This needs controlled experiments.
 :::
 ::::
@@ -532,17 +554,27 @@ A use that our results do encourage:
 - The next step is to vary one feature at a time: the task, the information, the model.
 :::
 
-## Three answers
+## Summary
 
-:::: {.spaced}
-::: {.incremental}
-1. The average correlation was `r f2(n$r_mean)`, with a ceiling of `r f2(n$ceil_all$ceiling)`. The best submissions came close to the ceiling, but most predicted effects were too large.
-2. Predictions were informative about which **outcomes** change. They said less about which **interventions** work best.
-3. Accurate predictions did not require simulating people. What makes them accurate is still open.
+::: {.lead .fragment}
+**Does it work?**
+
+On average, pretty well. But not for the two things researchers would most likely use it for: power analysis and choosing interventions.
 :::
-::::
+
+::: {.lead .fragment}
+**What makes a prediction accurate?**
+
+Hard to tell. We need experiments that vary one design feature at a time.
+:::
+
+::: {.take .fragment}
+One insight: simulating people in more detail does not seem to make predictions better.
+:::
 
 ::: {.notes}
+- Does it work: the average correlation was `r f2(n$r_mean)`, with a ceiling of `r f2(n$ceil_all$ceiling)`, and the best submissions came close to the ceiling. Predictions were informative about which outcomes change. They said less about which interventions work best, and most predicted effects were too large.
+- What makes a prediction accurate: the teams differed in many things at once. Personas did not score higher than forecasts, and personas with more detailed descriptions did not score higher than simple ones (backup slide). The groups are small, so we could only have seen large differences.
 - All of this is for one megastudy and for the models of 2026.
 :::
 
