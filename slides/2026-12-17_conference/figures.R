@@ -24,7 +24,7 @@ gtext <- function(...) geom_text(..., family = "Grotesk")
 # One row of dots per group, with the mean and the ceiling.
 # d: label, x, kind. refs: label, mean, ceiling, lo, hi
 plot_dots <- function(d, refs, colour_by_kind = FALSE, show_ceiling = TRUE, crowd = NULL,
-                      limits = c(-0.25, 1), lab = "Correlation with the observed effects") {
+                      limits = c(-0.25, 1), lab = "Correlation with the effects in the human data") {
   lev <- rev(unique(as.character(refs$label)))
   at   <- 1 + 1.45 * (seq_along(lev) - 1)   # room between the rows for the labels
   d    <- d    |> mutate(y = at[match(label, lev)])
@@ -57,16 +57,31 @@ plot_dots <- function(d, refs, colour_by_kind = FALSE, show_ceiling = TRUE, crow
 
 ref_row <- function(label, mean, ceil) tibble(label, mean, ceiling = ceil$ceiling, lo = ceil$ceiling_lo, hi = ceil$ceiling_hi)
 
-# One submission: predicted against observed effects
-plot_effects <- function(pairs, r) {
-  ggplot(pairs, aes(estimate_l, estimate_h)) +
-    geom_hline(yintercept = 0, colour = col$rule) + geom_vline(xintercept = 0, colour = col$rule) +
-    geom_point(colour = col$cyan, alpha = 0.75, size = 3.2) +
-    annotate("text", x = -Inf, y = Inf, label = paste("r =", f2(r)), hjust = -0.2, vjust = 1.6,
-             colour = "white", size = 9, fontface = "bold", family = "Grotesk") +
-    scale_y_continuous(labels = \(x) sub("^-", "\u2212", x)) + scale_x_continuous(labels = \(x) sub("^-", "\u2212", x)) +
-    labs(x = "Predicted effect (percentage points)", y = "Observed effect (percentage points)") +
-    theme_slide + theme(panel.grid.major = element_blank())
+# One submission: predicted effects against the effects in the human data, as an
+# SVG. Pointing at a dot writes its intervention and outcome above the plot.
+html_effects <- function(pairs, r, outcome_labels, w = 760, h = 540) {
+  num <- function(x) sub("^-", "\u2212", sprintf("%.1f", x))
+  esc <- function(x) gsub('"', "&quot;", gsub("<", "&lt;", gsub("&", "&amp;", x)))
+  m <- list(l = 80, r = 15, t = 50, b = 75)
+  px <- scales::rescale_pal(c(m$l, w - m$r)); py <- scales::rescale_pal(c(h - m$b, m$t))
+  rx <- range(pairs$estimate_l, 0) + c(-.12, .12); ry <- range(pairs$estimate_h, 0) + c(-.4, .4)
+  sx <- \(v) round(px((v - rx[1]) / diff(rx)), 1); sy <- \(v) round(py((v - ry[1]) / diff(ry)), 1)
+  bx <- scales::breaks_extended(5)(pairs$estimate_l); bx <- bx[bx >= rx[1] & bx <= rx[2]]
+  by <- scales::breaks_extended(5)(pairs$estimate_h); by <- by[by >= ry[1] & by <= ry[2]]
+  dots <- pairs |> mutate(
+    what = esc(paste0(condition, " \u00d7 ", outcome_labels[outcome])),
+    how = paste0("predicted ", num(estimate_l), ", human data ", num(estimate_h)))
+  cat("```{=html}\n", glue::glue('<svg class="effects" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Predicted effects against the effects in the human data, r = {f2(r)}">'),
+    glue::glue('<line class="zero" x1="{m$l}" x2="{w - m$r}" y1="{sy(0)}" y2="{sy(0)}"/><line class="zero" x1="{sx(0)}" x2="{sx(0)}" y1="{m$t}" y2="{h - m$b}"/>'),
+    glue::glue('<text class="tick" text-anchor="middle" x="{sx(bx)}" y="{h - m$b + 28}">{sub("^-", "\u2212", bx)}</text>'),
+    glue::glue('<text class="tick" text-anchor="end" x="{m$l - 12}" y="{sy(by) + 7}">{sub("^-", "\u2212", by)}</text>'),
+    glue::glue('<text class="axis" text-anchor="middle" x="{(m$l + w - m$r) / 2}" y="{h - 12}">Predicted effect (percentage points)</text>'),
+    glue::glue('<text class="axis" text-anchor="middle" transform="translate(24 {(m$t + h - m$b) / 2}) rotate(-90)">Effect in the human data (percentage points)</text>'),
+    glue::glue('<text class="r" x="{m$l + 15}" y="{m$t + 45}">r = {f2(r)}</text>'),
+    glue::glue_data(dots, '<circle cx="{sx(estimate_l)}" cy="{sy(estimate_h)}" r="6.5" data-what="{what}" data-how="{how}"/>'),
+    glue::glue('<text class="read" x="{m$l}" y="18"></text><text class="read how" x="{m$l}" y="42"></text></svg>'),
+    "<script>document.querySelectorAll('svg.effects').forEach(s=>{const t=s.querySelectorAll('.read');s.querySelectorAll('circle').forEach(c=>{c.addEventListener('mouseenter',()=>{t[0].textContent=c.dataset.what;t[1].textContent=c.dataset.how});c.addEventListener('mouseleave',()=>{t[0].textContent=t[1].textContent=''})})})</script>",
+    "```\n", sep = "\n")
 }
 
 # The two questions inside the grid of 16 x 13 effects
@@ -82,17 +97,6 @@ plot_grids <- function() {
     facet_wrap(~panel) + labs(x = "13 outcomes", y = "16 interventions") +
     theme_slide + theme(axis.text = element_blank(), panel.grid.major = element_blank(),
                         panel.spacing = unit(3, "lines"), strip.text = element_text(size = rel(1.1)))
-}
-
-# Mean size of the effects
-plot_size <- function(n) {
-  tibble(what = fct_inorder(c("Observed", "Predicted")), v = c(n$abs_human, n$abs_pred)) |>
-    ggplot(aes(v, fct_rev(what), fill = what)) + geom_col(width = .6) +
-    gtext(aes(label = f2(v)), hjust = -.2, colour = "white", size = 9, fontface = "bold") +
-    scale_fill_manual(values = c(Observed = col$soft, Predicted = col$orange)) +
-    scale_x_continuous(limits = c(0, 3.1), expand = c(0, 0)) +
-    labs(x = "Mean absolute effect (percentage points)", y = NULL) + theme_slide +
-    theme(panel.grid.major = element_blank(), axis.text.x = element_blank(), axis.text.y = element_text(size = rel(1.2), face = "bold"))
 }
 
 plot_ceiling_demo <- function(d) {

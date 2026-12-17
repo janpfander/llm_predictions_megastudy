@@ -124,3 +124,20 @@ $green: #6EF7A0;
 .reveal #title-slide .quarto-title-author-name, .reveal #title-slide .date { color: $soft; text-align: left; }
 .reveal #title-slide .quarto-title-authors { justify-content: flex-start; }
 .reveal #title-slide .quarto-title-author { padding-left: 0; }
+
+// Correlation in the blue of the dots
+.reveal .blue { color: $cyan; }
+
+// Scatter plot of one submission
+.reveal svg.effects { display: block; width: 100%; height: auto; font-family: "Space Grotesk", sans-serif; }
+.reveal svg.effects circle { fill: $cyan; fill-opacity: 0.75; }
+.reveal svg.effects circle:hover { fill: $magenta; fill-opacity: 1; stroke: white; stroke-width: 2; }
+.reveal svg.effects .zero { stroke: $rule; stroke-width: 1.5; }
+.reveal svg.effects .tick { fill: $body-color; font-size: 20px; }
+.reveal svg.effects .axis { fill: $soft; font-size: 20px; }
+.reveal svg.effects .r { fill: $cyan; font-size: 32px; font-weight: 700; }
+.reveal svg.effects .read { fill: $body-color; font-size: 20px; font-weight: 700; }
+.reveal svg.effects .read.how { font-weight: 400; fill: $soft; }
+
+// Question after a caption, without changing the height of the plot
+.reveal .ask { color: $body-color; font-size: 1.5em; line-height: 0.9; font-weight: 700; margin-left: 0.8em; }
