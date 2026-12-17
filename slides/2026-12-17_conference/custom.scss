@@ -139,5 +139,37 @@ $green: #6EF7A0;
 .reveal svg.effects .read { fill: $body-color; font-size: 20px; font-weight: 700; }
 .reveal svg.effects .read.how { font-weight: 400; fill: $soft; }
 
-// Question after a caption, without changing the height of the plot
-.reveal .ask { color: $body-color; font-size: 1.5em; line-height: 0.9; font-weight: 700; margin-left: 0.8em; }
+// Dot plots drawn into the page
+.reveal .dots svg { display: block; width: 100%; height: auto; font-family: "Space Grotesk", sans-serif; }
+.reveal .dots circle:hover { stroke: white !important; stroke-width: 2.5 !important; fill-opacity: 1 !important; }
+.reveal .dots .tip { display: none; pointer-events: none; }
+.reveal .dots .tip rect { fill: $panel; stroke: $cyan; stroke-width: 1.5; rx: 6px; }
+.reveal .dots .tip text { fill: white; font-size: 17px; font-weight: 700; }
+
+// Question that appears in a box beside the dots
+.reveal .askbox {
+  position: absolute;
+  left: 835px;
+  top: 190px;
+  background: $panel;
+  border: 2px solid $cyan;
+  border-radius: 8px;
+  padding: 22px 32px;
+  font-size: 1.35em;
+  font-weight: 700;
+}
+.reveal .askbox p { margin: 0; }
+
+// Conclusion in a box below a list
+.reveal .take {
+  background: $panel;
+  border: 1px solid $rule;
+  border-left: 6px solid $green;
+  border-radius: 8px;
+  padding: 20px 28px;
+  margin-top: 1em;
+  font-size: 1.15em;
+}
+.reveal .take p { margin: 0; }
+.reveal .lead { font-size: 1.15em; margin-top: 1em; }
+.reveal .lead li { margin-bottom: 0.6em; }

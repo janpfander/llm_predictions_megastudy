@@ -25,6 +25,7 @@ gtext <- function(...) geom_text(..., family = "Grotesk")
 # d: label, x, kind. refs: label, mean, ceiling, lo, hi
 plot_dots <- function(d, refs, colour_by_kind = FALSE, show_ceiling = TRUE, crowd = NULL,
                       limits = c(-0.25, 1), lab = "Correlation with the effects in the human data") {
+  mean_col <- if (colour_by_kind) unname(kind_cols[as.character(refs$label)]) else col$cyan
   lev <- rev(unique(as.character(refs$label)))
   at   <- 1 + 1.45 * (seq_along(lev) - 1)   # room between the rows for the labels
   d    <- d    |> mutate(y = at[match(label, lev)])
@@ -42,9 +43,9 @@ plot_dots <- function(d, refs, colour_by_kind = FALSE, show_ceiling = TRUE, crow
       geom_quasirandom(aes(colour = kind), orientation = "y", width = 0.22, size = 3.4, alpha = 0.85)
      else geom_quasirandom(colour = col$soft, orientation = "y", width = 0.22, size = 3.4, alpha = 0.8)) +
     scale_colour_manual(values = kind_cols) +
-    geom_point(data = refs, aes(x = mean), shape = 23, size = 7, fill = "white", colour = col$bg, stroke = 1.2) +
+    geom_point(data = refs, aes(x = mean), shape = 23, size = 7.5, fill = mean_col, colour = "white", stroke = 1.2) +
     gtext(data = refs, aes(x = mean, y = y - .47, label = paste("mean score", f2(mean))),
-          colour = "white", size = 6, fontface = "bold", vjust = 1)
+          colour = mean_col, size = 6, fontface = "bold", vjust = 1)
   if (!is.null(crowd)) p <- p +
     annotate("segment", x = crowd, xend = crowd, y = .6, yend = 1.4, colour = col$green, linewidth = 1.6) +
     annotate("text", x = crowd + .012, y = 1.47, label = paste("averaged prediction", f2(crowd)), colour = col$green,
@@ -56,6 +57,28 @@ plot_dots <- function(d, refs, colour_by_kind = FALSE, show_ceiling = TRUE, crow
 }
 
 ref_row <- function(label, mean, ceil) tibble(label, mean, ceiling = ceil$ceiling, lo = ceil$ceiling_lo, hi = ceil$ceiling_hi)
+
+# A dot plot as an SVG in the page. Pointing at a dot shows the submission and its
+# score. `d` is the data of the dots, in the same order as in the plot.
+sub_label <- function(x) str_replace(x, "submission_(\\d+)_?([a-z]?)", "Submission \\1\\2")
+html_dots <- function(p, d, w = 12, h = 4.9) {
+  drawn <- keep(ggplot_build(p)$data, \(l) "shape" %in% names(l) && nrow(l) == nrow(d) && !any(l$shape == 23))[[1]]
+  # ggbeeswarm may reorder the dots: find the submission of each drawn dot by row and value
+  d$row <- match(d$label, rev(unique(as.character(d$label))))
+  key_d <- make.unique(paste(d$row, sprintf("%.10f", d$x)))
+  key_p <- make.unique(paste(round((drawn$y - 1) / 1.45) + 1, sprintf("%.10f", drawn$x)))
+  stopifnot(setequal(key_d, key_p))
+  tip <- paste0(sub_label(d$submission), ": ", f2(d$x))[match(key_p, key_d)]
+  f <- svglite::svgstring(width = w, height = h, bg = "transparent", standalone = FALSE, fix_text_size = FALSE)
+  print(p); dev.off()
+  s <- f() |> str_remove_all(" clip-path='url\\([^)]*\\)'") |> str_replace_all("(?<!Space )Grotesk", "Space Grotesk") |>
+    str_replace("<svg ", "<svg data-dots='1' ")
+  parts <- str_split_1(s, "<circle ")
+  stopifnot(length(parts) == nrow(d) + 1)
+  s <- paste0(parts[1], paste0("<circle data-tip='", tip, "' ", parts[-1], collapse = ""))
+  cat("```{=html}\n<div class='dots'>", s, "</div>\n```\n", sep = "")
+}
+html_dots_script <- function() cat("```{=html}\n<script>window.addEventListener('load',()=>document.querySelectorAll('.dots svg').forEach(s=>{const N='http://www.w3.org/2000/svg',g=document.createElementNS(N,'g'),r=document.createElementNS(N,'rect'),t=document.createElementNS(N,'text');g.setAttribute('class','tip');g.append(r,t);s.append(g);const W=s.viewBox.baseVal.width;s.querySelectorAll('circle').forEach(c=>{c.addEventListener('mouseenter',()=>{t.textContent=c.dataset.tip;g.style.display='block';const b=t.getBBox(),x=Math.min(Math.max(+c.getAttribute('cx')-b.width/2,12),W-b.width-12),y=+c.getAttribute('cy')-20;t.setAttribute('x',x);t.setAttribute('y',y);const q=t.getBBox();r.setAttribute('x',q.x-9);r.setAttribute('y',q.y-5);r.setAttribute('width',q.width+18);r.setAttribute('height',q.height+10)});c.addEventListener('mouseleave',()=>g.style.display='none')})}))</script>\n```\n")
 
 # One submission: predicted effects against the effects in the human data, as an
 # SVG. Pointing at a dot writes its intervention and outcome above the plot.
@@ -95,7 +118,7 @@ plot_grids <- function() {
               width = .86, height = .82) +
     scale_fill_manual(values = c(off = "#2B2058", a = col$ink, b = col$ink)) +
     facet_wrap(~panel) + labs(x = "13 outcomes", y = "16 interventions") +
-    theme_slide + theme(axis.text = element_blank(), panel.grid.major = element_blank(),
+    theme_slide + theme(axis.text = element_blank(), panel.grid.major.x = element_blank(),
                         panel.spacing = unit(3, "lines"), strip.text = element_text(size = rel(1.1)))
 }
 
@@ -108,7 +131,7 @@ plot_ceiling_demo <- function(d) {
     geom_point(colour = col$magenta, alpha = .7, size = 2.8) + facet_wrap(~p) +
     coord_cartesian(xlim = c(-lim, lim), ylim = c(-lim, lim)) +
     labs(x = "True effect, which is also the perfect prediction", y = "Observed effect") + theme_slide +
-    theme(panel.grid.major = element_blank(), axis.text = element_blank(), panel.spacing = unit(5, "lines"), aspect.ratio = .85)
+    theme(panel.grid.major.x = element_blank(), axis.text = element_blank(), panel.spacing = unit(5, "lines"), aspect.ratio = .85)
 }
 
 plot_share <- function(n) {
@@ -152,4 +175,20 @@ plot_ranking <- function(scores, ceil) {
     labs(x = "Submissions, from the highest to the lowest score", y = "Correlation") + theme_slide +
     theme(axis.text.x = element_blank(),
           panel.grid.major.x = element_blank(), panel.grid.major.y = element_line(colour = col$rule, linewidth = .4))
+}
+
+# Calibration slopes of submissions with and without calibration, 1 is ideal
+plot_slopes <- function(d) {
+  lev <- rev(unique(as.character(d$label)))
+  d <- d |> mutate(y = 1 + 1.45 * (match(label, lev) - 1))
+  ggplot(d, aes(x, y)) +
+    geom_vline(xintercept = 1, colour = col$ink, linewidth = 1, linetype = "dashed") +
+    geom_quasirandom(aes(colour = kind), orientation = "y", width = .3, size = 3.8, alpha = .85) +
+    scale_colour_manual(values = kind_cols) +
+    annotate("text", x = .98, y = 3.25, label = "effects too large", hjust = 1, colour = col$soft, size = 6, family = "Grotesk") +
+    annotate("text", x = 1.02, y = 3.25, label = "effects too small", hjust = 0, colour = col$soft, size = 6, family = "Grotesk") +
+    scale_y_continuous(breaks = 1 + 1.45 * (seq_along(lev) - 1), labels = lev, limits = c(.4, 3.4)) +
+    scale_x_continuous(labels = \(x) sub("^-", "\u2212", sprintf("%.1f", x))) +
+    labs(x = "Calibration slope (1 is ideal)", y = NULL) + theme_slide +
+    theme(axis.text.y = element_text(face = "bold", size = rel(1), hjust = 0, lineheight = 1))
 }

@@ -187,7 +187,7 @@ Approaches are hard to compare
 
 # 2. The benchmark
 
-## One target: `r n$effects` effects
+## One target: `r n$effects` effects from a human megastudy
 
 ::: {.cards .three}
 ::: {.cardx}
@@ -227,14 +227,14 @@ Task: predict the effect of every intervention on every outcome
 
 "You are a 45-year-old woman from Ohio. Read this text. How much do you trust climate scientists?"
 
-The model simulates many people.
+[The model simulates many people.]{.soft}
 :::
 ::: {.cardx .top-forecast .fragment}
 [Forecasts]{.forecast} · `r fc$n` submissions
 
 "Here is an experiment. How much will this text change trust in climate scientists?"
 
-The model provides the average result directly.
+[The model provides the average result directly.]{.soft}
 :::
 :::
 
@@ -289,18 +289,21 @@ The score is the **correlation** across all `r n$effects` dots.
 
 ```{r}
 #| label: plot-mean
-#| fig-width: 12
-#| fig-height: 4.9
-all <- s$scores |> transmute(label = "", x = pearson_r, kind)
-plot_dots(all, ref_row("", n$r_mean, n$ceil_all), limits = c(0, 1), show_ceiling = FALSE)
+#| results: asis
+all <- s$scores |> transmute(submission, label = "", x = pearson_r, kind)
+plot_dots(all, ref_row("", n$r_mean, n$ceil_all), limits = c(0, 1), show_ceiling = FALSE) |> html_dots(all)
 ```
 
 ::: {.caption}
-One dot is one submission (`r n$subs`). [How good is that?]{.fragment .ask}
+One dot is one submission (`r n$subs`).
+:::
+
+::: {.fragment .askbox}
+How good is that?
 :::
 
 ::: {.notes}
-- Now every submission is one dot. Scores went from `r f2(n$r_min)` to `r f2(n$r_max)`, with a mean of `r f2(n$r_mean)`. So the predictions carried information, and they differed a lot.
+- Now every submission is one dot. Point at a dot to see which submission it is and its score. Scores went from `r f2(n$r_min)` to `r f2(n$r_max)`, with a mean of `r f2(n$r_mean)`. So the predictions carried information, and they differed a lot.
 - Is 0.45 good or bad? We would like to compare it with the best possible score. That score is not 1.
 :::
 
@@ -331,9 +334,8 @@ In our data, a perfect prediction is expected to reach [r = `r f2(n$ceil_all$cei
 
 ```{r}
 #| label: plot-all
-#| fig-width: 12
-#| fig-height: 4.9
-plot_dots(all, ref_row("", n$r_mean, n$ceil_all), limits = c(0, 1))
+#| results: asis
+plot_dots(all, ref_row("", n$r_mean, n$ceil_all), limits = c(0, 1)) |> html_dots(all)
 ```
 
 ::: {.caption}
@@ -349,9 +351,8 @@ One dot is one submission (`r n$subs`). Pink line: the ceiling with its 95% inte
 
 ```{r}
 #| label: plot-crowd
-#| fig-width: 12
-#| fig-height: 4.9
-plot_dots(all, ref_row("", n$r_mean, n$ceil_all), limits = c(0, 1), crowd = n$crowd)
+#| results: asis
+plot_dots(all, ref_row("", n$r_mean, n$ceil_all), limits = c(0, 1), crowd = n$crowd) |> html_dots(all)
 ```
 
 ::: {.caption}
@@ -383,13 +384,11 @@ percentage points
 :::
 :::
 
-::: {.fragment}
-`r n$worse_than_zero` of `r n$subs` submissions had a larger error than predicting **no effect at all**.
-:::
-
 ::: {.notes}
 - The two numbers leave the sign aside: how far an effect is from zero, on average over the `r n$effects` effects. Predicted effects were on average `r sprintf("%.1f", n$abs_pred / n$abs_human)` times as large as the effects we measured with real participants.
-- The simplest comparison is to predict zero for everything. `r n$worse_than_zero` of the `r n$subs` submissions had a larger error than that.
+- The calibration slope says the same. It is the number by which the predicted effects would have to be multiplied to match the human data. 1 is ideal. The mean was `r f2(n$beta)`, so the effects of a typical submission would have to be cut to about half. The slope was below 1 for `r n$beta_below1` of the `r n$subs` submissions.
+- If someone asks about the error: `r n$worse_than_zero` of the `r n$subs` submissions had a larger error (RMSE) than predicting no effect at all. This does not contradict the correlation, which ignores the size of the effects.
+- Some teams calibrated the size afterwards. This did not reliably solve the problem, there is a backup slide.
 - A submission can put the effects in a good order and still get their size wrong.
 :::
 
@@ -416,51 +415,29 @@ Each tile is one of the `r n$effects` effects.
 
 ```{r}
 #| label: plot-two
-#| fig-width: 12
-#| fig-height: 5.9
+#| results: asis
 two <- bind_rows(
-  s$scores |> transmute(label = "Which outcomes\nchange?", x = r_outcomes, kind),
-  s$scores |> transmute(label = "Which interventions\nwork best?", x = r_interventions, kind))
+  s$scores |> transmute(submission, label = "Which outcomes\nchange?", x = r_outcomes, kind),
+  s$scores |> transmute(submission, label = "Which interventions\nwork best?", x = r_interventions, kind))
 plot_dots(two, bind_rows(ref_row("Which outcomes\nchange?", n$r_out, n$ceil_out),
-                         ref_row("Which interventions\nwork best?", n$r_int, n$ceil_int)))
+                         ref_row("Which interventions\nwork best?", n$r_int, n$ceil_int))) |> html_dots(two, h = 5.1)
 ```
 
 ::: {.notes}
 - This is the main result.
 - Which outcomes change: `r pct(n$r_out / n$ceil_out$ceiling)` of the ceiling. Which interventions work best: `r pct(n$r_int / n$ceil_int$ceiling)` of the ceiling.
 - Part of the advantage for outcomes comes from one outcome, distrust, which goes down when an intervention works. If we reverse it, outcomes fall from `r pct(n$r_out / n$ceil_out$ceiling)` to `r pct(n$distrust$r_out / n$distrust$ceil_out)` of the ceiling, and interventions stay at `r pct(n$distrust$r_int / n$distrust$ceil_int)`. So the safer conclusion is that choosing interventions is hard.
-- The second question has a lower ceiling, because the interventions differed little on many outcomes. So let us look at the outcome where the human data are clearest.
-:::
-
-## Even on trust, interventions were hard to predict
-
-```{r}
-#| label: plot-trust
-#| fig-width: 12
-#| fig-height: 4.6
-tr <- "Which interventions\nincrease trust\nthe most?"
-plot_dots(s$scores |> transmute(label = tr, x = r_primary, kind), ref_row(tr, n$r_trust, n$ceil_trust),
-          limits = c(-0.3, 1))
-```
-
-::: {.caption}
-Trust in climate scientists, the primary outcome of the megastudy.
-:::
-
-::: {.notes}
-- Trust in climate scientists is the primary outcome. Here the interventions clearly differed in how well they worked, so the ceiling is high.
-- The submissions reached `r f2(n$r_trust)` on average. Noise in the human data cannot explain why they were so far from the ceiling.
+- The second question has a lower ceiling, because the interventions differed little on many outcomes. But the result also holds for trust in climate scientists, the primary outcome, where the interventions clearly differed: the mean score is `r f2(n$r_trust)`, the ceiling is `r f2(n$ceil_trust$ceiling)`. There is a backup slide.
 :::
 
 ## Forecasts scored higher than personas
 
 ```{r}
 #| label: plot-kinds
-#| fig-width: 12
-#| fig-height: 5.7
-kd <- s$scores |> transmute(label = factor(kind, levels = c("Forecasts", "Personas")), x = pearson_r, kind) |> arrange(label)
+#| results: asis
+kd <- s$scores |> transmute(submission, label = factor(kind, levels = c("Forecasts", "Personas")), x = pearson_r, kind) |> arrange(label)
 plot_dots(kd, bind_rows(ref_row("Forecasts", fc$r, n$ceil_all), ref_row("Personas", pe$r, n$ceil_all)),
-          colour_by_kind = TRUE, limits = c(0, 1))
+          colour_by_kind = TRUE, limits = c(0, 1)) |> html_dots(kd, h = 5.1)
 ```
 
 ::: {.notes}
@@ -470,58 +447,73 @@ plot_dots(kd, bind_rows(ref_row("Forecasts", fc$r, n$ceil_all), ref_row("Persona
 - Forecasts were also closer in size: `r f2(fc$abs_pred)` percentage points on average, against `r f2(pe$abs_pred)` for personas and `r f2(n$abs_human)` in the human data.
 :::
 
-## This does not show that forecasting is better
+## So, are forecasts the better approach?
 
-:::: {.spaced}
-::: {.incremental}
-- The teams chose their approach. Nothing was randomized.
-- Forecasts more often used highly capable models (`r fc$capable` of `r fc$n` against `r pe$capable` of `r pe$n`) and information on what effects to expect (`r fc$informed` of `r fc$n` against `r pe$informed` of `r pe$n`).
-- In the `r n$both_n` teams that built both kinds of pipelines, the two scored **about the same** (`r f2(n$both[["Forecasts"]])` against `r f2(n$both[["Personas"]])`).
+::: {.lead .fragment}
+**We cannot tell.** The approaches differ in many ways that could explain the difference.
 :::
-::::
+
+::: {.incremental .lead}
+- Forecasts more often used highly capable models (`r fc$capable` of `r fc$n` against `r pe$capable` of `r pe$n`) and information on what effects to expect (`r fc$informed` of `r fc$n` against `r pe$informed` of `r pe$n`).
+- In the `r n$both_n` teams that built both kinds of pipelines, the two scored about the same (`r f2(n$both[["Forecasts"]])` against `r f2(n$both[["Personas"]])`).
+:::
+
+::: {.take .fragment}
+What we can say with more confidence: persona pipelines do **not seem to work better**, although the idea of silicon samples would suggest it.
+:::
 
 ::: {.notes}
-- The two kinds of pipelines differ in many things at once.
+- The teams chose their approach, nothing was randomized. So the two kinds of pipelines differ in many things at once.
 - Capable means that the main model scored at or above the median of all submissions on a public index of model capability.
 - Information on what to expect means, for example, effect sizes from earlier studies.
 - Five teams are a small basis, but the overall difference may partly come from other differences between the teams. Two of these forecasts were affected by a technical failure. Without them it is 0.48 for forecasts and 0.46 for personas, so still about the same.
-- What we can say: accurate predictions do not require simulating individual people.
+- The idea of silicon samples is that imitating the people of a population leads to accurate predictions. We found no sign of an advantage: not overall, not within the teams that built both, and not for more detailed personas. So accurate predictions do not require simulating individual people.
 :::
 
 # 4. Implications
 
 ## What can we use predictions for today?
 
+What 460 social scientists would most likely use AI predictions for [@ashokkumarLargeLanguageModels2026b]:
+
 ::: {.rows}
 ::: {.rowx .fragment}
-Which **outcomes** may change
+**Power analysis**: how many participants?
+
+[→]{.arrow}
+
+[Little support: predicted effects were too large, and calibration did not reliably help]{.weak}
+:::
+::: {.rowx .fragment}
+**Choosing interventions** to test
+
+[→]{.arrow}
+
+[Little support: better and worse interventions were hard to tell apart]{.weak}
+:::
+:::
+
+::: {.fragment}
+A use that our results do encourage:
+
+::: {.rows}
+::: {.rowx}
+**Choosing outcomes** that may change
 
 [→]{.arrow}
 
 [Encouraging]{.crowd}
 :::
-::: {.rowx .fragment}
-Which **interventions** to test
-
-[→]{.arrow}
-
-[Little support so far: hard to tell better from worse ones]{.weak}
-:::
-::: {.rowx .fragment}
-How large a **sample** we need
-
-[→]{.arrow}
-
-[Little support so far: predicted effects were too large]{.weak}
 :::
 :::
 
 ::: {.notes}
-- These are the three questions of planning an experiment from the beginning.
-- Outcomes: useful if you have to choose between several outcomes, or want to know how far an effect may reach, for example from attitudes to behavior.
+- Ashokkumar and colleagues asked 460 social scientists how likely they would be to use AI predictions for different purposes, if a tool had been validated. The answers went from 0 to 100. Power analysis came first with a mean of 65.9, choosing interventions second with 58.4.
+- So the two uses that researchers are most interested in are the ones our results do not support.
+- Power analysis needs effects of the right size. Of the `r n$calib_n` submissions that calibrated the size, about half were still too large and the other half were too small.
+- Choosing interventions needs a prediction that can tell better interventions from worse ones.
+- Outcomes: useful if you have to choose between several outcomes, or want to know how far an effect may reach, for example from attitudes to behavior. In many experiments the research question already sets the outcome.
 - The other uses from the beginning, such as new contexts or groups that are hard to recruit, go further than what we tested.
-- Interventions: this needs a prediction that can tell better interventions from worse ones.
-- Sample size: this needs effects of the right size. Some teams corrected the size. About half of these corrections were too weak and the other half too strong.
 :::
 
 ## Limits of this study
@@ -529,13 +521,13 @@ How large a **sample** we need
 :::: {.spaced}
 ::: {.incremental}
 - One megastudy, one topic, one country
-- Small effects: `r n$n_sig` of `r n$effects` were statistically significant
-- The teams chose their approach, so we cannot say which feature makes a prediction accurate. This needs controlled experiments.
+- Small effects: `r n$n_sig` of `r n$effects` were statistically significant. But this may be a **realistic test**: when we plan a study, some of our ideas will not work either.
+- The teams chose their approach, so we cannot single out the causal impact of specific features. This needs controlled experiments.
 :::
 ::::
 
 ::: {.notes}
-- Small effects make it a hard test, but also a realistic one. A megastudy reports every intervention, also those that did not work.
+- Small effects make it a hard test, but probably a realistic one for the uses on the last slide. Published studies contain mostly positive results. A megastudy reports every intervention, also those that did not work.
 - The teams were invited experts, so typical users may do worse. The models are those of 2026, and newer ones may give other results.
 - The next step is to vary one feature at a time: the task, the information, the model.
 :::
@@ -600,6 +592,11 @@ cat("```{=html}\n<div class='five-col'>",
 
 # Backup
 
+```{r}
+#| results: asis
+html_dots_script()
+```
+
 ## Contents of the backup
 
 :::: {.columns}
@@ -616,11 +613,12 @@ cat("```{=html}\n<div class='five-col'>",
 **Other questions**
 
 - [Ranking of all submissions](#b-ranking)
-- [Correcting the size of effects](#b-calibration)
+- [Calibrating the size of effects](#b-calibration)
 - [Forecasts and personas in detail](#b-kinds)
 - [More detailed personas](#b-detail)
 - [Model and information](#b-model)
 - [Knowing only the outcomes](#b-outcomes-only)
+- [Interventions: trust only](#b-trust)
 - [The role of distrust](#b-distrust)
 - [Spread of simulated answers](#b-spread)
 - [Demographic groups](#b-groups)
@@ -763,21 +761,33 @@ plot_ranking(s$scores, n$ceil_all)
 - The seven submissions with the highest scores are all forecasts. They come from only four different approaches.
 :::
 
-## Can teams correct the size of their effects? {#b-calibration}
+## Calibration did not reliably fix the size {#b-calibration}
 
-:::: {.spaced}
-::: {.incremental}
-- `r n$calib_n` submissions from `r n$calib_teams` teams corrected the size after the model had answered.
-- In `r n$calib_large` of them the effects were still too large, in `r n$calib_small` they were then too small.
-- On average, the size was still off by **`r pct(n$calib_miss)`**, against `r pct(n$uncalib_miss)` without a correction.
-:::
-::::
+```{r}
+#| label: plot-slopes
+#| results: asis
+codes <- c("fitted_external", "team_constant", "level_from_literature")
+slopes <- s$scores |> filter(size_adjustment %in% c(codes, "none")) |>
+  transmute(submission, kind, x = beta, label = if_else(size_adjustment == "none", "Not calibrated", "Calibrated")) |>
+  arrange(label)
+cal <- slopes |> left_join(s$scores |> select(submission, abs_pred), by = "submission") |>
+  summarise(n = n(), size = mean(abs_pred), large = sum(x < 1), small = sum(x > 1), miss = mean(abs(x - 1)), .by = label) |> split(~label)
+stopifnot(cal$Calibrated$n == n$calib_n, all.equal(cal$Calibrated$miss, n$calib_miss), all.equal(cal[["Not calibrated"]]$miss, n$uncalib_miss))
+plot_slopes(slopes) |> html_dots(slopes, h = 3.2)
+```
+
+| | Submissions | Mean size | Too large | Too small | Size off by |
+|:--|--:|--:|--:|--:|--:|
+| Calibrated | `r cal$Calibrated$n` | `r f2(cal$Calibrated$size)` | `r cal$Calibrated$large` | `r cal$Calibrated$small` | **`r pct(cal$Calibrated$miss)`** |
+| Not calibrated | `r cal[["Not calibrated"]]$n` | `r f2(cal[["Not calibrated"]]$size)` | `r cal[["Not calibrated"]]$large` | `r cal[["Not calibrated"]]$small` | **`r pct(cal[["Not calibrated"]]$miss)`** |
 
 ::: {.notes}
-- We measure this with the calibration slope. It is the number by which the predicted effects would have to be multiplied to match the observed ones. 1 is ideal, below 1 means too large.
-- The mean slope over all submissions was `r f2(n$beta)`, so predictions would have to be cut to about half.
-- Most of these submissions (11 of `r n$calib_n`) used one factor for all effects, taken from earlier human data or set by hand.
-- A single factor changes the size of the effects and leaves the correlation as it is.
+- Calibrated means that the team corrected the size of the effects after the model had answered: `r n$calib_n` submissions from `r n$calib_teams` teams. `r n$subs - cal$Calibrated$n - cal[["Not calibrated"]]$n` submissions with another kind of adjustment are left out.
+- The calibration slope is the number by which the predicted effects would have to be multiplied to match the human data. 1 is ideal, below 1 means too large. The mean slope over all submissions was `r f2(n$beta)`.
+- Calibrated submissions were closer to the right size, but `r cal$Calibrated$large` were still too large and `r cal$Calibrated$small` were too small. Their effects would still have to be scaled up or down by `r pct(cal$Calibrated$miss)` on average.
+- Most of these submissions (11 of `r n$calib_n`) used one factor for all effects, taken from earlier human data or set by hand. A single factor changes the size of the effects and leaves the correlation as it is.
+- Mean size is the mean absolute effect in percentage points. In the human data it is `r f2(n$abs_human)`.
+- The teams chose whether to calibrate, so this is a comparison between different teams.
 :::
 
 ## Forecasts and personas in detail {#b-kinds}
@@ -853,6 +863,25 @@ Do the same with all `r n$effects` effects of that half: **r = 0.32**
 - The average effects per outcome of one half predict the other half as well as the full set of effects does, because the full set also carries more noise.
 - This is why we do not read the overall score as knowledge about single interventions, and why we separate the two questions.
 - This check was made after the results were known and was not preregistered.
+:::
+
+## Even on trust, interventions were hard to predict {#b-trust}
+
+```{r}
+#| label: plot-trust
+#| results: asis
+tr <- "Which interventions\nincrease trust\nthe most?"
+trust <- s$scores |> transmute(submission, label = tr, x = r_primary, kind)
+plot_dots(trust, ref_row(tr, n$r_trust, n$ceil_trust), limits = c(-0.3, 1)) |> html_dots(trust, h = 4.6)
+```
+
+::: {.caption}
+Trust in climate scientists, the primary outcome of the megastudy.
+:::
+
+::: {.notes}
+- Trust in climate scientists is the primary outcome. Here the interventions clearly differed in how well they worked, so the ceiling is high.
+- The submissions reached `r f2(n$r_trust)` on average. Noise in the human data cannot explain why they were so far from the ceiling.
 :::
 
 ## How much of this is just distrust? {#b-distrust}
