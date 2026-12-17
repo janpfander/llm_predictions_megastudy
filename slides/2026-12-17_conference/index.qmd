@@ -603,17 +603,17 @@ html_dots_script()
 ::: {.column width="50%"}
 **The ceiling**
 
-- [In one picture](#b-ceiling-picture)
+- [What is it?](#b-ceiling-what)
+- [How we calculate it](#b-ceiling-calc)
 - [Why it is `r f2(n$ceil_all$ceiling)`](#b-ceiling-why)
-- [The calculation](#b-ceiling-calc)
 - [A second way to estimate it](#b-ceiling-split)
 - [Can a submission score above it?](#b-ceiling-above)
 - [By outcome](#b-ceiling-outcomes)
+- [By intervention](#b-ceiling-interventions)
 :::
 ::: {.column width="50%"}
 **Other questions**
 
-- [Ranking of all submissions](#b-ranking)
 - [Calibrating the size of effects](#b-calibration)
 - [Forecasts and personas in detail](#b-kinds)
 - [More detailed personas](#b-detail)
@@ -628,25 +628,50 @@ html_dots_script()
 :::
 ::::
 
-## The ceiling in one picture {#b-ceiling-picture}
+## What is the ceiling? {#b-ceiling-what}
 
-```{r}
-#| label: plot-demo
-#| fig-width: 12
-#| fig-height: 5.7
-plot_ceiling_demo(s$ceiling_demo)
-```
+::: {.lead}
+What we observe = true effect + **sampling noise**
 
-::: {.caption}
-Simulated data for illustration: `r n$effects` true effects, with as much variation and as much noise as we estimate for the megastudy.
+::: {.fragment}
+A perfect prediction knows every true effect. It explains **all of the true variation** and **none of the noise**.
+:::
+
+::: {.fragment}
+So the question is: how much of the variation we observe is true variation?
+:::
+:::
+
+::: {.take .fragment}
+The more noise there is in the human data, the lower the ceiling.
 :::
 
 ::: {.notes}
-- Here I invented `r n$effects` true effects, so we know the truth. The prediction on the horizontal axis is perfect: it is the true effect.
-- Left: if we could observe the true effects, the correlation would be 1.
-- Right: we only observe a sample. I added as much noise as our human sample has. The prediction is still perfect, but the correlation falls to `r f2(n$ceil_all$ceiling)`.
-- The missing part says nothing about the prediction. It comes from the data we compare it with.
-- This is why we compare the overall score with `r f2(n$ceil_all$ceiling)`. The other scores have their own ceilings.
+- A perfect prediction is the true effect for every pair of intervention and outcome: what we would measure with infinitely many participants.
+- Variation means here: how much the `r n$effects` effects differ from one another.
+- If there were no noise, a perfect prediction would reach a correlation of 1. If there were only noise, it would be expected to reach 0.
+:::
+
+## How we calculate the ceiling {#b-ceiling-calc}
+
+::: {.formula}
+[True variation]{.crowd} = observed variation − noise
+
+::: {.fragment}
+[Ceiling]{.ceiling} = [√]{.root}[[[true variation]{.crowd}]{.top}[observed variation]{.bottom}]{.frac}
+:::
+:::
+
+::: {.lead .fragment}
+We can calculate the noise from the number of participants and from how much their answers differ.
+:::
+
+::: {.notes}
+- How do we know how much is noise, although we do not know the true effects? From the participants. We know how much their answers differ within a condition, and how many people were in it. This gives the standard error of every effect, so we know how far the effects would scatter by chance alone. We subtract this from the variation we observe, and what is left is our estimate of the true variation.
+- Why divide? True variation divided by observed variation is the share of the variation that a perfect prediction can explain. This share is an r squared.
+- Why the square root? It turns the r squared back into a correlation.
+- The same from the definition of a correlation: what two things share, divided by the spread of each. The perfect prediction and our data share only the true variation, because the noise is random. The spread is the square root of the variation. So the correlation is true variation / (√true variation × √observed variation). One √true variation cancels out, and √true variation / √observed variation remains.
+- Variation is the variance here. Detail if someone asks: all interventions share one control group, and the same people answered all outcomes. So the errors of the effects are related, and the calculation takes this into account.
 :::
 
 ## Why the ceiling is `r f2(n$ceil_all$ceiling)` {#b-ceiling-why}
@@ -660,61 +685,21 @@ plot_share(n)
 
 ::: {.lead}
 ::: {.fragment}
-About half of the variation between the `r n$effects` measured effects is noise.
+True variation: `r f2(n$var_obs)` − `r f2(n$var_noise)` = `r f2(n$var_obs - n$var_noise)`
 :::
 
 ::: {.fragment}
-A perfect prediction explains **all of the true differences** and **none of the noise**.
+Share of true variation: `r f2(n$var_obs - n$var_noise)` / `r f2(n$var_obs)` = **`r f2(n$ceil_all$signal_share)`**
 :::
 
 ::: {.fragment}
-So it explains `r pct(n$ceil_all$signal_share)` of the variation: r² = `r f2(n$ceil_all$signal_share)`
-:::
-
-::: {.fragment}
-r = √`r f2(n$ceil_all$signal_share)` = [`r f2(n$ceil_all$ceiling)`]{.ceiling}
+Ceiling: √`r f2(n$ceil_all$signal_share)` = [`r f2(n$ceil_all$ceiling)`]{.ceiling}
 :::
 :::
 
 ::: {.notes}
 - In one sentence: about half of the variation in our data is noise, a perfect prediction explains the other half, so r squared is `r f2(n$ceil_all$signal_share)` and r is `r f2(n$ceil_all$ceiling)`.
-- A perfect prediction is the true effect for every pair of intervention and outcome: what we would measure with infinitely many participants.
-- Why r squared? It is the share of the variation that a prediction explains. The square root turns it back into a correlation.
-- How do we know how much is noise, although we do not know the true effects? From the participants. We know how much their answers differ within a condition, and how many people were in it. This gives the standard error of every effect, so we know how far the effects would scatter by chance alone. The next slide has the numbers.
-:::
-
-## The calculation behind it {#b-ceiling-calc}
-
-::: {.rows .calc}
-::: {.rowx .fragment}
-**1. Take out the noise**
-
-[→]{.arrow}
-
-measured variance − variance from noise\
-`r f2(n$var_obs)` − `r f2(n$var_noise)` = `r f2(n$var_obs - n$var_noise)`
-:::
-::: {.rowx .fragment}
-**2. What do the perfect prediction and our data share?**
-
-[→]{.arrow}
-
-only the true differences: `r f2(n$var_obs - n$var_noise)`
-:::
-::: {.rowx .fragment}
-**3. Divide by the spread of each**
-
-[→]{.arrow}
-
-`r f2(n$var_obs - n$var_noise)` / (√`r f2(n$var_obs - n$var_noise)` × √`r f2(n$var_obs)`) = [`r f2(n$ceil_all$ceiling)`]{.ceiling}
-:::
-:::
-
-::: {.notes}
-- Step 1, the noise. For every effect we know the sampling error: it follows from how much the answers vary between people within a condition, and from the number of people. Averaged over the effects, this gives the variance that noise alone would produce, `r f2(n$var_noise)`. We subtract it from the variance we see, `r f2(n$var_obs)`. What is left, `r f2(n$var_obs - n$var_noise)`, is our estimate of the true differences. The unit is squared percentage points.
-- Detail if someone asks: all interventions share one control group, and the same people answered all outcomes. So the errors of the effects are related, and the calculation takes this into account.
-- Step 2. A correlation is what two things share, divided by the spread of each. The perfect prediction consists of the true effects. Our data are the true effects plus noise. The noise is random and unrelated to the true effects, so the two share only the true differences.
-- Step 3. The spread is the square root of the variance: `r f2(sqrt(n$var_obs - n$var_noise))` for the true effects, `r f2(sqrt(n$var_obs))` for the measured ones. `r f2(n$var_obs - n$var_noise)` is `r f2(sqrt(n$var_obs - n$var_noise))` times itself, so one of them cancels out. What remains is the true spread divided by the measured spread, `r f2(sqrt(n$var_obs - n$var_noise))` / `r f2(sqrt(n$var_obs))` = `r f2(n$ceil_all$ceiling)`. This is the same as the square root of the share of true differences, √`r f2(n$ceil_all$signal_share)`.
+- The numbers `r f2(n$var_obs)` and `r f2(n$var_noise)` are variances, in squared percentage points.
 - Why is the ceiling not simply `r f2(n$ceil_all$signal_share)`? That is about the correlation between two human samples of this size. Both contain noise, so noise lowers the correlation twice. A perfect prediction contains none, so it is lowered only once.
 - The ceiling is not preregistered. We decided on it, and on the way we compute the intervals, after the scores were known. We introduced it in place of the registered human replication, which compares two halves of the sample and contains noise on both sides.
 :::
@@ -726,7 +711,7 @@ only the true differences: `r f2(n$var_obs - n$var_noise)`
 1. Split the participants into two random halves, 200 times. The effects in the two halves correlate at **`r f2(n$split_r)`**.
 :::
 ::: {.fragment}
-2. Convert this to two samples of full size: **`r f2(n$split_share)`**. This is the share of true differences.
+2. Convert this to two samples of full size: **`r f2(n$split_share)`**. This is the share of true variation.
 :::
 ::: {.fragment}
 3. Ceiling = √`r f2(n$split_share)` = [`r f2(sqrt(n$split_share))`]{.ceiling}. The first calculation gave [`r f2(n$ceil_all$ceiling)`]{.ceiling}.
@@ -734,7 +719,7 @@ only the true differences: `r f2(n$var_obs - n$var_noise)`
 :::
 
 ::: {.notes}
-- This is a check with a different logic. Two halves of the sample share only the true differences. Their noise is independent. So their agreement tells us how large the share of true differences is.
+- This is a check with a different logic. Two halves of the sample share only the true variation. Their noise is independent. So their agreement tells us how large the share of true variation is.
 - Each half has only half of the participants, so it is noisier than the full sample. The Spearman-Brown formula corrects for this.
 - Both ways lead to almost the same ceiling.
 - Why is the ceiling higher than the correlation between two human samples? Two samples both contain noise. A perfect prediction contains none, so it agrees better with a sample than another sample does.
@@ -766,7 +751,7 @@ only the true differences: `r f2(n$var_obs - n$var_noise)`
 #| label: plot-outcomes
 #| fig-width: 12
 #| fig-height: 5.8
-plot_outcomes(s$outcome_tbl)
+plot_ceilings(s$outcome_tbl, "Correlation across the 16 interventions")
 ```
 
 ::: {.caption}
@@ -780,23 +765,24 @@ Which interventions work best, outcome by outcome. Pink: ceiling with its 95% in
 - Climate belief has the second highest ceiling. The submissions did better there than on trust.
 :::
 
-## Ranking of all submissions {#b-ranking}
+## The ceiling differs between interventions {#b-ceiling-interventions}
 
 ```{r}
-#| label: plot-ranking
-#| fig-width: 12.4
-#| fig-height: 5.7
-plot_ranking(s$scores, n$ceil_all)
+#| label: plot-interventions
+#| fig-width: 12
+#| fig-height: 5.8
+plot_ceilings(s$intervention_tbl, "Correlation across the 13 outcomes")
 ```
 
 ::: {.caption}
-[Forecasts]{.forecast} and [personas]{.persona}. Pink: the ceiling with its 95% interval. The explorer shows which dot is which.
+Which outcomes change, intervention by intervention. Pink: ceiling with its 95% interval. White: mean score of the submissions.
 :::
 
 ::: {.notes}
-- The explorer shows every submission with its label.
-- The ranking is descriptive. Small differences between neighbors should not be interpreted.
-- The seven submissions with the highest scores are all forecasts. They come from only four different approaches.
+- The same picture for the other question: for one intervention, which outcomes does it change more than others?
+- The highest ceilings are those of `r s$intervention_tbl |> slice_max(ceiling, n = 2) |> pull(label) |> paste(collapse = " and ")`. On `r sum(s$intervention_tbl$ceiling == 0)` of the 16 interventions the ceiling is zero: the effects on the 13 outcomes differed no more than noise alone would produce.
+- Every ceiling rests on only 13 effects, so the intervals are wide and a mean score above the ceiling can be chance.
+- Distrust counts here too. It is the only outcome that goes down when an intervention works, and knowing this alone gives a good part of the score.
 :::
 
 ## Calibration did not reliably fix the size {#b-calibration}
@@ -813,6 +799,10 @@ cal <- slopes |> left_join(s$scores |> select(submission, abs_pred), by = "submi
 stopifnot(cal$Calibrated$n == n$calib_n, all.equal(cal$Calibrated$miss, n$calib_miss), all.equal(cal[["Not calibrated"]]$miss, n$uncalib_miss))
 plot_slopes(slopes) |> html_dots(slopes, h = 3.2)
 ```
+
+::: {.caption}
+One dot is one submission: [forecasts]{.forecast} and [personas]{.persona}.
+:::
 
 | | Submissions | Mean size | Too large | Too small | Size off by |
 |:--|--:|--:|--:|--:|--:|
@@ -957,6 +947,10 @@ plot_spread(s$spread)
 
 ::: {.caption}
 Submissions with individual answers (`r n$vr_n`), control group, mean over 12 outcomes. Dashed line: as much variation as in the human sample.
+:::
+
+::: {.caption}
+**Why do forecasts have individual answers?** These teams first predicted the effects and then generated individual answers to match them, mostly with a statistical procedure that sets the spread.
 :::
 
 ::: {.notes}

@@ -122,38 +122,26 @@ plot_grids <- function() {
                         panel.spacing = unit(3, "lines"), strip.text = element_text(size = rel(1.1)))
 }
 
-plot_ceiling_demo <- function(d) {
-  lim <- max(abs(c(d$true, d$observed)))
-  long <- bind_rows(transmute(d, x = true, y = true, p = "Without sampling noise: r = 1"),
-                    transmute(d, x = true, y = observed, p = paste("With sampling noise: r =", f2(cor(d$true, d$observed))))) |>
-    mutate(p = fct_inorder(p))
-  ggplot(long, aes(x, y)) + geom_abline(colour = col$rule, linewidth = 1) +
-    geom_point(colour = col$magenta, alpha = .7, size = 2.8) + facet_wrap(~p) +
-    coord_cartesian(xlim = c(-lim, lim), ylim = c(-lim, lim)) +
-    labs(x = "True effect, which is also the perfect prediction", y = "Observed effect") + theme_slide +
-    theme(panel.grid.major.x = element_blank(), axis.text = element_blank(), panel.spacing = unit(5, "lines"), aspect.ratio = .85)
-}
-
 plot_share <- function(n) {
-  tibble(part = fct_inorder(c("True differences between effects", "Sampling noise")),
+  tibble(part = fct_inorder(c("True variation", "Sampling noise")),
          v = c(n$var_obs - n$var_noise, n$var_noise)) |>
     mutate(share = v / sum(v), mid = cumsum(share) - share / 2) |>
     ggplot(aes(share, 1, fill = fct_rev(part))) + geom_col(width = .7, orientation = "y") +
     gtext(aes(x = mid, label = paste0(part, "\n", round(100 * share), "%")), colour = col$bg, size = 7,
           fontface = "bold", lineheight = 1) +
-    scale_fill_manual(values = c("True differences between effects" = col$green, "Sampling noise" = col$soft)) +
+    scale_fill_manual(values = c("True variation" = col$green, "Sampling noise" = col$soft)) +
     theme_void() + theme(legend.position = "none", plot.background = element_rect(fill = col$bg, colour = NA))
 }
 
-# Ceiling and mean score of every outcome
-plot_outcomes <- function(d) {
+# Ceiling and mean score of every outcome or every intervention
+plot_ceilings <- function(d, lab) {
   d |> mutate(label = fct_reorder2(label, mean_r, ceiling, .fun = \(a, b) 10 * last(b) + last(a), .desc = FALSE)) |>
     ggplot(aes(y = label)) +
     geom_segment(aes(x = ceiling_lo, xend = ceiling_hi), colour = col$magenta, alpha = .3, linewidth = 6) +
     geom_point(aes(x = ceiling), shape = "|", size = 8, colour = col$magenta) +
     geom_point(aes(x = mean_r), shape = 23, size = 5, fill = "white", colour = col$bg) +
     scale_x_continuous(limits = c(0, 1), breaks = seq(0, 1, .2)) +
-    labs(x = "Correlation across the 16 interventions", y = NULL) + theme_slide
+    labs(x = lab, y = NULL) + theme_slide
 }
 
 plot_spread <- function(d) {
@@ -164,17 +152,6 @@ plot_spread <- function(d) {
     scale_colour_manual(values = kind_cols) +
     labs(x = "Variance of simulated answers divided by variance of human answers", y = NULL) + theme_slide +
     theme(axis.text.y = element_text(face = "bold", size = rel(1.1)))
-}
-
-plot_ranking <- function(scores, ceil) {
-  scores |> mutate(submission = fct_reorder(str_remove(submission, "submission_") |> str_replace("_", ""), pearson_r, .desc = TRUE)) |>
-    ggplot(aes(submission, pearson_r, colour = kind)) +
-    annotate("rect", xmin = -Inf, xmax = Inf, ymin = ceil$ceiling_lo, ymax = ceil$ceiling_hi, fill = col$magenta, alpha = .14) +
-    geom_hline(yintercept = ceil$ceiling, colour = col$magenta, linewidth = 1.2) +
-    geom_point(size = 3.4) + scale_colour_manual(values = kind_cols) +
-    labs(x = "Submissions, from the highest to the lowest score", y = "Correlation") + theme_slide +
-    theme(axis.text.x = element_blank(),
-          panel.grid.major.x = element_blank(), panel.grid.major.y = element_line(colour = col$rule, linewidth = .4))
 }
 
 # Calibration slopes of submissions with and without calibration, 1 is ideal

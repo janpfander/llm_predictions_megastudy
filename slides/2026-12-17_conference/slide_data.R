@@ -119,6 +119,16 @@ outcome_tbl <- pboot$ceilings |> filter(scope %in% names(outcome_labels)) |>
             by = c("scope" = "outcome")) |>
   mutate(label = outcome_labels[scope])
 
+# By intervention -------------------------------------------------------------
+
+intervention_tbl <- pboot$ceilings_intervention |>
+  left_join(imap_dfr(pairs_list, \(x, s) x |>
+              summarise(r = suppressWarnings(cor(estimate_l, estimate_h)), .by = condition)) |>
+              summarise(mean_r = mean(r, na.rm = TRUE), .by = condition),
+            by = c("condition" = "condition")) |>
+  filter(!is.na(mean_r)) |> mutate(label = condition)
+stopifnot(nrow(intervention_tbl) == 16)
+
 # Distrust reverse-scored (not in the manuscript draft of 2026-12-16) ---------
 # Distrust is the only outcome on which an intervention that works has a
 # negative effect. Reversing it on both sides removes the credit for knowing that.
@@ -192,15 +202,6 @@ n <- list(
   var_noise = pboot$observed_variance * (1 - ceil_of("All effects")$signal_share),
   distrust = distrust, split_share = split_share, split_r = split_share / (2 - split_share))
 
-# Illustration of the ceiling: 208 simulated true effects with the estimated
-# variance of the true effects, plus sampling noise of the estimated size. The
-# draw shown is the one of 2,000 whose correlation is closest to the ceiling.
-set.seed(2026)
-draws <- map(1:2000, \(i) tibble(true = rnorm(208, 0, sqrt(n$var_obs - n$var_noise)),
-                                 observed = true + rnorm(208, 0, sqrt(n$var_noise))))
-rs <- map_dbl(draws, ~ cor(.x$true, .x$observed))
-ceiling_demo <- draws[[which.min(abs(rs - n$ceil_all$ceiling))]]
-
 # Checks against the manuscript draft of 2026-12-16 ---------------------------
 
 check <- function(value, text) {
@@ -245,11 +246,11 @@ ok <- c(
   check(n$sub_tested, "4096"), check(n$sub_sig, "22"),
   check(n$var_obs, "1.60"), check(n$var_noise, "0.85"), check(n$split_share, "0.48"), check(n$split_r, "0.32"))
 print(content); print(n$rank_rho); print(n$r_unexposed); print(n$kind_unexposed); print(n$exposed_n)
-print(outcome_tbl |> select(label, ceiling, mean_r))
+print(outcome_tbl |> select(label, ceiling, mean_r)); print(intervention_tbl |> select(label, ceiling, mean_r), n = 16)
 message(sum(ok), " of ", length(ok), " numbers agree with the manuscript")
 if (!all(ok)) stop("Numbers differ from the manuscript, see above")
 
 saveRDS(list(n = n, scores = scores |> select(-team_id, -submission_id), pairs = pairs_list, human = human,
-             outcome_tbl = outcome_tbl, outcome_r = outcome_r, spread = spread, ceiling_demo = ceiling_demo,
+             outcome_tbl = outcome_tbl, outcome_r = outcome_r, spread = spread, intervention_tbl = intervention_tbl,
              outcome_labels = outcome_labels),
         here::here("slides/2026-12-17_conference/slide_data.rds"))
