@@ -173,3 +173,6 @@ $green: #6EF7A0;
 .reveal .take p { margin: 0; }
 .reveal .lead { font-size: 1.15em; margin-top: 1em; }
 .reveal .lead li { margin-bottom: 0.6em; }
+
+// Calculation in steps: more room for the formula
+.reveal .calc .rowx { grid-template-columns: 0.8fr 60px 1.2fr; min-height: 76px; }
