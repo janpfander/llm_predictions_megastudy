@@ -1,0 +1,12 @@
+/* Talks page: one card per talk, details open on click. */
+.talk { border: 1px solid rgba(54, 225, 255, .35); border-left: 3px solid #36E1FF; border-radius: 4px; background: #1D1445; padding: 22px 26px; margin: 24px 0; }
+.talk p { margin-bottom: 10px; }
+.talk-date { color: #FFD23F; font-size: .9em; }
+.talk h2, .talk h2.anchored { border: 0; margin: 0 0 14px; padding: 0; }
+.talk h2::before { content: none; }
+.talk .btn { margin-right: 8px; min-width: 110px; }
+.talk .btn-outline-primary { color: #36E1FF; border-color: #36E1FF; background: transparent; }
+.talk .btn-outline-primary:hover { background: rgba(54, 225, 255, .12); color: #36E1FF; }
+.talk details { margin-top: 16px; }
+.talk summary { cursor: pointer; color: #36E1FF; width: fit-content; }
+.talk details[open] summary { margin-bottom: 14px; }

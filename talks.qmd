@@ -3,22 +3,27 @@ title: "Talks"
 description: "Talks and events on the results of the Silicon Sample Benchmark."
 toc: false
 code-tools: false
+css: talks.css
 ---
+
+<!-- One ::: {.talk} block per talk, newest first. To add a talk, copy a block and change date, title, buttons and details. -->
+
+::: {.talk}
+[17 December 2026 · Online conference]{.talk-date}
 
 ## The Silicon Sample Benchmark: results
 
-**Thursday, 17 December 2026, 18:00 to 20:00 CET** (17:00 GMT, 12:00 ET, 09:00 PT) · online
+[Slides](slides/2026-12-17_conference/index.html){.btn .btn-primary} [Register](https://www.eventbrite.com/e/the-silicon-sample-benchmark-results-tickets-2004909334791){.btn .btn-outline-primary}
 
-A public online conference on the results of the benchmark. We present the megastudy and the benchmark results, participating teams present their approaches, and a panel discusses what the results mean.
+<details>
+<summary>Details and program</summary>
 
-[Register on Eventbrite](https://www.eventbrite.com/e/the-silicon-sample-benchmark-results-tickets-2004909334791){.btn .btn-primary}
+**Thursday, 17 December 2026, 18:00 to 20:00 CET** (17:00 GMT, 12:00 ET, 09:00 PT), online. Registration is required to take part.
 
-Registration is required to take part.
+We present the megastudy and the benchmark results, participating teams present their approaches, and a panel discusses what the results mean. The slides are those of the talk "The benchmark and its results".
 
-### Program
-
-| Time (CET) | |
-|---|---|
+| Time (CET) | Program |
+|:--|:------------|
 | 18:00 | Welcome |
 | 18:05 | The megastudy: design, interventions, outcomes and human effects |
 | 18:20 | The benchmark and its results |
@@ -26,4 +31,7 @@ Registration is required to take part.
 | 19:20 | Panel discussion |
 | 20:00 | Close |
 
-[Slides of the talk "The benchmark and its results"](slides/2026-12-17_conference/index.html)
+: {tbl-colwidths="[18,82]"}
+
+</details>
+:::
