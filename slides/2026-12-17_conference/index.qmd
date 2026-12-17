@@ -569,12 +569,12 @@ Hard to tell. We need experiments that vary one design feature at a time.
 :::
 
 ::: {.take .fragment}
-One insight: simulating people in more detail does not seem to make predictions better.
+One insight: **personas did not work better than forecasts**.
 :::
 
 ::: {.notes}
 - Does it work: the average correlation was `r f2(n$r_mean)`, with a ceiling of `r f2(n$ceil_all$ceiling)`, and the best submissions came close to the ceiling. Predictions were informative about which outcomes change. They said less about which interventions work best, and most predicted effects were too large.
-- What makes a prediction accurate: the teams differed in many things at once. Personas did not score higher than forecasts, and personas with more detailed descriptions did not score higher than simple ones (backup slide). The groups are small, so we could only have seen large differences.
+- What makes a prediction accurate: the teams differed in many things at once. What we can say is that personas did not work better than forecasts: not overall, and not in the `r n$both_n` teams that built both. So accurate predictions do not require simulating individual people.
 - All of this is for one megastudy and for the models of 2026.
 :::
 
