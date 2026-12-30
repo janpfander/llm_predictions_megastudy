@@ -11,6 +11,9 @@ submissions/
 **/*.quarto_ipynb
 
 manuscript*
+# the paper as published on the website (paper.qmd shows it): a copy of the rendered PDF, tracked on purpose
+!/manuscript.pdf
+!/docs/manuscript.pdf
 
 
 data/

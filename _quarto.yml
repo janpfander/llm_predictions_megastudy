@@ -14,8 +14,8 @@ project:
   resources:
     - amendment_preregistration.html
     # the paper: a copy of docs/manuscript.pdf from the manuscript folder, copied by hand after each render.
-    # paper.pdf and paper.html are lasting addresses, the PDF points to paper.html for the latest version
-    - paper.pdf
+    # manuscript.pdf and paper.html are lasting addresses, the PDF points to paper.html for the latest version
+    - manuscript.pdf
     - slides/talks.html
     - slides/2026-12-17_conference/index.html
     # the public copy of the submission explorer, written by NOTES/sync_explorer.py. Folders are named one by one:
