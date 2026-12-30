@@ -211,7 +211,7 @@
     adjustment_scope: { none: 'No correction', global: 'One rule for all effects', by_outcome: 'By outcome', by_intervention: 'By intervention', by_outcome_and_intervention: 'By outcome and intervention' },
     forecast_unit: { percent_or_pp: 'Percent or percentage points', scale_points: 'Scale points', levels: 'Answer levels' },
     interventions_per_call: {},
-    knowledge_selected_by: { none: 'No effect information', researcher: 'Team member', agent: 'Agent', both: 'Team and agent', unclear: 'Cannot be seen' },
+    knowledge_selected_by: { none: 'No effect information', researcher: 'Team member', agent: 'Agent', agent_reviewed: 'Agent, reviewed by team', both: 'Team and agent', unclear: 'Cannot be seen' },
   };
   const GENERIC_LABELS = { nr: 'Not reported', na: 'Not applicable', selected: 'Yes', 'not selected': 'No' };
 
