@@ -21,6 +21,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -40,7 +75,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-f7dbb898f32835c928910a89c3a10b73.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-cfe44285811e2a2c28d0db09f7d32517.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-e4105cb02173b0a759cf908e149d189a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -69,6 +104,72 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<meta name="citation_title" content="A many-team test of how well language models predict an unseen megastudy">
+<meta name="citation_author" content="Jan Pfänder">
+<meta name="citation_author" content="Viktoria Cologna">
+<meta name="citation_author" content="Sara M. Constantino">
+<meta name="citation_author" content="Valentin Kriegmair">
+<meta name="citation_author" content="Yara Kyrychenko">
+<meta name="citation_author" content="Jelena Meyer">
+<meta name="citation_author" content="Jon Roozenbeek">
+<meta name="citation_author" content="Taisiia Tikhomirova">
+<meta name="citation_author" content="Madalina Vlasceanu">
+<meta name="citation_author" content="Farah Adeeba">
+<meta name="citation_author" content="Gati Aher">
+<meta name="citation_author" content="Georg Ahnert">
+<meta name="citation_author" content="Rosa I. Arriaga">
+<meta name="citation_author" content="Ashwini Ashokkumar">
+<meta name="citation_author" content="Julian Berger">
+<meta name="citation_author" content="David Broska">
+<meta name="citation_author" content="Huanxing Chen">
+<meta name="citation_author" content="Jamie Cummins">
+<meta name="citation_author" content="Giordano De Marzo">
+<meta name="citation_author" content="Alexander Doudkin">
+<meta name="citation_author" content="Márcia Ferreira">
+<meta name="citation_author" content="Stefan Feuerriegel">
+<meta name="citation_author" content="Kerstin Forster">
+<meta name="citation_author" content="Leon Fröhling">
+<meta name="citation_author" content="David Garcia">
+<meta name="citation_author" content="Kristina Gligoric">
+<meta name="citation_author" content="George Gui">
+<meta name="citation_author" content="Anna-Carolina Haensch">
+<meta name="citation_author" content="Luke Hewitt">
+<meta name="citation_author" content="Tobias Holtdirk">
+<meta name="citation_author" content="Tiancheng Hu">
+<meta name="citation_author" content="Haiwen Huang">
+<meta name="citation_author" content="Jessica Hullman">
+<meta name="citation_author" content="Jonne Kamphorst">
+<meta name="citation_author" content="Yannik Keller">
+<meta name="citation_author" content="Maximilian Kreutner">
+<meta name="citation_author" content="Andres L. Marin">
+<meta name="citation_author" content="Bolei Ma">
+<meta name="citation_author" content="Jing Ma">
+<meta name="citation_author" content="Sören Michallek">
+<meta name="citation_author" content="Dan-Mircea Mirea">
+<meta name="citation_author" content="Sophie Möller">
+<meta name="citation_author" content="Max Pellert">
+<meta name="citation_author" content="Tianyi Peng">
+<meta name="citation_author" content="Yuchen Qiu">
+<meta name="citation_author" content="Steve Rathje">
+<meta name="citation_author" content="Raluca Rilla">
+<meta name="citation_author" content="Jens Rupprecht">
+<meta name="citation_author" content="Peer Saleth">
+<meta name="citation_author" content="Dong Shu">
+<meta name="citation_author" content="Elena Solar">
+<meta name="citation_author" content="Markus Strohmaier">
+<meta name="citation_author" content="Ilia Sucholutsky">
+<meta name="citation_author" content="Rémi Thériault">
+<meta name="citation_author" content="Olivier Toubia">
+<meta name="citation_author" content="Petter Törnberg">
+<meta name="citation_author" content="Naveen Venkat">
+<meta name="citation_author" content="Friedrich von Borries">
+<meta name="citation_author" content="Claudia Wagner">
+<meta name="citation_author" content="Robb Willer">
+<meta name="citation_author" content="Tobias Wingen">
+<meta name="citation_author" content="Dirk U. Wulff">
+<meta name="citation_publication_date" content="2026/12/30">
+<meta name="citation_pdf_url" content="https://janpfander.github.io/llm_predictions_megastudy/manuscript.pdf">
+<meta name="citation_abstract_html_url" content="https://janpfander.github.io/llm_predictions_megastudy/paper.html">
 
 
 <link rel="stylesheet" href="talks.css">
@@ -176,30 +277,33 @@ ul.task-list li input[type="checkbox"] {
 
 
 <!-- The address of this page (paper.html) and of the file manuscript.pdf must never change: the PDF itself points here
-     for the latest version. To update the paper, replace manuscript.pdf with the new render and change the version line. -->
+     for the latest version. To update the paper: replace manuscript.pdf with the new render, change the version line,
+     and run _site_tools/make_paper_citation.py (it writes paper.bib, paper.ris and the hidden citation tags). -->
 <div class="talk">
 <p><span class="talk-date">Preprint · version of 30 December 2026</span></p>
 <section id="a-many-team-test-of-how-well-language-models-predict-an-unseen-megastudy" class="level2">
 <h2 class="anchored" data-anchor-id="a-many-team-test-of-how-well-language-models-predict-an-unseen-megastudy">A many-team test of how well language models predict an unseen megastudy</h2>
-<p>Jan Pfänder, Dirk U. Wulff and 60 co-authors from the core team and the 26 participating teams. The full list of authors is in the paper.</p>
-<p><a href="manuscript.pdf" class="btn btn-primary" target="_blank" rel="noopener">Open the PDF in a new tab</a> <a href="manuscript.pdf" class="btn btn-outline-primary" download="silicon_sample_benchmark_manuscript.pdf">Download</a></p>
-<p><strong>Abstract.</strong> Large language models (LLMs) are increasingly used to predict the results of experiments with human participants. However, evidence on their accuracy is mixed, and has two limitations: studies tend to use published human data that models may have memorized, and non-preregistered research protocols that allow for analytic flexibility. Here we report a benchmark that addresses these limitations. In it, 26 expert teams preregistered 66 LLM-based predictions of an unseen megastudy, a survey experiment that tested 16 text-based interventions on trust in climate scientists (21,602 participants from the United States, 13 outcomes). Accuracy varied widely across submissions. The correlation between predicted and observed treatment effects was 0.45 on average, and the best submissions came close to the ceiling of 0.68 that the sampling noise in the human data sets for this correlation. Predictions that forecast treatment effects directly were more accurate on average than predictions built from simulated individual respondents (0.53 against 0.38). All approaches predicted more accurately which outcomes change (correlation 0.48, ceiling 0.74) than which interventions have larger effects (0.22, ceiling 0.53). The benchmark provides a systematic record of how experts currently predict experiments with LLMs.</p>
-<p>This page always holds the latest version of the paper. The approaches of all submissions can be explored in the <a href="explorer/index.html">submission explorer</a>.</p>
+<p><a href="manuscript.pdf" class="btn btn-primary" target="_blank" rel="noopener">Open the PDF in a new tab</a> <a href="paper.ris" class="btn btn-outline-primary" download="silicon_sample_benchmark.ris">Add to Zotero (.ris)</a></p>
+<p>This page always holds the latest version of the paper.</p>
 </section>
 </div>
-<div class="paper-frame">
-  <object data="manuscript.pdf#view=FitH" type="application/pdf" aria-label="The paper as a PDF">
-    <p>Your browser does not show PDF files inside a page. <a href="manuscript.pdf" target="_blank" rel="noopener">Open the PDF in a new tab.</a></p>
-  </object>
-</div>
+<section id="cite-as" class="level4">
+<h4 class="anchored" data-anchor-id="cite-as">Cite as</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bibtex paper-bib code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">pfander2026manyteam</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {A many-team test of how well language models predict an unseen megastudy},</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {Pfänder, Jan and Cologna, Viktoria and Constantino, Sara M. and Kriegmair, Valentin and Kyrychenko, Yara and Meyer, Jelena and Roozenbeek, Jon and Tikhomirova, Taisiia and Vlasceanu, Madalina and Adeeba, Farah and Aher, Gati and Ahnert, Georg and Arriaga, Rosa I. and Ashokkumar, Ashwini and Berger, Julian and Broska, David and Chen, Huanxing and Cummins, Jamie and De Marzo, Giordano and Doudkin, Alexander and Ferreira, Márcia and Feuerriegel, Stefan and Forster, Kerstin and Fröhling, Leon and Garcia, David and Gligoric, Kristina and Gui, George and Haensch, Anna-Carolina and Hewitt, Luke and Holtdirk, Tobias and Hu, Tiancheng and Huang, Haiwen and Hullman, Jessica and Kamphorst, Jonne and Keller, Yannik and Kreutner, Maximilian and L. Marin, Andres and Ma, Bolei and Ma, Jing and Michallek, Sören and Mirea, Dan-Mircea and Möller, Sophie and Pellert, Max and Peng, Tianyi and Qiu, Yuchen and Rathje, Steve and Rilla, Raluca and Rupprecht, Jens and Saleth, Peer and Shu, Dong and Solar, Elena and Strohmaier, Markus and Sucholutsky, Ilia and Thériault, Rémi and Toubia, Olivier and Törnberg, Petter and Venkat, Naveen and von Borries, Friedrich and Wagner, Claudia and Willer, Robb and Wingen, Tobias and Wulff, Dirk U.},</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span> = {2026},</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">month</span> = {12},</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span> = {Preprint},</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span> = {https://janpfander.github.io/llm_predictions_megastudy/paper.html}</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The file behind “Add to Zotero” also opens in EndNote and other reference managers. With the Zotero browser extension, its button on this page saves the reference together with the PDF.</p>
 <style>
-  .paper-frame { margin: 28px 0 8px; border: 1px solid #d5dbe1; border-radius: 4px; overflow: hidden; }
-  .paper-frame object { display: block; width: 100%; height: 88vh; min-height: 640px; }
-  /* phones and small tablets show embedded PDF files badly: there the two buttons above are the way in */
-  @media (max-width: 820px) { .paper-frame { display: none; } }
+  pre.paper-bib, .paper-bib pre { white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow-y: auto; font-size: .82em; }
 </style>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
