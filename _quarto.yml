@@ -13,8 +13,9 @@ project:
     - "!slides/2026-12-17_conference/"
   resources:
     - amendment_preregistration.html
-    # the paper: a copy of docs/manuscript.pdf from the manuscript folder, copied by hand after each render
-    - silicon_sample_benchmark_preprint.pdf
+    # the paper: a copy of docs/manuscript.pdf from the manuscript folder, copied by hand after each render.
+    # paper.pdf and paper.html are lasting addresses, the PDF points to paper.html for the latest version
+    - paper.pdf
     - slides/talks.html
     - slides/2026-12-17_conference/index.html
     # the public copy of the submission explorer, written by NOTES/sync_explorer.py. Folders are named one by one:
@@ -42,7 +43,7 @@ website:
       - text: "Home"
         href: index.qmd
       - text: "Paper"
-        href: silicon_sample_benchmark_preprint.pdf
+        href: paper.qmd
       - text: "Explorer"
         href: explorer/index.html
       - text: "Preregistration"
