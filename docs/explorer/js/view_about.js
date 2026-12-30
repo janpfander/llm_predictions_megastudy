@@ -94,8 +94,8 @@
 
         h('h2', { id: 'sec-measures' }, 'The measures'),
         measures(),
-        para(EX.intervalNote + ' The table of all scores in the Supplement of the paper gives the preregistered intervals for slope and intercept, which differ from the ones shown here.'),
-        para('Scores are computed against ' + (TARGETS[D.results_target] || D.results_target) + (D.results_target === 'full' ? ', a deviation from the preregistered half that the paper reports' : '') + '. Direction correct, rank correlation and the intercept are supplementary measures in the paper.'),
+        para(EX.intervalNote + ' The table of all scores in the Supplement of ', h('a', { href: '../paper.html' }, 'the paper'), ' gives the preregistered intervals for slope and intercept, which differ from the ones shown here.'),
+        para('Scores are computed against ' + (TARGETS[D.results_target] || D.results_target) + (D.results_target === 'full' ? ', a deviation from the preregistered half that the paper reports' : '') + '. Direction correct, rank correlation and the intercept are supplementary measures in ', h('a', { href: '../paper.html' }, 'the paper'), '.'),
         sortNote(),
 
         h('h2', { id: 'sec-ceiling' }, 'The ceiling'),
