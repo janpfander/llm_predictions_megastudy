@@ -17,9 +17,9 @@ include-in-header: _site_tools/paper_meta.html
 
 ## A many-team test of how well language models predict an unseen megastudy
 
-[Open the PDF in a new tab](manuscript.pdf){.btn .btn-primary target="_blank" rel="noopener"} [Add to Zotero (.ris)](paper.ris){.btn .btn-outline-primary download="silicon_sample_benchmark.ris"}
+[Open the PDF in a new tab](manuscript.pdf){.btn .btn-primary target="_blank" rel="noopener"} [Add to Zotero (.ris)](paper.ris){.btn .btn-outline-primary download="silicon_sample_benchmark.ris"} [PsyArXiv](https://doi.org/10.31234/knjpy){.btn .btn-outline-primary target="_blank" rel="noopener"}
 
-This page always holds the latest version of the paper.
+This page always holds the latest version of the paper. The preprint is on PsyArXiv, doi: [10.31234/knjpy](https://doi.org/10.31234/knjpy).
 :::
 
 #### Cite as
