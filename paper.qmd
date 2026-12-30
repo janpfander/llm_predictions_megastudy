@@ -1,6 +1,6 @@
 ---
 title: "Paper"
-description: "The paper on the Silicon Sample Benchmark: a many-team test of how well language models predict an unseen megastudy."
+description-meta: "The paper on the Silicon Sample Benchmark: a many-team test of how well language models predict an unseen megastudy."
 toc: false
 code-tools: false
 code-copy: true
@@ -17,21 +17,26 @@ include-in-header: _site_tools/paper_meta.html
 
 ## A many-team test of how well language models predict an unseen megastudy
 
-[Open the PDF in a new tab](manuscript.pdf){.btn .btn-primary target="_blank" rel="noopener"} [Add to Zotero (.ris)](paper.ris){.btn .btn-outline-primary download="silicon_sample_benchmark.ris"} [PsyArXiv](https://doi.org/10.31234/knjpy){.btn .btn-outline-primary target="_blank" rel="noopener"}
-
-This page always holds the latest version of the paper. The preprint is on PsyArXiv, doi: [10.31234/knjpy](https://doi.org/10.31234/knjpy).
+[Open the PDF in a new tab](manuscript.pdf){.btn .btn-primary target="_blank" rel="noopener"} [PsyArXiv](https://doi.org/10.31234/knjpy){.btn .btn-outline-primary target="_blank" rel="noopener"}
 :::
 
+::: {.cite-head}
 #### Cite as
+
+[Add to Zotero (.ris)](paper.ris){.cite-ris download="silicon_sample_benchmark.ris"}
+:::
 
 ```{.bibtex .paper-bib}
 {{< include paper.bib >}}
 ```
 
-The file behind "Add to Zotero" also opens in EndNote and other reference managers. With the Zotero browser extension, its button on this page saves the reference together with the PDF.
-
 ```{=html}
 <style>
+  .cite-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 28px; }
+  .cite-head h4 { margin: 0; }
+  .cite-head p { margin: 0; }
+  a.cite-ris { font-size: .85em; opacity: .8; }
+  a.cite-ris:hover { opacity: 1; }
   /* the reference has one very long line of 62 authors: wrap it and keep the box short */
   div.sourceCode pre.paper-bib, pre.paper-bib code { white-space: pre-wrap !important; word-break: break-word; }
   div.sourceCode:has(pre.paper-bib) { max-height: 280px; overflow-y: auto; }
